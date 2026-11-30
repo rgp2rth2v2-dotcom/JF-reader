@@ -773,7 +773,7 @@ function openStory(id){
   $("#rtitle").textContent = hash(s);
   $("#article").innerHTML = '<div class="pbox">' + photo(s, s.s) + '<span class="tag on-img">' + esc(hash(s)) + '</span></div>' +
     '<h2>' + esc(s.t) + '</h2>' + att(s).replace(/<button class="plus[\s\S]*?<\/button>/, "") + '<p class="dek">' + esc(s.d) + '</p><div class="body">' + s.p.map(p => '<p>' + esc(p) + '</p>').join("") + '</div>' +
-    (s.f ? '<div class="know"><b>Worth knowing</b>' + esc(s.f) + '</div>' : "") + relHtml +
+    relHtml +
     '<a class="deeper" href="' + esc(wiki) + '" target="_blank" rel="noopener"><small>Go deeper</small><b>' + esc(s.w) + '</b><span>The full story on Wikipedia ›</span></a>';
   setSaveBtn(); $("#rsave").style.visibility = s.wiki ? "hidden" : "";
   $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
