@@ -308,11 +308,23 @@ function logo(){
   return out + '</svg>';
 }
 
+// Better photos for stories whose own Wikipedia article leads with text, a diagram or a logo.
+// The story still links to its original article for "Read more".
+const IMAGE_FOR = {
+  "ety-nine-yards": "Kilt", "ety-salary": "Salt", "ety-goodbye": "Handshake", "ety-nice": "Geoffrey Chaucer",
+  "ety-mortgage": "Sealing wax", "ety-hello": "Candlestick telephone", "ety-sincere": "Venus de Milo",
+  "tech-spam": "Spam (food)", "tech-byte": "Magnetic-core memory", "tech-wifi": "Wireless router",
+  "sf-three-laws": "Isaac Asimov", "sf-clarke-orbit": "Syncom", "sf-warp": "Pillars of Creation",
+  "sf-cyberspace": "Cyberpunk", "sf-frankenstein": "Villa Diodati", "sf-time-dilation": "Global Positioning System",
+  "sf-tractor": "Acoustic levitation"
+};
+STORIES.forEach(s => { if (IMAGE_FOR[s.id]) s.wi = IMAGE_FOR[s.id]; });
+
 // Cover art for each magazine tile: Wikipedia articles whose lead photos fit Joey's taste
 // (brass gears, Victorian machines, Jules Verne). The first one that has a photo is used.
 const COVERS = {
   today: ["Prague astronomical clock", "Orrery", "Analytical Engine"],
-  etymology: ["Rosetta Stone", "Book of Kells", "Oxford English Dictionary"],
+  etymology: ["Movable type", "Book of Kells", "Rosetta Stone"],
   jewish: ["Hanukkah", "Hanukkah menorah", "Sefer Torah"],
   inventions: ["Astrolabe", "Orrery", "Printing press"],
   tech: ["Analytical Engine", "Difference engine", "ENIAC"],
@@ -339,7 +351,7 @@ const mins = s => Math.max(1, Math.round(s.p.join(" ").split(/\s+/).length / 200
 const secOf = s => s.wiki ? { n: "Wikipedia", g: "W" } : SECTIONS[s.s];
 const hash = s => "#" + secOf(s).n.replace(/\s*&\s*/g, " & ");
 const unreadIn = k => STORIES.filter(s => s.s === k && !read[s.id]).length;
-const withImg = list => list.find(s => s && IMG[s.w]) || list[0];
+const withImg = list => list.find(s => s && (s.wi ? IMG[s.wi] : IMG[s.w])) || list[0];
 const isWide = () => innerWidth > innerHeight;
 const axis = () => prefs.flip === "updown" ? "x" : "y";
 
@@ -366,7 +378,7 @@ async function searchWiki(q){
 let IMG = (store.get("img", { m: {} }).m) || {};
 async function loadImages(force){
   const cache = store.get("img", null);
-  const titles = [...new Set(STORIES.map(s => s.w).concat(DOGS.map(d => d.w), Object.values(COVERS).flat()).filter(Boolean))];
+  const titles = [...new Set(STORIES.map(s => s.wi || s.w).concat(DOGS.map(d => d.w), Object.values(COVERS).flat()).filter(Boolean))];
   if (!force && cache && Date.now() - cache.t < 14 * 864e5 && titles.every(t => t in cache.m)) return;
   const map = {};
   for (let i = 0; i < titles.length; i += 45) {
@@ -384,7 +396,7 @@ async function loadImages(force){
 function photo(o, key){
   const c = "var(--" + (key || "misc") + ")";
   const g = key === "dogs" ? "Woof" : key === "wiki" ? "W" : SECTIONS[key] ? SECTIONS[key].g : "★";
-  const src = o && (o.img || IMG[o.w]);
+  const src = o && (o.img || (o.wi ? IMG[o.wi] : IMG[o.w]));
   return '<div class="ph" style="--c:' + c + '"><div class="glyph" aria-hidden="true">' + esc(g) + '</div>' +
     (src ? '<img alt="" src="' + esc(src) + '" onerror="this.remove()">' : "") + '</div>';
 }
