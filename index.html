@@ -225,6 +225,15 @@ article .body p{font:400 var(--rs)/1.65 var(--serif);margin:0 0 1.05em}
 .opt:disabled{cursor:default;color:var(--ink)}
 .why{margin:8px 0 0;color:var(--mute);font-size:16px}
 .more{font-size:15px;color:var(--mute)}
+.keep{margin:34px 0 8px;border-top:1px solid var(--line);padding-top:18px}
+.keep small,.deeper small{display:block;color:var(--mute);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.rel{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center;width:100%;text-align:left;margin:0 0 16px}
+.rel .pbox{aspect-ratio:4/3;margin:0;border-radius:2px}
+.rel em{display:block;font:700 12px/1 var(--sans);font-style:normal;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.rel b{font:600 23px/1.15 var(--cond)}
+.deeper{display:block;text-decoration:none;margin:22px 0 0;padding:18px 20px;background:color-mix(in srgb,var(--g) 16%,var(--bg));border-left:4px solid var(--g)}
+.deeper b{display:block;font:600 26px/1.15 var(--cond);margin-bottom:4px}
+.deeper span{color:var(--gd);font-weight:700;font-size:15px}
 .next{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
 .next small{color:var(--mute);display:block;margin-bottom:6px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 .next button{text-align:left;font:600 28px/1.15 var(--cond)}
@@ -707,6 +716,49 @@ $("#settings").addEventListener("click", e => {
 });
 function applyPrefs(){ document.documentElement.style.setProperty("--rs", { s: "18px", m: "20px", l: "23px" }[prefs.size] || "20px"); }
 
+// ---------- related stories (shared words, with a bonus for crossing sections) ----------
+const STOP = new Set("the a an and or of to in on for with that this was were is are be by as at from it its his her their they he she you your we our but not have has had which who what when where why how than then there these those into about after before over under more most some such can could would should may might also just only very one two three first new old other out up so if no yes all any each many much own same too".split(" "));
+const words = s => new Set((s.t + " " + s.d + " " + s.p.join(" ")).toLowerCase().replace(/[^a-z\s]/g, " ").split(/\s+/).filter(w => w.length > 3 && !STOP.has(w)));
+let WORDS = null;
+const RELATED = {
+ "ety-nine-yards":["ety-sincere","ety-salary"],"ety-salary":["ety-mortgage","ety-nine-yards"],"ety-goodbye":["ety-hello","jew-mazel-tov"],
+ "ety-muscle":["ety-nice","inv-stethoscope"],"ety-quarantine":["inv-glasses","ety-mortgage"],"ety-nice":["ety-sincere","ety-muscle"],
+ "ety-mortgage":["ety-salary","ety-quarantine"],"ety-clue":["sf-robot","ety-sincere"],"ety-hello":["inv-phonograph","ety-goodbye"],
+ "ety-sincere":["jew-kippah","ety-nine-yards"],
+ "jew-dreidel":["jew-menorah","jew-mazel-tov"],"jew-challah":["jew-bagel","jew-afikomen"],"jew-mezuzah":["jew-kippah","jew-dreidel"],
+ "jew-bat-mitzvah":["jew-kippah","jew-challah"],"jew-kippah":["jew-mezuzah","ety-sincere"],"jew-bagel":["jew-challah","ety-salary"],
+ "jew-mazel-tov":["ety-goodbye","jew-dreidel"],"jew-shofar":["mus-oboe-a","jew-menorah"],"jew-menorah":["jew-dreidel","jew-shofar"],
+ "jew-afikomen":["jew-challah","ety-quarantine"],
+ "inv-postit":["inv-bubble-wrap","inv-velcro"],"inv-microwave":["inv-postit","sf-tractor"],"inv-velcro":["inv-zipper","inv-postit"],
+ "inv-safety-pin":["inv-zipper","inv-velcro"],"inv-printing":["inv-glasses","tech-lovelace"],"inv-glasses":["inv-printing","inv-stethoscope"],
+ "inv-zipper":["inv-velcro","inv-safety-pin"],"inv-stethoscope":["inv-glasses","ety-muscle"],"inv-bubble-wrap":["tech-byte","inv-postit"],
+ "inv-phonograph":["ety-hello","mus-pachelbel"],
+ "tech-bug":["ety-hello","tech-lovelace"],"tech-mouse":["sf-cyberspace","tech-qwerty"],"tech-qwerty":["tech-mouse","tech-at-sign"],
+ "tech-lovelace":["tech-bug","sf-three-laws"],"tech-spam":["tech-at-sign","ety-nice"],"tech-at-sign":["tech-spam","tech-qwerty"],
+ "tech-wifi":["tech-bluetooth","tech-spam"],"tech-bluetooth":["tech-wifi","tech-byte"],"tech-pixel":["tech-mouse","tech-byte"],
+ "tech-byte":["tech-pixel","inv-bubble-wrap"],
+ "mus-oboe-a":["jew-shofar","mus-strad"],"mus-piano":["mus-strad","mus-surprise"],"mus-surprise":["mus-ninth","mus-bolero"],
+ "mus-ninth":["mus-requiem","mus-surprise"],"mus-requiem":["mus-ninth","mus-lully"],"mus-strad":["mus-oboe-a","mus-piano"],
+ "mus-pachelbel":["inv-phonograph","mus-bolero"],"mus-rite":["mus-bolero","mus-lully"],"mus-lully":["mus-rite","mus-oboe-a"],
+ "mus-bolero":["mus-rite","mus-pachelbel"],
+ "sf-robot":["sf-three-laws","tech-lovelace"],"sf-three-laws":["sf-robot","tech-lovelace"],"sf-clarke-orbit":["sf-space-elevator","sf-time-dilation"],
+ "sf-warp":["sf-time-dilation","sf-dyson"],"sf-cyberspace":["tech-mouse","sf-robot"],"sf-dyson":["sf-warp","sf-clarke-orbit"],
+ "sf-tractor":["sf-warp","inv-microwave"],"sf-frankenstein":["sf-robot","ety-clue"],"sf-time-dilation":["sf-clarke-orbit","sf-warp"],
+ "sf-space-elevator":["sf-clarke-orbit","sf-dyson"]
+};
+function related(s, n){
+  const picked = (RELATED[s.id] || []).map(id => STORIES.find(x => x.id === id)).filter(Boolean);
+  return picked.length ? picked.slice(0, n) : autoRelated(s, n);
+}
+function autoRelated(s, n){
+  if (!WORDS) { WORDS = {}; STORIES.forEach(x => WORDS[x.id] = words(x)); }
+  const mine = WORDS[s.id] || words(s);
+  return STORIES.filter(x => x.id !== s.id).map(x => {
+    let shared = 0; WORDS[x.id].forEach(w => { if (mine.has(w)) shared++; });
+    return { x, score: shared / Math.sqrt(WORDS[x.id].size * mine.size) + (x.s !== s.s ? .04 : 0) - (read[x.id] ? .03 : 0) };
+  }).sort((a, b) => b.score - a.score).slice(0, n).map(r => r.x);
+}
+
 // ---------- reader ----------
 let current = null;
 function setSaveBtn(){ $("#rsave").innerHTML = saved[current.id] ? I.check : I.plus; $("#rsave").style.color = saved[current.id] ? "var(--gd)" : ""; }
@@ -714,19 +766,15 @@ function openStory(id){
   const s = STORIES.find(x => x.id === id) || Object.values(WIKI).flat().find(x => x.id === id); if (!s) return;
   current = s; read[id] = read[id] || Date.now(); store.set("read", read);
   const wiki = "https://en.wikipedia.org/wiki/" + encodeURIComponent(s.w.replace(/ /g, "_"));
-  const q = s.q, ans = quiz[id];
   if (s.wiki) delete read[id], store.set("read", read);
-  const quizHtml = q ? '<div class="quiz"><h4>Quick check</h4><p class="qq">' + esc(q.q) + '</p>' +
-    q.o.map((o, i) => '<button class="opt' + (ans != null ? (i === q.a ? " right" : i === ans ? " wrong" : "") : "") + '" data-i="' + i + '"' + (ans != null ? " disabled" : "") + '>' + esc(o) + '</button>').join("") +
-    '<p class="why" id="why">' + (ans != null ? esc((ans === q.a ? "Right. " : "Not quite. ") + q.x) : "") + '</p></div>' : "";
-  const pool = STORIES.filter(x => x.id !== id && !read[x.id]);
-  const nx = pool.find(x => x.s === s.s) || pool[0];
+  const rel = s.wiki ? [] : related(s, 2);
+  const relHtml = rel.length ? '<div class="keep"><small>Keep reading</small>' + rel.map(r =>
+    '<button class="rel" data-next="' + esc(r.id) + '"><div class="pbox">' + photo(r, r.s) + '</div><span><em style="color:var(--' + r.s + ')">' + esc(hash(r)) + '</em><b>' + esc(r.t) + '</b></span></button>').join("") + '</div>' : "";
   $("#rtitle").textContent = hash(s);
   $("#article").innerHTML = '<div class="pbox">' + photo(s, s.s) + '<span class="tag on-img">' + esc(hash(s)) + '</span></div>' +
     '<h2>' + esc(s.t) + '</h2>' + att(s).replace(/<button class="plus[\s\S]*?<\/button>/, "") + '<p class="dek">' + esc(s.d) + '</p><div class="body">' + s.p.map(p => '<p>' + esc(p) + '</p>').join("") + '</div>' +
-    (s.f ? '<div class="know"><b>Worth knowing</b>' + esc(s.f) + '</div>' : "") + quizHtml +
-    '<p class="more">Read more: <a href="' + esc(wiki) + '" target="_blank" rel="noopener">' + esc(s.w) + ' on Wikipedia</a></p>' +
-    (nx ? '<div class="next"><small>Up next in ' + esc(secOf(nx).n) + '</small><button data-next="' + esc(nx.id) + '">' + esc(nx.t) + '</button></div>' : "");
+    (s.f ? '<div class="know"><b>Worth knowing</b>' + esc(s.f) + '</div>' : "") + relHtml +
+    '<a class="deeper" href="' + esc(wiki) + '" target="_blank" rel="noopener"><small>Go deeper</small><b>' + esc(s.w) + '</b><span>The full story on Wikipedia ›</span></a>';
   setSaveBtn(); $("#rsave").style.visibility = s.wiki ? "hidden" : "";
   $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
 }
