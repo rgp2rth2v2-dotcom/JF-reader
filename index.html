@@ -308,6 +308,24 @@ function logo(){
   return out + '</svg>';
 }
 
+// Cover art for each magazine tile: Wikipedia articles whose lead photos fit Joey's taste
+// (brass gears, Victorian machines, Jules Verne). The first one that has a photo is used.
+const COVERS = {
+  today: ["Prague astronomical clock", "Orrery", "Analytical Engine"],
+  etymology: ["Rosetta Stone", "Book of Kells", "Oxford English Dictionary"],
+  jewish: ["Hanukkah", "Hanukkah menorah", "Sefer Torah"],
+  inventions: ["Astrolabe", "Orrery", "Printing press"],
+  tech: ["Analytical Engine", "Difference engine", "ENIAC"],
+  music: ["Violin", "Wiener Musikverein", "Pipe organ"],
+  scifi: ["Twenty Thousand Leagues Under the Seas", "From the Earth to the Moon", "Nautilus (fictional submarine)"]
+};
+function cover(key){
+  let list = COVERS[key] || [];
+  if (key === "today") list = list.slice(dayNum % list.length).concat(list.slice(0, dayNum % list.length));
+  const t = list.find(x => IMG[x]);
+  return t ? { w: t } : null;
+}
+
 // ---------- helpers ----------
 function seeded(list, seed){
   let h = 2166136261; for (const ch of seed) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
@@ -348,7 +366,7 @@ async function searchWiki(q){
 let IMG = (store.get("img", { m: {} }).m) || {};
 async function loadImages(force){
   const cache = store.get("img", null);
-  const titles = [...new Set(STORIES.map(s => s.w).concat(DOGS.map(d => d.w)).filter(Boolean))];
+  const titles = [...new Set(STORIES.map(s => s.w).concat(DOGS.map(d => d.w), Object.values(COVERS).flat()).filter(Boolean))];
   if (!force && cache && Date.now() - cache.t < 14 * 864e5 && titles.every(t => t in cache.m)) return;
   const map = {};
   for (let i = 0; i < titles.length; i += 45) {
@@ -383,14 +401,14 @@ function homeTiles(){
   const fromNames = [...new Set(t.map(s => secOf(s).n.toUpperCase()))].slice(0, 3);
   const tiles = [];
   const tl = withImg(t);
-  tiles.push({ w: 2, html: '<button class="mt wide" data-go="today">' + photo(tl, tl.s) +
+  tiles.push({ w: 2, html: '<button class="mt wide" data-go="today">' + photo(cover("today") || tl, tl.s) +
     '<div class="tt"><b>Today\'s Edition</b><small>' + esc(hello()) + ', ' + READER + '</small></div>' +
     '<div class="from"><em>From</em>' + fromNames.map(esc).join("<br>") + '<br>&amp; more</div></button>' });
   Object.keys(SECTIONS).forEach(k => {
     const pick = withImg(seeded(STORIES.filter(s => s.s === k), dayKey + k));
     const u = unreadIn(k);
-    tiles.push({ w: 1, html: '<button class="mt" data-go="section:' + k + '">' + photo(pick, k) +
-      '<div class="tt"><b>#' + esc(SECTIONS[k].n) + '</b><small>By ' + APP + '</small></div>' + (u ? '<span class="cnt">' + u + ' new</span>' : "") + '</button>' });
+    tiles.push({ w: 1, html: '<button class="mt" data-go="section:' + k + '">' + photo(cover(k) || pick, k) +
+      '<div class="tt"><b>#' + esc(SECTIONS[k].n) + '</b></div>' + (u ? '<span class="cnt">' + u + ' new</span>' : "") + '</button>' });
   });
   const d = dog();
   tiles.push({ w: 1, html: '<button class="mt" data-go="dog">' + photo(d, "dogs") + '<div class="tt"><b>#Dog of the Day</b><small>' + esc(d.t) + '</small></div></button>' });
@@ -649,7 +667,7 @@ function openMenu(){
     '<h4>DISCOVER MORE</h4>' + btn("today", "Today's Edition") + Object.keys(SECTIONS).map(k => btn("section:" + k, SECTIONS[k].n)).join("") + btn("dog", "Dog of the Day");
   const tiles = [["today", "Today's Edition", withImg(todays())]].concat(Object.keys(SECTIONS).map(k => ["section:" + k, "#" + SECTIONS[k].n, withImg(seeded(STORIES.filter(s => s.s === k), dayKey + k))]));
   $("#mright").innerHTML = '<h2>Following<button data-act="home">Done</button></h2><div class="tabs"><button aria-pressed="true">ALL</button></div><div class="fgrid">' +
-    tiles.map(([go, n, s]) => '<button class="mt" data-go="' + go + '">' + photo(s, s.s) + '<div class="tt"><b>' + esc(n) + '</b><small>By ' + APP + '</small></div></button>').join("") +
+    tiles.map(([go, n, s]) => '<button class="mt" data-go="' + go + '">' + photo(cover(go === "today" ? "today" : go.split(":")[1]) || s, s.s) + '<div class="tt"><b>' + esc(n) + '</b></div></button>').join("") +
     '<button class="mt" data-go="dog">' + photo(dog(), "dogs") + '<div class="tt"><b>#Dog of the Day</b><small>' + esc(dog().t) + '</small></div></button></div>';
   $("#menu").classList.add("on"); $("#scrim").classList.add("on");
 }
