@@ -71,7 +71,9 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .shade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
 /* photos */
 .ph{position:absolute;inset:0;overflow:hidden;background:var(--c)}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.ph img.bg{filter:blur(22px) brightness(.8) saturate(1.1);transform:scale(1.2)}
+.ph img.fit{object-fit:contain;object-position:50% 28%}.mt .ph img.fit{object-position:50% 75%}
 .ph .glyph{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.88);font:700 clamp(40px,7vw,96px)/1 var(--serif);background:radial-gradient(120% 90% at 20% 10%,rgba(255,255,255,.26),transparent 60%),linear-gradient(160deg,transparent,rgba(0,0,0,.3))}
 .pbox{position:relative;overflow:hidden}
 /* home: magazine grid */
@@ -348,6 +350,14 @@ function cover(key){
   return t ? { w: t } : null;
 }
 
+// Frame photos: if a photo's shape is far from its frame, show it whole over a blurred copy.
+window.jfFit = img => {
+  const box = img.parentNode; if (!box || img.classList.contains("fit")) return;
+  const bw = box.clientWidth, bh = box.clientHeight; if (!bw || !bh || !img.naturalWidth) return;
+  const ir = img.naturalWidth / img.naturalHeight, br = bw / bh, off = ir > br ? ir / br : br / ir;
+  if (off > 1.45) { const bg = document.createElement("img"); bg.className = "bg"; bg.alt = ""; bg.src = img.src; box.insertBefore(bg, img); img.classList.add("fit"); }
+};
+
 // ---------- helpers ----------
 function seeded(list, seed){
   let h = 2166136261; for (const ch of seed) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
@@ -408,7 +418,7 @@ function photo(o, key){
   const g = key === "dogs" ? "Woof" : key === "wiki" ? "W" : SECTIONS[key] ? SECTIONS[key].g : "★";
   const src = o && (o.img || (o.wi ? IMG[o.wi] : IMG[o.w]));
   return '<div class="ph" style="--c:' + c + '"><div class="glyph" aria-hidden="true">' + esc(g) + '</div>' +
-    (src ? '<img alt="" src="' + esc(src) + '" onerror="this.remove()">' : "") + '</div>';
+    (src ? '<img alt="" class="main" src="' + esc(src) + '" onload="jfFit(this)" onerror="this.remove()">' : "") + '</div>';
 }
 function att(s, light){
   return '<div class="att"><span class="a" style="background:var(--' + s.s + ')">' + esc(secOf(s).g.slice(0, 2)) + '</span>' +
@@ -490,7 +500,7 @@ function dog(){ return DOGS[((dayNum + dogOffset) % DOGS.length + DOGS.length) %
 function dogPage(){
   const d = dog(), yt = "https://www.youtube.com/results?search_query=" + encodeURIComponent(d.q);
   return '<div class="dogpg">' + photo(d, "dogs") + '<div class="ov"><span class="tag">#Dog of the Day</span><h2>' + esc(d.t) + '</h2><p>' + esc(d.d) + '</p>' +
-    '<div class="row"><a class="btn" href="' + esc(yt) + '" target="_blank" rel="noopener">' + I.play + 'Watch on YouTube</a><button class="btn ghost" data-act="dog">Another theme</button></div></div></div>';
+    '<div class="row"><a class="btn" href="' + esc(yt) + '" target="_blank" rel="noopener">' + I.play + 'Watch on YouTube</a><button class="btn ghost" data-act="dog">Next: ' + esc(DOGS[((dayNum + dogOffset + 1) % DOGS.length + DOGS.length) % DOGS.length].t) + ' ›</button></div></div></div>';
 }
 function endPage(title, sub){
   const total = STORIES.length, done = STORIES.filter(s => read[s.id]).length;
