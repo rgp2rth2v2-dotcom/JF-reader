@@ -261,6 +261,12 @@ article .body p{font:400 var(--rs)/1.65 var(--serif);margin:0 0 1.05em}
 <script src="data/tech.js"></script>
 <script src="data/music.js"></script>
 <script src="data/scifi.js"></script>
+<script src="data/more-etymology.js"></script>
+<script src="data/more-jewish.js"></script>
+<script src="data/more-inventions.js"></script>
+<script src="data/more-tech.js"></script>
+<script src="data/more-music.js"></script>
+<script src="data/more-scifi.js"></script>
 <script src="data/dogs.js"></script>
 <script>
 {
@@ -330,7 +336,7 @@ const IMAGE_FOR = {
   "sf-cyberspace": "Cyberpunk", "sf-frankenstein": "Villa Diodati", "sf-time-dilation": "Global Positioning System",
   "sf-tractor": "Acoustic levitation"
 };
-STORIES.forEach(s => { if (IMAGE_FOR[s.id]) s.wi = IMAGE_FOR[s.id]; });
+STORIES.forEach(s => { if (IMAGE_FOR[s.id] && !s.wi) s.wi = IMAGE_FOR[s.id]; });
 
 // Cover art for each magazine tile: Wikipedia articles whose lead photos fit Joey's taste
 // (brass gears, Victorian machines, Jules Verne). The first one that has a photo is used.
@@ -757,7 +763,7 @@ const RELATED = {
  "sf-space-elevator":["sf-clarke-orbit","sf-dyson"]
 };
 function related(s, n){
-  const picked = (RELATED[s.id] || []).map(id => STORIES.find(x => x.id === id)).filter(Boolean);
+  const picked = (s.r || RELATED[s.id] || []).map(id => STORIES.find(x => x.id === id)).filter(Boolean);
   return picked.length ? picked.slice(0, n) : autoRelated(s, n);
 }
 function autoRelated(s, n){
