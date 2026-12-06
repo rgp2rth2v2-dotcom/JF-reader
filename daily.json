@@ -1,1 +1,470 @@
-[]
+[
+{
+  "id": "ety-algorithm", "s": "etymology",
+  "t": "Every algorithm carries the name of a Baghdad scholar",
+  "d": "How a ninth-century mathematician became a word programmers use daily.",
+  "w": "Algorithm", "wi": "House of Wisdom",
+  "r": ["tech-hello-world", "ety-checkmate"],
+  "p": [
+    "Muhammad ibn Musa al-Khwarizmi worked in Baghdad in the early ninth century. His surname means “the man from Khwarazm,” a region in Central Asia south of the Aral Sea.",
+    "He wrote a book explaining how to calculate with the Hindu numerals, the digits 0 to 9 we now call Arabic numerals. When it was translated into Latin in the twelfth century, the title began “Algoritmi de numero Indorum,” roughly “Al-Khwarizmi on the Indian numbers.” His name had become the name of the method.",
+    "For centuries, “algorism” in English simply meant doing arithmetic with those digits on paper, instead of with an abacus or counting board. The spelling later drifted toward “algorithm,” probably nudged by the Greek word arithmos, meaning number.",
+    "Al-Khwarizmi left English a second word too. Another of his books had “al-jabr” in its title, a term for moving quantities from one side of an equation to the other. It gave us “algebra.” So one man's name and one man's book title sit underneath a good share of modern computer science."
+  ]
+},
+{
+  "id": "ety-cybernetics", "s": "etymology",
+  "t": "“Cyber” started with a helmsman steering a ship",
+  "d": "The Greek word behind cybernetics also gave us “govern.”",
+  "w": "Cybernetics", "wi": "Norbert Wiener",
+  "r": ["sf-cyberspace", "ety-algorithm"],
+  "p": [
+    "In 1948 the American mathematician Norbert Wiener published a book called Cybernetics: Or Control and Communication in the Animal and the Machine. He needed a name for the study of feedback, the way a system senses what it is doing and corrects itself.",
+    "He reached for the Greek kybernetes, the steersman of a ship. A helmsman is the perfect picture of feedback: watch the bow drift, nudge the tiller, watch again. Wiener was not quite the first to borrow it. The French physicist André-Marie Ampère had proposed “cybernétique” in 1834 for the science of government.",
+    "That political sense is older than either of them. The same Greek verb passed into Latin as gubernare, to steer or to rule, and from there into English as “govern” and “governor.” Fittingly, the spinning flyball governor on a steam engine was one of Wiener's favorite examples of feedback.",
+    "From cybernetics, the prefix “cyber” broke loose. Writers spun off cyborg, cyberpunk and cyberspace, and today it decorates everything from security to Monday sales. All of it still points back to someone with a hand on the tiller."
+  ]
+},
+{
+  "id": "ety-boycott", "s": "etymology",
+  "t": "Boycott was a real man, and he hated the word",
+  "d": "An Irish land agent's name became a verb in a matter of months.",
+  "w": "Charles Boycott",
+  "r": ["ety-silhouette", "ety-sabotage"],
+  "p": [
+    "Captain Charles Cunningham Boycott was a retired English army officer working as a land agent for an absentee landlord, Lord Erne, at Lough Mask in County Mayo, Ireland. In 1880, after a poor harvest, tenants asked for lower rents. He refused and moved to evict some of them.",
+    "That September the Irish nationalist leader Charles Stewart Parnell urged a new tactic in a speech: rather than violence, simply shun anyone who took the land of an evicted tenant. The local people applied it to Boycott himself. Workers left his fields, shops would not serve him, and even his mail was not delivered.",
+    "His crops were finally harvested by about fifty volunteers from Ulster, protected by roughly a thousand soldiers. The operation cost far more than the harvest was worth, and Boycott soon left Ireland.",
+    "By the end of 1880, newspapers were already using “boycott” as a verb. It spread fast into other languages, including French, German, Dutch and Russian. Few people have become a word so quickly, and fewer still would have wanted to."
+  ]
+},
+{
+  "id": "ety-sandwich", "s": "etymology",
+  "t": "The Earl of Sandwich's snack: gambling table or office desk?",
+  "d": "We know whose name it is. Why he ate it is less certain.",
+  "w": "Sandwich", "wi": "John Montagu, 4th Earl of Sandwich",
+  "r": ["ety-jumbo", "jew-bagel"],
+  "p": [
+    "People had been eating food between slices of bread long before the eighteenth century. What changed is that the snack got a name, and the name came from John Montagu, the 4th Earl of Sandwich.",
+    "The earliest written use is usually traced to the historian Edward Gibbon, who noted in his journal in 1762 that he had seen distinguished men at a London club supping on cold meat or “a Sandwich.” Clearly the word was already in circulation.",
+    "The famous explanation comes from a French visitor, Pierre-Jean Grosley, who wrote that the earl once spent twenty-four hours at the gaming table and ate beef between toast so he would not have to stop. It is a good story, but it reached print as London gossip.",
+    "The earl's modern biographer, the naval historian N. A. M. Rodger, has suggested a duller and perhaps likelier version: Sandwich was a hardworking politician who ran the Admiralty, and he may have eaten at his desk. Either way, his title also lives on in Captain Cook's name for Hawaii, the Sandwich Islands."
+  ]
+},
+{
+  "id": "ety-tycoon", "s": "etymology",
+  "t": "Abraham Lincoln's staff called him “the Tycoon”",
+  "d": "The word for a business titan began as a title for Japan's shogun.",
+  "w": "Taikun", "wi": "Matthew C. Perry",
+  "r": ["ety-checkmate", "ety-boycott"],
+  "p": [
+    "When Commodore Matthew Perry's American ships forced Japan to open its ports in the 1850s, Western diplomats needed a title for the shogun, the military ruler who actually ran the country. Japanese officials used taikun, meaning “great lord,” a word built from Chinese elements.",
+    "Taikun was useful diplomatically because it sounded grand without making the shogun an emperor. Japan already had an emperor, in Kyoto, even though he held little real power at the time. English speakers heard the word and spelled it “tycoon.”",
+    "Americans took to it quickly. During the Civil War, Lincoln's young private secretaries, John Hay and John Nicolay, affectionately referred to their boss as “the Tycoon” in their letters and diaries.",
+    "By the early twentieth century the word had drifted from politics to money. A tycoon became a powerful business leader, a captain of oil, railways or newspapers. The shogunate itself ended in 1868, but its borrowed title found steady work on Wall Street."
+  ]
+},
+{
+  "id": "ety-trivia", "s": "etymology",
+  "t": "Trivia comes from the place where three roads meet",
+  "d": "A Latin crossroads, a medieval syllabus, and a 1960s campus game.",
+  "w": "Trivium",
+  "r": ["ety-quiz", "ety-clue"],
+  "p": [
+    "In Latin, trivium meant a place where three roads meet: tri, three, and via, road. The related adjective trivialis described what you might hear at a crossroads, which is to say ordinary, common, everyday things.",
+    "Medieval universities borrowed trivium for something more respectable. The seven liberal arts were split into the quadrivium, the four roads of arithmetic, geometry, music and astronomy, and the trivium, the three roads of grammar, logic and rhetoric. As the foundational subjects, the trivium sat at the bottom of the ladder.",
+    "Which of these gave English “trivial,” meaning unimportant, is debated. Some point to the crossroads sense of commonplace; others to the trivium's status as basic schoolwork. Both probably helped.",
+    "The plural “trivia” as a name for small, odd facts is much newer. The essayist Logan Pearsall Smith used Trivia as a book title in 1902, and in the 1960s it became the name of a competitive game, when Columbia University students held trivia contests about pop culture. The crossroads chatter had become a sport."
+  ]
+},
+{
+  "id": "jew-latkes", "s": "jewish",
+  "t": "The first Hanukkah latkes were made of cheese, not potatoes",
+  "d": "How a heroine's story and a New World vegetable shaped a holiday food.",
+  "w": "Latke", "wi": "Book of Judith",
+  "r": ["jew-gelt", "jew-dreidel"],
+  "p": [
+    "Hanukkah foods are fried in oil to recall the story of a single day's supply of oil burning for eight days in the rededicated Temple. But the fried pancake of choice has changed over the centuries.",
+    "In medieval Europe, many Jews ate cheese dishes on Hanukkah. The custom was linked to Judith, the heroine of the Book of Judith, who in later retellings fed salty cheese and wine to the enemy general Holofernes. When he fell asleep, she cut off his head. Her story was attached to Hanukkah, and so were dairy foods.",
+    "The potato is a New World crop and did not become a cheap staple in Eastern Europe until the late eighteenth and nineteenth centuries. Once it did, grated potato pancakes became the everyday fried treat, and the Yiddish word latke, from a Slavic word for a small pancake, stuck to them.",
+    "Some families still make cheese latkes, and in Israel the jelly doughnut, sufganiyah, rivals the latke entirely. The oil stays constant. What goes into it keeps changing."
+  ]
+},
+{
+  "id": "jew-gelt", "s": "jewish",
+  "t": "Hanukkah gelt remembers a coin with real political weight",
+  "d": "Before chocolate, Hanukkah money was actual money.",
+  "w": "Hanukkah gelt",
+  "r": ["jew-latkes", "jew-menorah"],
+  "p": [
+    "Gelt is simply the Yiddish word for money. Giving coins at Hanukkah is an old custom, and the chocolate version wrapped in gold foil is a much more recent one.",
+    "One reason coins feel right for the holiday goes back to the Maccabees themselves. According to the First Book of Maccabees, after the revolt a Seleucid king granted Simon, the last surviving Maccabee brother, permission to mint coins. Minting your own money was a sign of independence, and Jewish coins of the Hasmonean dynasty that followed survive today.",
+    "The modern custom is usually traced to Eastern Europe. By around the seventeenth century, families in Poland gave money to children, partly so they could pass a gift to their teachers. Hasidic rebbes later handed out coins to visitors during the holiday, and some recipients kept them as charms.",
+    "Chocolate coins already existed in Europe in other seasonal traditions, and in the twentieth century American candy makers began selling them as Hanukkah gelt. Today the foil-wrapped kind is also the usual currency for games of dreidel."
+  ]
+},
+{
+  "id": "jew-tekhelet", "s": "jewish",
+  "t": "A lost blue dye was rediscovered in a sea snail",
+  "d": "For centuries, nobody knew how to make the blue thread the Torah commands.",
+  "w": "Tekhelet", "wi": "Hexaplex trunculus",
+  "r": ["jew-kippah", "inv-pencil"],
+  "p": [
+    "The Book of Numbers tells Israelites to put fringes, tzitzit, on the corners of their garments, with a thread of tekhelet, a particular blue. Ancient sources say the dye came from a sea creature and was extremely costly.",
+    "Somewhere in late antiquity, possibly around the seventh century, the knowledge of how to make it was lost. Jewish law did not stop the commandment of fringes, so for well over a thousand years most Jews wore plain white ones.",
+    "Scholars and rabbis kept searching. In the 1880s, the Hasidic Radzyner Rebbe proposed a dye made from the cuttlefish, and some of his followers still use it. In 1913, Isaac Herzog, later Chief Rabbi of Israel, wrote a doctoral thesis pointing toward a Mediterranean snail now called Hexaplex trunculus, though its dye tended to come out purple.",
+    "In the 1980s, the Israeli chemist Otto Elsner found that exposing the dye to sunlight during processing turns it from purple to blue. Since then, an organization called Ptil Tekhelet has produced blue threads from the snail. Not everyone accepts the identification, but many observant Jews now wear the blue thread again."
+  ]
+},
+{
+  "id": "jew-geniza", "s": "jewish",
+  "t": "A synagogue storeroom held a thousand years of paperwork",
+  "d": "Because nothing with God's name could be thrown away, everything was kept.",
+  "w": "Cairo Geniza", "wi": "Solomon Schechter",
+  "r": ["jew-ketubah", "tech-ramac"],
+  "p": [
+    "Jewish custom says that worn-out texts containing the name of God should not be thrown away. Instead they are stored in a geniza until they can be buried. At the Ben Ezra Synagogue in Fustat, Old Cairo, the community stored them and simply never got around to the burying.",
+    "For roughly a thousand years, people deposited not just sacred books but letters, contracts, shopping lists, marriage documents, medical prescriptions and children's writing exercises. The dry Egyptian climate preserved them.",
+    "In 1896, two Scottish scholars, the twin sisters Agnes Lewis and Margaret Gibson, showed a Cambridge rabbi named Solomon Schechter a fragment they had bought in Egypt. He recognized it as part of the lost Hebrew original of the Book of Ben Sira. Schechter traveled to Cairo and brought back crates of material.",
+    "The Cairo Geniza holds an estimated several hundred thousand fragments, most now at Cambridge University Library. Historians use it to reconstruct the daily life, trade and family relationships of medieval Mediterranean Jews in astonishing detail. It is, in effect, an unindexed archive that is still being catalogued."
+  ]
+},
+{
+  "id": "jew-orange", "s": "jewish",
+  "t": "The real story of the orange on the seder plate",
+  "d": "A popular tale about it is wrong, and the woman who started it says so.",
+  "w": "Passover Seder", "wi": "Susannah Heschel",
+  "r": ["jew-afikomen", "jew-bat-mitzvah"],
+  "p": [
+    "Many families now place an orange on the Passover seder plate alongside the traditional items. The custom is only a few decades old, and it began with the scholar Susannah Heschel.",
+    "A widely repeated version of the story says a man once told her that a woman belongs on the bimah, the synagogue's raised platform, like an orange belongs on the seder plate. In that telling, the orange became a defiant symbol of women's equality.",
+    "Heschel has said that is not what happened. In the early 1980s she encountered a feminist practice of placing a crust of bread on the seder plate, which she felt sent the wrong message during a holiday when bread is forbidden. Instead she suggested an orange to stand for the inclusion of gay and lesbian Jews and others who felt marginalized.",
+    "She also asked participants to spit out the seeds, as a gesture of rejecting hatred. The orange became popular, but the story of its origin was retold in a way that left out the people it was meant to welcome."
+  ]
+},
+{
+  "id": "jew-tashlikh", "s": "jewish",
+  "t": "On Rosh Hashanah, some Jews toss their sins into a river",
+  "d": "The tashlikh ceremony is newer than the verse it is built on.",
+  "w": "Tashlikh",
+  "r": ["jew-shofar", "jew-tu-bishvat"],
+  "p": [
+    "On the afternoon of Rosh Hashanah, the Jewish New Year, many Jews walk to a river, lake or the sea, recite prayers and symbolically cast away their sins. The ceremony is called tashlikh, a Hebrew word meaning “you will cast.”",
+    "The name comes from a verse near the end of the Book of Micah, which says God will cast all their sins into the depths of the sea. The verse is ancient, but the ceremony is not mentioned in the Talmud.",
+    "The earliest clear description comes from Rabbi Jacob Moelin, known as the Maharil, in Germany in the late fourteenth or early fifteenth century. Over time it spread widely, and later mystics added their own meanings. Some rabbis were cautious about it, worried it looked like magic.",
+    "Many people throw bread crumbs into the water to stand for their sins, though some authorities discourage it because feeding animals on a holiday raises legal questions. In cities, people crowd onto bridges and riverbanks. In New York, the Brooklyn Bridge is a popular spot."
+  ]
+},
+{
+  "id": "inv-harrison", "s": "inventions",
+  "t": "A self-taught carpenter solved longitude with a clock",
+  "d": "John Harrison spent decades building brass timekeepers to win a prize.",
+  "w": "John Harrison",
+  "r": ["inv-antikythera", "sf-time-dilation"],
+  "p": [
+    "At sea in the eighteenth century, sailors could find their latitude from the sun, but longitude, their east-west position, was guesswork. Ships ran aground and crews died. In 1714 the British Parliament offered a prize of up to £20,000 for a practical solution.",
+    "The idea was simple. If you knew the exact time at home port and compared it with local noon, every hour of difference meant 15 degrees of longitude. The problem was building a clock that kept time on a rolling, damp ship.",
+    "John Harrison, a Yorkshire carpenter with no formal training, spent most of his life on it. His first three marine clocks, H1 to H3, were large brass machines with remarkable inventions inside. His breakthrough, H4, finished in 1759, looked like an oversized pocket watch. On a trial voyage to Jamaica it lost only about five seconds.",
+    "The Board of Longitude kept asking for more proof and paid him only in part. In his old age, with help from King George III, Harrison received a further reward from Parliament in 1773. His clocks are now on display at the Royal Observatory in Greenwich."
+  ]
+},
+{
+  "id": "inv-pencil", "s": "inventions",
+  "t": "There has never been any lead in a pencil",
+  "d": "A graphite mine in England and a wartime shortage in France made the pencil.",
+  "w": "Pencil",
+  "r": ["ety-muscle", "inv-postit"],
+  "p": [
+    "In the 1500s, a deposit of unusually pure graphite was found at Borrowdale in England's Lake District. Local tradition says it was exposed when a storm uprooted trees. People found it left a dark mark and was useful for marking sheep.",
+    "Nobody yet knew what it was. It looked like a metal, so it was called black lead or plumbago, and the name “lead” stuck. The word graphite was only coined in 1789, from the Greek graphein, to write. The Borrowdale mine was so valuable that it was guarded.",
+    "Early pencils were sticks of the solid mineral wrapped in string or wood. In 1795, during the wars that cut France off from English graphite, the French inventor Nicolas-Jacques Conté found a way to mix powdered graphite with clay and bake it. Changing the proportions changed the hardness, the system behind today's grades like HB and 2B.",
+    "The word “pencil” is older than any of this. It comes from the Latin penicillus, “little tail,” which meant a fine artist's brush."
+  ]
+},
+{
+  "id": "inv-pneumatique", "s": "inventions",
+  "t": "Paris sent messages through air-powered tubes until 1984",
+  "d": "The pneumatique was the email of the boulevards.",
+  "w": "Paris pneumatic post",
+  "r": ["inv-telegraph", "tech-spam"],
+  "p": [
+    "In 1866, Paris opened a pneumatic post: a network of pipes that used compressed air to shoot canisters of messages between post offices. It started as a way to relieve the telegraph, carrying telegrams across town faster than messenger boys.",
+    "It soon opened to the public. You wrote on a special lightweight card or letter, handed it in, and it whizzed through tubes under the streets, mostly running alongside the sewers. At the other end, a messenger carried it the last stretch to the door. Parisians called these messages pneus or petits bleus, after the blue paper often used.",
+    "At its height the network ran for hundreds of kilometers, and a message could cross the city in a couple of hours. It turns up in French novels and films as the way to send an urgent invitation, an apology or a love note.",
+    "Telephones and fax machines gradually made it redundant, and the service closed in 1984. Berlin, Vienna and Prague had similar systems. Prague's lasted until floods damaged it in 2002."
+  ]
+},
+{
+  "id": "inv-traffic-light", "s": "inventions",
+  "t": "The first traffic light was gas-powered and it exploded",
+  "d": "London tried signals outside Parliament in 1868, a generation before cars.",
+  "w": "Traffic light", "wi": "J. P. Knight",
+  "r": ["inv-elevator", "inv-telegraph"],
+  "p": [
+    "Victorian London had a traffic problem made of horses, carriages, carts and pedestrians. In December 1868, a signal was installed near the Houses of Parliament to help people cross safely.",
+    "It was designed by John Peake Knight, a railway engineer, and borrowed directly from railway signaling. By day, a police officer raised or lowered semaphore arms. At night, gas lamps showed red for stop and green for caution, turned by hand.",
+    "A few weeks later, in January 1869, a gas leak caused the lamp to explode, injuring the policeman operating it. The experiment was soon abandoned, and London did not try traffic lights again for decades.",
+    "Electric traffic lights arrived in the United States in the twentieth century, with an early system installed in Cleveland, Ohio, in 1914. Automatic, timed lights followed, and the familiar three colors became standard. Knight's red and green, inherited from the railways, never went away."
+  ]
+},
+{
+  "id": "inv-escalator", "s": "inventions",
+  "t": "The escalator began as a fairground ride",
+  "d": "Its name was once a trademark, and Harrods reportedly kept brandy at the top.",
+  "w": "Escalator",
+  "r": ["inv-elevator", "inv-zipper"],
+  "p": [
+    "In 1892, the American inventor Jesse Reno patented what he called an inclined elevator. He installed one at Coney Island in 1896, where riders paid for the novelty of being carried up a moving slope.",
+    "Another inventor, Charles Seeberger, worked on a design with flat steps and joined with the Otis Elevator Company. He combined the Latin scala, steps, with “elevator” to make “escalator.” Their machine won a prize at the Paris Exposition of 1900, and Otis registered Escalator as a trademark.",
+    "Moving stairs were thrilling and slightly alarming. In 1898, Harrods in London installed its first moving staircase. Store lore says attendants waited at the top with brandy or smelling salts for shaken customers. The story is widely told, though it is hard to confirm in detail.",
+    "Like zipper and many other brand names, “escalator” became the ordinary word for the thing. In 1950, the United States Patent Office ruled it had become generic, and Otis lost its exclusive right to the name."
+  ]
+},
+{
+  "id": "inv-slide-rule", "s": "inventions",
+  "t": "Apollo astronauts carried slide rules to the Moon",
+  "d": "A 400-year-old calculating stick ruled engineering until 1972.",
+  "w": "Slide rule", "wi": "William Oughtred",
+  "r": ["tech-apollo", "ety-computer"],
+  "p": [
+    "In 1614 the Scottish mathematician John Napier published logarithms, a trick that turns multiplication into addition. A few years later Edmund Gunter drew logarithmic scales on a ruler, so you could add lengths with a pair of dividers.",
+    "Around 1622, the English clergyman William Oughtred had the decisive idea: put two logarithmic scales side by side and slide one against the other. Line up the numbers and you can read off a product or a quotient almost instantly. That is the slide rule.",
+    "For three and a half centuries, it was the engineer's constant companion. Bridges, aircraft, atomic reactors and rockets were designed with them. Apollo astronauts carried small Pickett slide rules on their missions as a backup for calculations.",
+    "The end came quickly. In 1972, Hewlett-Packard released the HP-35, a pocket calculator that could do scientific functions. Within a few years slide rule manufacturers stopped production, and a skill every engineering student once learned became a collector's hobby."
+  ]
+},
+{
+  "id": "tech-difference-engine", "s": "tech",
+  "t": "Babbage's engine finally ran, 150 years late",
+  "d": "London's Science Museum built his design to see if it worked.",
+  "w": "Difference engine", "wi": "Charles Babbage",
+  "r": ["tech-lovelace", "inv-jacquard"],
+  "p": [
+    "In the 1820s, Charles Babbage designed machines to calculate mathematical tables automatically, ending the errors that crept in when human computers worked them out by hand. His first Difference Engine was never finished, after disputes with his engineer and the British government over money.",
+    "Between 1847 and 1849, he designed an improved Difference Engine No. 2. He never built it. For a century and a half, people debated whether it could have worked with the engineering of his day, or whether Babbage was a brilliant dreamer whose ideas outran Victorian tools.",
+    "To mark the bicentenary of his birth, the Science Museum in London decided to find out. Working from his original drawings, they built the calculating section, completing it in 1991. It has around 8,000 parts, weighs about five tonnes, and is turned by a crank. It worked, correcting a handful of small errors in the plans along the way.",
+    "The printer and typesetting mechanism, also part of Babbage's design, was completed in 2000. A second copy was built for the technologist Nathan Myhrvold. Babbage was right."
+  ]
+},
+{
+  "id": "tech-hello-world", "s": "tech",
+  "t": "“hello, world” began in a 1972 Bell Labs tutorial",
+  "d": "Why almost every programmer's first program says the same thing.",
+  "w": "\"Hello, World!\" program", "wi": "Brian Kernighan",
+  "r": ["ety-algorithm", "tech-linux"],
+  "p": [
+    "When you learn a new programming language, the first exercise is almost always to make it print “Hello, world.” It checks that your tools work and shows the smallest possible complete program.",
+    "The tradition comes from Brian Kernighan at Bell Labs. In 1972 he wrote a tutorial for a language called B, a predecessor of C, and one example printed “hello, world.” He used it again in a 1974 internal memo about C.",
+    "It became famous through The C Programming Language, the 1978 book Kernighan wrote with Dennis Ritchie, C's creator. The book's first example prints hello, world, in lowercase with a comma, and an enormous number of programmers learned from it.",
+    "Since then, nearly every language tutorial has followed the custom. People collect hello world programs in hundreds of languages, from the elegant to the deliberately absurd. The phrase has comfortably outlived B, the language it was first written in."
+  ]
+},
+{
+  "id": "tech-z3", "s": "tech",
+  "t": "The first programmable computer was built in a Berlin apartment",
+  "d": "Konrad Zuse's relay machines started in his parents' living room.",
+  "w": "Z3 (computer)", "wi": "Konrad Zuse",
+  "r": ["tech-eniac", "tech-colossus"],
+  "p": [
+    "Konrad Zuse was a young German civil engineer who found structural calculations deadly dull. In 1936 he began building a machine to do them, in his parents' apartment in Berlin. That first machine, the Z1, was mechanical, made from thin metal plates, and was unreliable.",
+    "His Z3, completed in 1941, used about 2,600 telephone relays. It worked in binary, used floating-point numbers, and read its program from holes punched in discarded 35 millimeter movie film. It is widely regarded as the first working programmable, fully automatic digital computer.",
+    "The Z3 was destroyed in an Allied bombing raid on Berlin in 1943. Because of the war, Zuse's work was little known outside Germany for years. In 1998 the computer scientist Raúl Rojas showed that the Z3 was, in principle, Turing complete, though only with awkward tricks.",
+    "Zuse also designed Plankalkül, one of the first high-level programming languages, in the 1940s, and later founded one of Germany's first computer companies. A replica of the Z3 is on display at the Deutsches Museum in Munich."
+  ]
+},
+{
+  "id": "tech-colossus", "s": "tech",
+  "t": "Colossus helped win the war, then was erased from history",
+  "d": "Britain's codebreaking computer stayed secret for three decades.",
+  "w": "Colossus computer",
+  "r": ["tech-turing", "tech-z3"],
+  "p": [
+    "At Bletchley Park in the Second World War, British codebreakers attacked a German teleprinter cipher used by the high command, made by a Lorenz machine and nicknamed Tunny. Finding its settings by hand was painfully slow.",
+    "Tommy Flowers, an engineer at the Post Office research station, proposed an electronic machine using vacuum tubes, which many experts thought too unreliable. He built it anyway. The first Colossus, with about 1,600 tubes, was working in early 1944. An improved Mark 2, with about 2,400, was ready on 1 June 1944, days before the D-Day landings.",
+    "Colossus was electronic, digital and could be reconfigured with switches and plugs, though it was built for one kind of task rather than general computing. By the end of the war there were ten.",
+    "Afterward, most were dismantled and the documents destroyed. Flowers could not tell anyone what he had done, and for years histories of computing credited America's ENIAC with being first. The secret only began to come out in the 1970s. A working reconstruction, led by Tony Sale, now runs at Bletchley Park."
+  ]
+},
+{
+  "id": "tech-recaptcha", "s": "tech",
+  "t": "Solving CAPTCHAs once helped digitize old books",
+  "d": "Millions of people transcribed newspapers without knowing it.",
+  "w": "ReCAPTCHA", "wi": "Luis von Ahn",
+  "r": ["tech-turing", "inv-printing"],
+  "p": [
+    "In the early 2000s, websites needed a way to keep out bots. Researchers at Carnegie Mellon University, including Luis von Ahn, popularized the CAPTCHA, short for “Completely Automated Public Turing test to tell Computers and Humans Apart.” Distorted text was easy for people and hard for software.",
+    "Von Ahn realized that people around the world were spending a huge number of hours every day typing these squiggly words, and the effort was thrown away. What if it could do something useful?",
+    "The result was reCAPTCHA, launched in 2007. It showed two words. One was a known control word. The other came from a scanned book or newspaper page that optical character recognition software had failed to read. If enough people typed the same answer, it was accepted. The project helped digitize the archives of The New York Times and books for Google, which bought reCAPTCHA in 2009.",
+    "Later versions moved to images and invisible checks of behavior. Von Ahn went on to co-found Duolingo, another project built on putting small bursts of human effort to work."
+  ]
+},
+{
+  "id": "tech-404", "s": "tech",
+  "t": "The “Room 404” story about the web is a myth",
+  "d": "A popular origin story for “Not Found” doesn't hold up.",
+  "w": "HTTP 404", "wi": "CERN",
+  "r": ["tech-web", "ety-sincere"],
+  "p": [
+    "A story circulates online that the World Wide Web's first servers lived in Room 404 at CERN, and when a file couldn't be found, people got a message saying “Room 404: file not found.” It is a neat tale. There is no evidence for it.",
+    "The real explanation is more prosaic and, for an information architect, more satisfying. When Tim Berners-Lee and his colleagues defined the Hypertext Transfer Protocol in the early 1990s, they grouped status codes by their first digit.",
+    "Codes in the 200s mean success. The 300s mean redirection. The 400s mean the client made an error, such as asking for something that does not exist, and the 500s mean the server failed. Within the 400s, 400 is a bad request, 401 is unauthorized, 403 is forbidden and 404 is not found. It is simply a slot in a numbering scheme.",
+    "Thanks to the web's growth, 404 escaped the protocol into ordinary speech. People describe someone absent-minded as “404,” and designers turn error pages into small works of art."
+  ]
+},
+{
+  "id": "mus-paganini", "s": "music",
+  "t": "Paganini was so good, people said he'd sold his soul",
+  "d": "The rumors followed the violinist even after his death.",
+  "w": "Niccolò Paganini",
+  "r": ["mus-strad", "sf-frankenstein"],
+  "p": [
+    "Niccolò Paganini, born in Genoa in 1782, was the most famous violinist of his age. He played with a speed, range and trickery that audiences had never heard: lightning runs, harmonics, left-hand pizzicato, entire pieces on a single string.",
+    "His appearance helped the legend. He was gaunt and pale, with long limbs and dark clothes, and audiences whispered that his skill must have come from a pact with the Devil. Paganini did little to discourage it, since mystery sold tickets. Some modern doctors have speculated that a connective tissue condition gave his fingers unusual flexibility, but that cannot be proven.",
+    "The rumors had real consequences. When he died in Nice in 1840 without receiving the last rites, the local bishop refused him a church burial. His body was kept unburied for years and moved several times before finally being laid to rest in Parma decades later.",
+    "His 24 Caprices for solo violin remain a test for every serious violinist. The final one inspired variations by Brahms, Liszt and Rachmaninoff."
+  ]
+},
+{
+  "id": "mus-taglioni", "s": "music",
+  "t": "La Sylphide made dancing on the toes look like flying",
+  "d": "Marie Taglioni's 1832 role changed what a ballerina could be.",
+  "w": "La Sylphide", "wi": "Marie Taglioni",
+  "r": ["mus-swan-lake", "mus-nutcracker"],
+  "p": [
+    "Dancers had experimented with rising onto the tips of their toes before the 1830s, sometimes helped by wires. But Marie Taglioni, in La Sylphide at the Paris Opera in 1832, made it part of the poetry of ballet rather than a stunt.",
+    "The ballet was choreographed by her father, Filippo Taglioni. She played a sylph, an airy forest spirit who enchants a young Scotsman on his wedding day. Rising onto her toes, she seemed to barely touch the ground.",
+    "Her shoes were soft satin slippers, darned at the tips for support, nothing like today's stiffened pointe shoes. Her costume, a light, bell-shaped white skirt, became the model for the Romantic tutu. La Sylphide helped launch an era of ballets about supernatural women, including Giselle.",
+    "Filippo Taglioni's original version is lost. The La Sylphide most often performed today is a different production, created in Copenhagen in 1836 by August Bournonville to new music, and the Royal Danish Ballet has kept it alive ever since."
+  ]
+},
+{
+  "id": "mus-allegri", "s": "music",
+  "t": "Mozart wrote down a secret piece after hearing it once",
+  "d": "Allegri's Miserere, and the teenager who took it out of the Vatican.",
+  "w": "Mozart in Italy", "wi": "Sistine Chapel",
+  "r": ["mus-requiem", "jew-kol-nidre"],
+  "p": [
+    "Gregorio Allegri composed his Miserere, a setting of Psalm 51, in the 1630s for the papal choir to sing in the Sistine Chapel during Holy Week. It became one of the chapel's prized possessions, and copies were not supposed to circulate.",
+    "In April 1770, the fourteen-year-old Wolfgang Amadeus Mozart was in Rome with his father, Leopold. They heard the Miserere in the chapel, and afterward Wolfgang wrote the whole piece out from memory. According to Leopold's letters, he went back later in the week to check and correct his manuscript.",
+    "It is a genuine feat, though the legend has grown. The ban on copying was never absolute, and the music had some repeated patterns that made it easier to remember. Within a year, the English music historian Charles Burney published a version.",
+    "There is a twist. The soaring high C that makes today's performances famous was probably not in Allegri's original. It seems to have crept in through later transcriptions and an editing mix-up. The beloved Miserere we hear is partly a happy accident."
+  ]
+},
+{
+  "id": "mus-mendelssohn", "s": "music",
+  "t": "A 20-year-old Mendelssohn brought Bach back to life",
+  "d": "The 1829 St Matthew Passion revival changed how we treat old music.",
+  "w": "St Matthew Passion", "wi": "Felix Mendelssohn",
+  "r": ["mus-goldberg", "mus-pachelbel"],
+  "p": [
+    "After Johann Sebastian Bach died in 1750, much of his music faded from public life. Musicians still studied his keyboard works, but his large choral pieces were rarely performed. Tastes had moved on.",
+    "Felix Mendelssohn grew up in Berlin surrounded by Bach. His teacher, Carl Friedrich Zelter, was a Bach enthusiast, and as a teenager Felix received a copy of the score of the St Matthew Passion. He became determined to perform it.",
+    "On 11 March 1829, Mendelssohn, just twenty years old, conducted the St Matthew Passion at the Berlin Singakademie. It was abridged and adapted for his time, but it was a sensation. Further performances followed, and interest in Bach surged across Germany.",
+    "The revival helped shape a new idea: that a concert could revive great music from the past, not just play the latest works. The Bach Society, founded in 1850, began publishing his complete works. The modern classical repertoire, with its canon of old masters, owes a lot to one young man's stubbornness."
+  ]
+},
+{
+  "id": "mus-planets", "s": "music",
+  "t": "Holst's The Planets has no Earth and, officially, no Pluto",
+  "d": "A suite about astrology outlived a change in astronomy.",
+  "w": "The Planets", "wi": "Gustav Holst",
+  "r": ["sf-dyson", "mus-bolero"],
+  "p": [
+    "Gustav Holst composed The Planets between 1914 and 1917. It was first performed privately in London in September 1918, conducted by Adrian Boult. It has seven movements, from Mars, the Bringer of War, to Neptune, the Mystic.",
+    "Earth is missing because the suite is not really about astronomy. Holst was interested in astrology, and each movement depicts the character traditionally associated with a planet. Earth has no astrological character in that sense.",
+    "Pluto is missing for a simpler reason: it was not discovered until 1930. Holst lived until 1934 and showed no interest in adding it. In 2000, the British composer Colin Matthews wrote Pluto, the Renewer, commissioned by the Hallé Orchestra, to follow Neptune.",
+    "Then, in 2006, the International Astronomical Union reclassified Pluto as a dwarf planet. Some orchestras play Matthews's piece and some do not. Meanwhile, the menacing Mars and the noble Jupiter shaped generations of film music, including many scores for space adventures."
+  ]
+},
+{
+  "id": "mus-haydn-skull", "s": "music",
+  "t": "Haydn's head was buried 145 years after the rest of him",
+  "d": "A phrenologist stole the composer's skull days after the funeral.",
+  "w": "Joseph Haydn",
+  "r": ["mus-surprise", "mus-requiem"],
+  "p": [
+    "Joseph Haydn died in Vienna in 1809. Within days, a man named Joseph Carl Rosenbaum, who had worked for Haydn's patrons, the Esterházy family, bribed the gravedigger and removed the composer's head.",
+    "Rosenbaum and his friend Johann Peter were followers of phrenology, the now discredited idea that the shape of the skull reveals talent and character. They wanted to study Haydn's genius. Rosenbaum kept the skull in a special case at his home.",
+    "In 1820, Prince Esterházy had Haydn's remains moved to Eisenstadt and discovered the head was missing. Under pressure, Rosenbaum handed over a different skull. The real one passed through other hands and in 1895 went to the Society of Friends of Music in Vienna, where it was displayed.",
+    "Only in 1954 was Haydn's skull reunited with his body in the Bergkirche in Eisenstadt. The substitute skull was never removed, so Haydn's tomb now contains two. It is a strange resting place for the cheerful composer of the Surprise Symphony."
+  ]
+},
+{
+  "id": "sf-nautilus", "s": "scifi",
+  "t": "Captain Nemo's Nautilus was named after a real submarine",
+  "d": "Verne's fictional sub borrowed a name, then lent it back.",
+  "w": "Nautilus (fictional submarine)", "wi": "USS Nautilus (SSN-571)",
+  "r": ["inv-turtle", "sf-verne-moon"],
+  "p": [
+    "In 1800, the American inventor Robert Fulton, later famous for steamboats, built a working submarine in France and offered it to Napoleon's government. He called it Nautilus. It was hand-cranked, and despite promising tests, the French lost interest.",
+    "Jules Verne gave the same name to Captain Nemo's submarine in Twenty Thousand Leagues Under the Seas, serialized from 1869 to 1870. Verne's Nautilus is a much grander machine, powered by electricity, with a library, a salon and a pipe organ.",
+    "Verne was writing at a moment when real submarines were still clumsy and dangerous, yet he imagined a vessel that could stay submerged for long periods and travel the world. He mentions real experiments of his era, and his story inspired later engineers.",
+    "The name came back to reality with a flourish. In 1954 the United States launched USS Nautilus, the world's first nuclear-powered submarine. In 1958 it became the first vessel to pass under the North Pole, a journey Captain Nemo would have appreciated."
+  ]
+},
+{
+  "id": "sf-waldo", "s": "scifi",
+  "t": "Robot hands are called waldos after a Heinlein character",
+  "d": "A 1942 story named a real tool of nuclear labs and space stations.",
+  "w": "Waldo (short story)", "wi": "Remote manipulator",
+  "r": ["sf-robot", "sf-grok"],
+  "p": [
+    "In 1942, Robert Heinlein published a story called “Waldo” in Astounding Science Fiction, under the pen name Anson MacDonald. Its hero, Waldo Farthingwaite-Jones, is a genius born with a severe muscle weakness who lives in an orbiting home.",
+    "Waldo designs mechanical hands that copy the movements of his own hands, amplifying his weak gestures into strong ones, or shrinking them for delicate work. In the story, the devices are named after him.",
+    "Within a few years, real ones appeared. As nuclear research grew after the war, scientists needed to handle radioactive materials safely from behind shielding. Engineers built master-slave manipulators, in which a person moves handles and remote arms copy every motion. People in the field called them waldos, borrowing Heinlein's name.",
+    "The word stuck in engineering and puppetry. Remote manipulators now work in hot cells, deep-sea robots and surgical systems, and puppeteers use the term for motion-capture rigs that drive animatronic creatures. Few science fiction characters have had such practical namesakes."
+  ]
+},
+{
+  "id": "sf-grok", "s": "scifi",
+  "t": "Programmers “grok” thanks to a Martian in a 1961 novel",
+  "d": "Heinlein invented a word for understanding something completely.",
+  "w": "Grok", "wi": "Robert A. Heinlein",
+  "r": ["sf-waldo", "tech-spam"],
+  "p": [
+    "Robert Heinlein's 1961 novel Stranger in a Strange Land follows Valentine Michael Smith, a human raised by Martians who comes to Earth. One of the Martian words he uses is “grok.”",
+    "Literally, in the novel's Martian, grok means “to drink.” But it carries a much deeper sense: to understand something so thoroughly that it becomes part of you, the way water becomes part of the drinker. The novel spends a fair amount of time explaining what it means and what it doesn't.",
+    "The book won the Hugo Award and became a hit with the 1960s counterculture, and the word escaped. It was picked up by computer programmers, who needed a word for fully understanding a system, not just knowing how to use it. It appears in the Jargon File, the long-running dictionary of hacker slang.",
+    "Grok is now listed in major English dictionaries. It has also become a name for software products. Heinlein's Martian verb has spent more time in server rooms than on Mars."
+  ]
+},
+{
+  "id": "sf-dune-chilton", "s": "scifi",
+  "t": "Dune was published by a company known for car repair manuals",
+  "d": "Around twenty publishers turned down Frank Herbert's masterpiece.",
+  "w": "Frank Herbert",
+  "r": ["sf-dune-ecology", "sf-dune-machines"],
+  "p": [
+    "Frank Herbert's Dune first appeared as two serials in the magazine Analog in 1963 to 1965. Turning it into a book proved harder. Reportedly around twenty publishers rejected it. It was long, dense and full of invented terms, ecology and politics, not the usual space adventure.",
+    "It finally found a home with Chilton Books in Philadelphia, a company best known for its automobile repair manuals. An editor there, Sterling Lanier, himself a science fiction writer, had read the serial and pushed to publish it. It came out in 1965.",
+    "Sales started slowly, but Dune shared the Hugo Award for best novel in 1966 and won the first Nebula Award for best novel. Over the following decades it became one of the best-selling science fiction novels ever.",
+    "So the most famous book about desert ecology, sandworms and ornithopters was launched by the people who taught Americans how to fix their carburetors."
+  ]
+},
+{
+  "id": "sf-verne-paris", "s": "scifi",
+  "t": "Jules Verne's lost novel of 1960s Paris turned up in a safe",
+  "d": "His publisher rejected it in 1863. It saw print in 1994.",
+  "w": "Paris in the Twentieth Century", "wi": "Jules Verne",
+  "r": ["sf-verne-moon", "sf-nautilus"],
+  "p": [
+    "In 1863, early in his career, Jules Verne wrote a novel set in Paris in 1960. His publisher, Pierre-Jules Hetzel, turned it down, reportedly finding it too gloomy and unbelievable. Verne put it away.",
+    "The manuscript was presumed lost. In 1989, his great-grandson found it in a family safe. It was published in France in 1994, and in English in 1996.",
+    "The book imagines a city of glass towers, gas-powered cars, electric lighting and a network of calculating machines and telegraphs that could send images over wires, something like a fax. It describes a society obsessed with commerce and technology, where poetry and the arts are despised. The hero, a young poet, cannot find a place in it.",
+    "Not all of Verne's predictions are accurate, and the plot is thin compared with his later adventures. But the novel shows him thinking about the costs of technology as well as its marvels, a side of Verne that his cheerful adventure stories sometimes hide."
+  ]
+},
+{
+  "id": "sf-steampunk", "s": "scifi",
+  "t": "“Steampunk” was coined as a joke in a 1987 letter",
+  "d": "K. W. Jeter needed a name for his Victorian-flavored fantasies.",
+  "w": "Steampunk",
+  "r": ["sf-cyberspace", "inv-harrison"],
+  "p": [
+    "In the 1980s, cyberpunk was the hot word in science fiction, thanks to writers like William Gibson. Meanwhile three friends in California, K. W. Jeter, Tim Powers and James Blaylock, were writing fantastical novels set in Victorian England.",
+    "In April 1987, Jeter wrote a letter to the science fiction magazine Locus. He suggested, tongue in cheek, that their kind of “Victorian fantasies” needed a collective name and offered “steampunk.” The joke was that their books were the steam age's answer to cyberpunk.",
+    "His own Morlock Night from 1979 was a sequel of sorts to H. G. Wells's The Time Machine, and Powers's The Anubis Gates and Blaylock's Homunculus belong to the same circle. Earlier works with a similar flavor exist, including Verne and Wells themselves, but Jeter's letter gave the genre its label.",
+    "Steampunk grew into an aesthetic of brass gears, goggles, airships and wood-and-copper gadgets, alive in fashion, film and maker culture. It keeps imagining a future that the Victorians might have built."
+  ]
+}
+]
