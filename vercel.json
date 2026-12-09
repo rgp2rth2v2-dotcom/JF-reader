@@ -1,0 +1,5 @@
+{
+  "functions": {
+    "api/read.js": { "includeFiles": "{data/**,daily.json}", "maxDuration": 20 }
+  }
+}

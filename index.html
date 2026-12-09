@@ -229,6 +229,25 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .rbar{position:sticky;top:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:env(safe-area-inset-top) 8px 0;height:var(--topH);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:2;border-bottom:1px solid var(--line)}
 .rbar h1{margin:0;font:600 19px/1 var(--sans)}
 .rbar .r{display:flex;justify-content:flex-end;gap:4px}
+/* Web / Reader View toggle */
+.seg{display:none;background:var(--line);border-radius:999px;padding:4px;gap:2px}
+#reader.rv-on .seg{display:inline-flex}
+#reader.rv-on #rtitle{display:none}
+.seg button{font:600 18px/1 var(--sans);white-space:nowrap;padding:10px 20px;border-radius:999px;min-height:44px;color:var(--mute)}
+.seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.rv{font:400 var(--rs)/1.65 var(--serif)}
+.rv p,.rv li{margin:0 0 1.05em}
+.rv h2,.rv h3,.rv h4,.rv h5{font:600 28px/1.2 var(--cond);margin:1.4em 0 .5em}
+.rv img{display:block;max-width:100%;height:auto;margin:18px auto;border-radius:2px}
+.rv figure{margin:22px 0}
+.rv figcaption{font:400 18px/1.45 var(--sans);color:var(--mute);margin-top:6px}
+.rv blockquote{margin:22px 0;padding:4px 0 4px 18px;border-left:4px solid var(--g);font-style:italic}
+.rv a{color:var(--gd)}
+.rv table{display:block;overflow-x:auto;border-collapse:collapse;font-size:18px}
+.rv td,.rv th{border:1px solid var(--line);padding:6px 10px}
+.rv pre{white-space:pre-wrap;font-size:18px}
+.rvwait{font:600 24px/1.4 var(--sans);color:var(--mute);text-align:center;padding:40px 0}
+.rvfrom{font:600 19px/1.4 var(--sans);color:var(--mute);margin:0 0 18px}
 article{max-width:760px;margin:0 auto;padding:0 max(5vw,18px) 90px}
 article .pbox{aspect-ratio:16/9;margin:22px 0 18px;border-radius:2px}
 article h2{font:600 clamp(34px,4.8vw,52px)/1.06 var(--cond);margin:0 0 14px;text-wrap:balance}
@@ -356,7 +375,7 @@ body.covermode #deck{top:0;bottom:0}
 <aside id="menu" aria-label="Menu"><div class="mleft" id="mleft"></div><div class="mright" id="mright"></div></aside>
 <div id="settings" role="dialog" aria-label="Settings"></div>
 <div id="reader" role="dialog" aria-modal="true" aria-label="Story">
-  <div class="rbar"><div><button class="ib" id="close" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div><h1 id="rtitle"></h1><div class="r"><button class="ib" id="rsave" aria-label="Save to Read Later"></button></div></div>
+  <div class="rbar"><div><button class="ib" id="close" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div><div style="text-align:center"><h1 id="rtitle"></h1><div class="seg" id="rseg" role="group" aria-label="View"><button data-m="web">Web</button><button data-m="reader" class="on">Reader View</button></div></div><div class="r"><button class="ib" id="rsave" aria-label="Save to Read Later"></button></div></div>
   <article id="article"></article>
 </div>
 <script src="data/links.js"></script>
@@ -1029,11 +1048,63 @@ function autoRelated(s, n){
   }).sort((a, b) => b.score - a.score).slice(0, n).map(r => r.x);
 }
 
+// ---------- Reader View ----------
+// Articles open inside JoeyFlip as clean text with no ads. The helper on Vercel (api/read.js)
+// fetches the article; if it can't (paywall, blocked site), a big button opens the publisher's page.
+const READER_API = ""; // set to "https://<vercel-project>.vercel.app/api/read" once the helper is live
+const rvCache = {};
+let rvOpen = null;
+function rvGet(url){
+  if (!rvCache[url]) rvCache[url] = fetch(READER_API + "?url=" + encodeURIComponent(url))
+    .then(r => r.json()).catch(() => ({ ok: false }))
+    .then(j => { if (!j || !j.ok) delete rvCache[url]; return j || { ok: false }; });
+  return rvCache[url];
+}
+function rvOriginal(s){ return '<a class="deeper" href="' + esc(s.url) + '" target="_blank" rel="noopener"><small>Read the original</small><b>' + esc(s.src || "Source") + '</b><span>Open the article ›</span></a>'; }
+function openReaderView(s){
+  current = s; read[s.id] = Date.now(); store.set("read", read);
+  if (!saved[s.id]) { saved[s.id] = Date.now(); store.set("saved", saved); }
+  rvOpen = { s, mode: "reader", at: Date.now() };
+  $("#rtitle").textContent = hash(s);
+  $("#rseg").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.m === "reader"));
+  const head = '<h2>' + esc(s.t) + '</h2><p class="rvfrom">' + esc(s.src || "") + (s.by ? " · " + esc(s.by) : "") + '</p>';
+  const rel = related(s, 2);
+  const relHtml = rel.length ? '<div class="keep"><small>Keep reading</small>' + rel.map(r =>
+    '<button class="rel" data-next="' + esc(r.id) + '"><div class="pbox">' + photo(r, r.s) + '</div><span><em style="color:var(--' + r.s + ')">' + esc(hash(r)) + '</em><b>' + esc(r.t) + '</b></span></button>').join("") + '</div>' : "";
+  $("#article").innerHTML = '<div class="pbox">' + photo(s, s.s) + '<span class="tag on-img">' + esc(hash(s)) + '</span></div>' + head + '<div class="rvwait">Getting the article ready…</div>';
+  setSaveBtn(); $("#rsave").style.visibility = "";
+  $("#reader").classList.add("open", "rv-on"); $("#reader").scrollTop = 0;
+  rvGet(s.url).then(j => {
+    if (!rvOpen || rvOpen.s !== s) return; // he already moved on
+    if (j.ok) {
+      const hasPic = /<img/i.test(j.content.slice(0, 1500));
+      $("#article").innerHTML = (hasPic ? "" : '<div class="pbox">' + photo(s, s.s) + '<span class="tag on-img">' + esc(hash(s)) + '</span></div>') +
+        head + '<div class="rv">' + j.content + '</div>' + rvOriginal(s) + relHtml;
+      // drop the article's own headline if it just repeats the one above
+      const norm = t => (t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      const h = $("#article .rv").querySelector("h1,h2,h3");
+      const firstP = $("#article .rv").querySelector("p");
+      const beforeText = h && (!firstP || (h.compareDocumentPosition(firstP) & Node.DOCUMENT_POSITION_FOLLOWING));
+      if (h && (beforeText || norm(h.textContent) === norm(s.t) || norm(h.textContent) === norm(j.title))) h.remove();
+    } else {
+      // could not get a clean copy: show the teaser and one big friendly button, never an error
+      $("#article").innerHTML = '<div class="pbox">' + photo(s, s.s) + '<span class="tag on-img">' + esc(hash(s)) + '</span></div>' + head +
+        '<p class="dek">' + esc(s.d) + '</p><p class="rvfrom">This one opens on the ' + esc(s.src || "publisher") + ' website.</p>' + rvOriginal(s) + relHtml;
+    }
+  });
+}
+$("#rseg").addEventListener("click", e => {
+  const b = e.target.closest("button[data-m]"); if (!b || !rvOpen) return;
+  if (b.dataset.m === "web") { pendingRate = fb[rvOpen.s.id] ? null : { id: rvOpen.s.id, at: Date.now() }; rvOpen.mode = "web"; window.open(rvOpen.s.url, "_blank", "noopener"); }
+});
+
 // ---------- reader ----------
 let current = null;
 function setSaveBtn(){ if (!current) return; $("#rsave").innerHTML = saved[current.id] ? I.check : I.plus; $("#rsave").style.color = saved[current.id] ? "var(--gd)" : ""; }
 function openStory(id){
   const s = STORIES.find(x => x.id === id) || Object.values(WIKI).flat().find(x => x.id === id); if (!s) return;
+  if (s.url && !s.wiki && !s.p.length && READER_API) { openReaderView(s); return; }
+  rvOpen = null; $("#reader").classList.remove("rv-on");
   if (s.url && !s.wiki && !s.p.length) { read[id] = Date.now(); store.set("read", read); if (!saved[id]) { saved[id] = Date.now(); store.set("saved", saved); } pendingRate = { id, at: Date.now() }; window.open(s.url, "_blank", "noopener"); setTimeout(show, 400); return; }
   current = s; read[id] = read[id] || Date.now(); store.set("read", read);
   const wiki = "https://en.wikipedia.org/wiki/" + encodeURIComponent(s.w.replace(/ /g, "_"));
@@ -1052,7 +1123,7 @@ function openStory(id){
 }
 function openQuote(){
   const f = french(); if (!f) return;
-  current = null;
+  current = null; rvOpen = null; $("#reader").classList.remove("rv-on");
   $("#rtitle").textContent = "French Phrase of the Day";
   $("#rsave").style.visibility = "hidden";
   $("#article").innerHTML = '<div class="pbox">' + photo(f, "french") + '</div>' +
@@ -1062,10 +1133,16 @@ function openQuote(){
     '<div class="dnote big"><span class="dav">L</span><div class="dtx"><small>For Liz</small><p>' + esc(lizLine()) + '</p></div></div>';
   $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
 }
-function closeStory(){ $("#reader").classList.remove("open"); current = null; show(); }
+function closeStory(){
+  const r = rvOpen; rvOpen = null;
+  $("#reader").classList.remove("open", "rv-on"); current = null; show();
+  // ask for a rating after a real read in Reader View (same rule as coming back from Safari)
+  if (r && r.mode === "reader" && Date.now() - r.at > 20000 && !fb[r.s.id]) setTimeout(() => openRate(r.s.id), 350);
+}
 $("#close").addEventListener("click", closeStory);
 $("#rsave").addEventListener("click", () => current && toggleSave(current.id));
 $("#article").addEventListener("click", e => {
+  const ra = e.target.closest(".rv a[href]"); if (ra) { e.preventDefault(); if (/^https?:/.test(ra.href)) window.open(ra.href, "_blank", "noopener"); return; }
   const n = e.target.closest("[data-next]"); if (n) { openStory(n.dataset.next); return; }
   const o = e.target.closest(".opt"); if (!o || !current || quiz[current.id] != null) return;
   const i = +o.dataset.i, q = current.q; quiz[current.id] = i; store.set("quiz", quiz);

@@ -1,0 +1,64 @@
+// JoeyFlip Reader View helper (runs on Vercel, not on GitHub Pages).
+// GET /api/read?url=<article url>
+// Fetches one article JoeyFlip links to, keeps only the story (Mozilla Readability),
+// cleans the HTML (DOMPurify) and returns it as JSON. Nothing is stored.
+// It only fetches URLs that appear in JoeyFlip's own data files, so it can't be used as an open proxy.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { JSDOM } from "jsdom";
+import { Readability } from "@mozilla/readability";
+import createDOMPurify from "dompurify";
+
+const DATA_FILES = ["data/links.js", "data/bookclub.js", "data/dogs.js", "data/french.js", "daily.json"];
+let known = null;
+function knownText(){
+  if (known != null) return known;
+  known = DATA_FILES.map(f => { try { return readFileSync(join(process.cwd(), f), "utf8"); } catch { return ""; } }).join("\n");
+  return known;
+}
+export function allowed(url){
+  let u; try { u = new URL(url); } catch { return false; }
+  if (u.protocol !== "https:") return false;
+  const t = knownText();
+  return t.includes('"' + url + '"') || t.includes("'" + url + "'");
+}
+
+const MIN_CHARS = 900; // shorter than this usually means a paywall, cookie wall or teaser page
+
+export function extract(html, url){
+  const dom = new JSDOM(html, { url });
+  const doc = dom.window.document;
+  // lazy-loaded images: promote data-src style attributes so pictures survive
+  doc.querySelectorAll("img").forEach(img => {
+    const lazy = img.getAttribute("data-src") || img.getAttribute("data-lazy-src") || img.getAttribute("data-original");
+    if (lazy && (!img.getAttribute("src") || img.getAttribute("src").startsWith("data:"))) img.setAttribute("src", lazy);
+  });
+  const art = new Readability(doc, { charThreshold: 400 }).parse();
+  if (!art || !art.content || (art.textContent || "").trim().length < MIN_CHARS) return { ok: false, reason: "no-article" };
+  const purify = createDOMPurify(new JSDOM("").window);
+  const content = purify.sanitize(art.content, {
+    ALLOWED_TAGS: ["p","br","a","em","i","strong","b","h2","h3","h4","h5","blockquote","ul","ol","li","figure","figcaption","img","picture","source","hr","sup","sub","table","thead","tbody","tr","td","th","pre","code"],
+    ALLOWED_ATTR: ["href","src","srcset","sizes","alt","title"],
+    ALLOW_DATA_ATTR: false
+  });
+  return { ok: true, title: art.title || "", byline: art.byline || "", site: art.siteName || "", content };
+}
+
+export default async function handler(req, res){
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  const url = String((req.query && req.query.url) || "");
+  if (!allowed(url)) { res.status(403).json({ ok: false, reason: "not-a-joeyflip-link" }); return; }
+  try {
+    const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 12000);
+    const r = await fetch(url, { signal: ctl.signal, redirect: "follow", headers: {
+      "User-Agent": "Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+      "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-US,en;q=0.9" } });
+    clearTimeout(timer);
+    if (!r.ok) { res.status(200).json({ ok: false, reason: "http-" + r.status }); return; }
+    const out = extract(await r.text(), r.url || url);
+    res.setHeader("Cache-Control", out.ok ? "public, s-maxage=86400, stale-while-revalidate=604800" : "public, s-maxage=3600");
+    res.status(200).json(out);
+  } catch (e) {
+    res.status(200).json({ ok: false, reason: "fetch-failed" });
+  }
+}
