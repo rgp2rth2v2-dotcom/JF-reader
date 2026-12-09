@@ -34,7 +34,7 @@ LAYOUT: top bar, flip deck, bottom bar; menu slides in from the right; stories o
 --g:#94c11a;--gd:#6f9410;--gink:#152006;
 --bg:light-dark(#ffffff,#121212);--ink:light-dark(#1b1b1b,#efefef);--mute:light-dark(#6d6d6d,#a3a3a3);
 --line:light-dark(#e3e3e3,#2c2c2c);--soft:light-dark(#f2f2f2,#1e1e1e);--panel:light-dark(#f4f4f4,#1a1a1a);
---etymology:#6a48c9;--jewish:#1f5fbf;--inventions:#d9581c;--tech:#0e8577;--music:#a3264b;--scifi:#3b36a6;--dogs:#c88a12;--misc:#5b5b5b;--wiki:#3d3d3d;
+--etymology:#6a48c9;--inventions:#d9581c;--tech:#0e8577;--music:#a3264b;--scifi:#3b36a6;--philosophy:#4b5563;--jewish:#1f5fbf;--dogs:#c88a12;--french:#2b4fa3;--book:#8a5a2b;--misc:#5b5b5b;--wiki:#3d3d3d;
 --topH:calc(64px + env(safe-area-inset-top));--botH:calc(50px + env(safe-area-inset-bottom));
 --sans:"Nunito Sans",system-ui,sans-serif;--cond:"Barlow Semi Condensed","Arial Narrow",sans-serif;--serif:"Source Serif 4",Georgia,serif;
 --rs:20px}
@@ -88,10 +88,28 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .mt .tt b{display:block;font:700 clamp(22px,2.9vw,34px)/1.08 var(--sans);text-shadow:0 1px 3px rgba(0,0,0,.45)}
 .mt .tt small{display:block;font:700 clamp(15px,1.7vw,19px)/1.25 var(--sans);margin-top:4px;text-shadow:0 1px 3px rgba(0,0,0,.5)}
 .mt .from{position:absolute;left:16px;bottom:16px;font:700 clamp(15px,1.8vw,21px)/1.25 var(--sans);text-transform:uppercase;text-shadow:0 1px 3px rgba(0,0,0,.55)}
-.mt .from em{display:block;font-style:normal;color:var(--g)}
+.mt .from em{display:block;font-style:normal;color:#d9f28c}
 .mt .glyph{place-items:end start;padding:0 0 14px 16px;font-size:clamp(34px,4.5vw,56px);color:rgba(255,255,255,.5)}
 .mt.story .tt b{font:700 clamp(19px,2.2vw,26px)/1.12 var(--cond)}
 .mt.blank{background:var(--soft)}
+.mt.quote{background:var(--g);color:#fff}
+.mt .qt{position:absolute;inset:0;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.mt .qt small{font:800 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.mt .qt b{font:400 clamp(17px,2vw,22px)/1.35 var(--serif);display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.mt .qt em{font:700 14px/1.2 var(--sans);font-style:normal;opacity:.9}
+.quotepg{position:absolute;inset:0;overflow-y:auto;padding:clamp(24px,6vw,80px);background:var(--g);color:#fff;text-align:left;touch-action:pan-y}
+.quotepg .qin{max-width:720px;margin:auto}
+.quotepg h4{font:800 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin:26px 0 8px}
+.quotepg p{font:400 19px/1.55 var(--serif)}.quotepg .who{font:400 18px/1.4 var(--sans)}
+.quotecard{background:var(--g);color:#fff;padding:clamp(22px,4vw,40px);margin:22px 0 10px}
+.quotecard small{font:800 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.quotecard blockquote{margin:16px 0;font:400 clamp(28px,4.2vw,44px)/1.25 var(--serif)}
+.quotecard .who{font:400 17px/1.4 var(--sans);margin:0}
+.qh{font:800 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gd);margin:26px 0 10px}
+.mt .qt i{font:400 13px/1.2 var(--sans);opacity:.8}
+.quotepg small{font:800 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.quotepg blockquote{margin:18px 0 18px;font:400 clamp(28px,4.2vw,48px)/1.25 var(--serif)}
+.quotepg p{font-size:18px;margin:0 0 24px}.quotepg .btn{background:#fff;color:var(--gd)}
 .mt.green{background:var(--g)}.mt.green .tt{background:none}.mt.green .tt b,.mt.green .tt small{text-shadow:0 1px 2px rgba(0,0,0,.25)}
 .mt .cnt{position:absolute;right:12px;bottom:12px;background:var(--g);color:var(--gink);font:800 13px/1 var(--sans);padding:5px 8px;border-radius:4px}
 /* section pages */
@@ -241,6 +259,65 @@ article .body p{font:400 var(--rs)/1.65 var(--serif);margin:0 0 1.05em}
 .next button{text-align:left;font:600 28px/1.15 var(--cond)}
 :focus-visible{outline:3px solid var(--g);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){#reader,#menu,#scrim,#settings{transition:none}}
+.passage .setting{font-style:italic;color:var(--mute,#666);margin:0 0 14px}
+.passage .ptext{white-space:pre-line;font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:1.6}
+.passage .ptext.verse{white-space:pre-wrap}
+.passage mark{background:rgba(58,36,214,.14);color:inherit;box-shadow:inset 0 -2px 0 var(--g);padding:1px 2px;border-radius:2px;font-weight:600}
+.passage .srcnote{font-size:13px;color:var(--mute,#777);margin-top:16px}
+#rate{position:fixed;inset:0;z-index:30;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.35)}
+#rate.on{display:flex}
+#rate .sh{background:var(--bg);color:var(--ink);width:min(640px,100%);max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+#rate h3{font:700 22px/1.2 "Barlow Semi Condensed",sans-serif;margin:0 0 4px}
+#rate .sub{color:var(--mute);font-size:15px;margin:0 0 16px}
+#rate .rb{display:flex;gap:8px;margin-bottom:14px}
+#rate .rb button,#rate .chips button{flex:1;border:1.5px solid var(--g);background:none;color:var(--ink);border-radius:10px;padding:12px 6px;font:600 16px "Nunito Sans",sans-serif}
+#rate .rb button[aria-pressed=true],#rate .chips button[aria-pressed=true]{background:var(--g);color:#fff}
+#rate .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#rate .chips button{flex:0 0 auto;padding:7px 12px;font-size:14px;border-width:1px;border-radius:20px}
+#rate textarea{width:100%;box-sizing:border-box;min-height:96px;border:1px solid var(--line,#ccc);border-radius:10px;padding:12px;font:16px/1.4 "Nunito Sans",sans-serif;background:var(--bg);color:var(--ink)}
+#rate .act{display:flex;gap:10px;margin-top:14px}
+#rate .act button{flex:1;border:0;border-radius:10px;padding:14px;font:700 16px "Nunito Sans",sans-serif;background:var(--soft);color:var(--ink)}
+#rate .act button.pri{background:var(--g);color:#fff}
+#rate .note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.ratebtn{border:1px solid var(--line,#ccc);background:none;color:var(--mute);border-radius:14px;padding:3px 10px;font:600 13px "Nunito Sans",sans-serif;margin-right:6px}
+.ratebtn.done{border-color:var(--g);color:var(--g)}
+#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font:600 15px "Nunito Sans",sans-serif;z-index:40;opacity:0;transition:opacity .3s;pointer-events:none}
+#toast.on{opacity:1}
+.cover{position:absolute;inset:0;overflow:hidden;background:#111;color:#fff;cursor:pointer}
+.cover>.ph,.cover>img,.cover>.art{position:absolute;inset:0;width:100%;height:100%}
+.cover .cshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 45%,rgba(0,0,0,.82) 100%)}
+.cover .clogo{position:absolute;left:4.5%;top:calc(3.5% + env(safe-area-inset-top));width:min(150px,22vw);aspect-ratio:1}
+.cover .clogo svg,.cover .cdot svg{width:100%;height:100%;display:block}
+.cover .cplus{position:absolute;right:4.5%;top:calc(3.5% + env(safe-area-inset-top));text-align:right;font:600 clamp(12px,1.8vw,17px)/1.35 "Nunito Sans",sans-serif;letter-spacing:.02em;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.cover .cplus b{display:block;color:#d9f28c;font-weight:700}
+.cover .cplus span{display:block}
+.cover .cbody{position:absolute;left:5.5%;right:16%;bottom:calc(5% + env(safe-area-inset-bottom))}
+.cover .cfor{display:block;color:#d9f28c;font:700 clamp(13px,1.9vw,18px) "Nunito Sans",sans-serif;letter-spacing:.06em;margin-bottom:8px}
+.cover h1{font:600 clamp(34px,6.6vw,68px)/1.08 "Source Serif 4",Georgia,serif;margin:0 0 18px;text-shadow:0 2px 12px rgba(0,0,0,.5);overflow-wrap:break-word}
+.cover .csrc{display:flex;gap:10px;align-items:center;font:600 clamp(13px,1.9vw,17px)/1.3 "Nunito Sans",sans-serif}
+.cover .csrc em{font-style:normal;color:#d9f28c}
+.cover .cdot{width:30px;height:30px;border-radius:50%;overflow:hidden;flex:none}
+.cover .cflip{position:absolute;right:0;bottom:24%;background:#000;color:#fff;border:0;padding:10px 16px 10px 14px;font:700 clamp(15px,2.2vw,22px) "Nunito Sans",sans-serif;letter-spacing:.03em}
+
+.cover h1.mid{font-size:clamp(30px,5.6vw,58px)}
+.cover h1.long{font-size:clamp(26px,4.7vw,48px)}
+body.covermode #top,body.covermode #bot{display:none}
+body.covermode #deck{top:0;bottom:0}
+.dnote{display:flex;align-items:center;gap:10px;margin:8px 0 6px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--g) 16%,var(--bg))}
+.dnote img,.dnote .dav{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--g)}
+.dnote .dav{display:grid;place-items:center;background:var(--g);color:var(--gink);font:800 20px/1 var(--cond)}
+.dnote p{margin:0;font:600 15px/1.3 var(--sans);color:var(--ink)}.dnote p b{color:var(--gd);margin-right:2px}
+.dnote.light{background:rgba(0,0,0,.42);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}.dnote.light p{color:#fff}.dnote.light p b{color:#d9f28c}
+.dnote.big{margin:24px 0}.dnote.big img,.dnote.big .dav{width:56px;height:56px}.dnote.big p{font-size:17px}
+.it.txt .dnote img,.it.txt .dnote .dav{width:34px;height:34px}.it.txt .dnote p{font-size:13.5px}
+.mt.fr{background:#2b4fa3}.mt.fr .qt i{display:block;margin-top:10px;font-style:normal;font-weight:700;color:#d9f28c}
+.frcard{text-align:center;padding:22px 0 8px}.frcard small{font:800 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gd)}
+.frcard h2{font:800 clamp(34px,6vw,56px)/1.05 var(--cond);margin:10px 0}.frcard .say{color:var(--mute);margin:0 0 6px}.frcard .mean{font-size:21px;font-weight:700;margin:0}
+.ex b{font-family:var(--serif);font-size:20px}
+.bookpg{height:100%;overflow:auto;background:var(--bg)}.bin{max-width:720px;margin:0 auto;padding:28px 24px 40px}
+.bin small{font:800 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gd)}.bin h2{font:800 clamp(32px,5vw,52px)/1.05 var(--cond);margin:10px 0 6px}
+.bin .who{color:var(--mute);margin:0 0 16px}.bin .bnote{font:700 18px/1.35 var(--sans);padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--g) 18%,var(--bg))}
+.bin h4{font:800 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gd);margin:26px 0 10px}.bin li{margin:0 0 10px;font-size:18px}
 </style>
 </head>
 <body>
@@ -249,48 +326,54 @@ article .body p{font:400 var(--rs)/1.65 var(--serif);margin:0 0 1.05em}
 <nav class="bot" id="bot"></nav>
 <div class="hint" id="hint" style="opacity:0"></div>
 <div id="scrim"></div>
+<div id="rate" aria-modal="true" role="dialog"><div class="sh" id="ratesh"></div></div><div id="toast"></div>
 <aside id="menu" aria-label="Menu"><div class="mleft" id="mleft"></div><div class="mright" id="mright"></div></aside>
 <div id="settings" role="dialog" aria-label="Settings"></div>
 <div id="reader" role="dialog" aria-modal="true" aria-label="Story">
   <div class="rbar"><div><button class="ib" id="close" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div><h1 id="rtitle"></h1><div class="r"><button class="ib" id="rsave" aria-label="Save to Read Later"></button></div></div>
   <article id="article"></article>
 </div>
-<script src="data/etymology.js"></script>
-<script src="data/jewish.js"></script>
-<script src="data/inventions.js"></script>
-<script src="data/tech.js"></script>
-<script src="data/music.js"></script>
-<script src="data/scifi.js"></script>
-<script src="data/more-etymology.js"></script>
-<script src="data/more-jewish.js"></script>
-<script src="data/more-inventions.js"></script>
-<script src="data/more-tech.js"></script>
-<script src="data/more-music.js"></script>
-<script src="data/more-scifi.js"></script>
+<script src="data/links.js"></script>
+<script src="data/french.js"></script>
+<script src="data/jokes.js"></script>
 <script src="data/dogs.js"></script>
+<script src="data/bookclub.js"></script>
 <script>
 {
 const APP = "JoeyFlip", READER = "Joey";
 const SECTIONS = {
-  etymology:{n:"Etymology",g:"Aa"},
-  jewish:{n:"Jewish Traditions",g:"א"},
+  etymology:{n:"Etymology",g:"Ety."},
   inventions:{n:"Inventions",g:"Pat."},
-  tech:{n:"Computers & Tech",g:"01"},
-  music:{n:"Classical Music",g:"♪"},
-  scifi:{n:"Sci-Fi Ideas",g:"∞"}
+  tech:{n:"Computers & Tech",g:"</>"},
+  music:{n:"Classical Music",g:"Op."},
+  scifi:{n:"Sci-Fi Ideas",g:"2049"},
+  philosophy:{n:"Philosophy",g:"Why?"},
+  jewish:{n:"Jewish Traditions",g:"5787"}
 };
-let STORIES = (window.STORIES || []).slice();
+const TODAY_ISO = (d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"))(new Date());
+const norm = s => { s.p = s.p || []; s.w = s.w || s.wi || ""; return s; };
+let STORIES = (window.STORIES || []).map(norm);
+const FRENCH = window.FRENCH || [];
+const BOOK = window.BOOKCLUB || null;
+const JOKES = window.JOKES || {}, JDOGS = window.JOKE_DOGS || [];
 const DOGS = window.DOGS || [];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = {
-  get(k, d){ try { const v = localStorage.getItem("jf-" + k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
-  set(k, v){ try { localStorage.setItem("jf-" + k, JSON.stringify(v)); } catch(e){} }
+  get(k, d){ try { const v = localStorage.getItem("jf3-" + k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem("jf3-" + k, JSON.stringify(v)); } catch(e){} }
 };
 let read = store.get("read", {}), saved = store.get("saved", {}), quiz = store.get("quiz", {});
+let fb = store.get("fb", {}), fbNote = store.get("fbnote", ""), fbSent = store.get("fbsent", 0), pendingRate = null;
+const RLAB = { 3: "Loved it", 2: "Fine", 1: "Not for me" };
+const RTAGS = { 3: ["More like this", "Great writing", "Learned something", "Love this source"],
+  2: ["Too long", "Already knew this", "Just OK topic"],
+  1: ["Boring topic", "Too long", "Paywall", "Too sad", "Already knew this", "Too similar to others", "Didn't load"] };
 let prefs = Object.assign({ flip: "book", size: "m" }, store.get("prefs", {}));
 if (prefs.flip === "auto") prefs.flip = "book";
 const now = new Date();
+const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+const old = s => read[s.id] && read[s.id] < todayStart; // opened before today
 const dayKey = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
 const dayNum = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
 let route = { name: "home" }, page = 0, searchQ = "", dogOffset = 0;
@@ -310,10 +393,7 @@ const I = {
 // Logo: a solid green square with the letters cut out in white blocks, like Flipboard's F.
 // Swap LOGO_ROWS to change the mark ("X" = white block).
 const LOGOS = {
-  jf2:   ["....XXX", "....XX.", "....XX.", "....XXX", "....XX.", "....XX.", "XX..XX.", ".XXXX.."],
-  jbold: ["...XXXX", "....XX.", "....XX.", "....XX.", "....XX.", "....XX.", "XX..XX.", ".XXXX.."],
-  jthin: ["..XXX", "...X.", "...X.", "...X.", "...X.", "X..X.", ".XX.."],
-  jf:    [".XXX", ".XX.", ".X..", "XX.."]
+  jf2: ["....XXX", "....XX.", "....XX.", "....XXX", "....XX.", "....XX.", "XX..XX.", ".XXXX.."]
 };
 const LOGO_ROWS = LOGOS.jf2;
 const LOGO_GAP = .12; // thin green lines between blocks
@@ -328,37 +408,35 @@ function logo(){
 
 // Better photos for stories whose own Wikipedia article leads with text, a diagram or a logo.
 // The story still links to its original article for "Read more".
-const IMAGE_FOR = {
-  "ety-nine-yards": "Kilt", "ety-salary": "Salt", "ety-goodbye": "Handshake", "ety-nice": "Geoffrey Chaucer",
-  "ety-mortgage": "Sealing wax", "ety-hello": "Candlestick telephone", "ety-sincere": "Venus de Milo",
-  "tech-spam": "Spam (food)", "tech-byte": "Magnetic-core memory", "tech-wifi": "Wireless router",
-  "sf-three-laws": "Isaac Asimov", "sf-clarke-orbit": "Syncom", "sf-warp": "Pillars of Creation",
-  "sf-cyberspace": "Cyberpunk", "sf-frankenstein": "Villa Diodati", "sf-time-dilation": "Global Positioning System",
-  "sf-tractor": "Acoustic levitation"
-};
+const IMAGE_FOR = {};
 STORIES.forEach(s => { if (IMAGE_FOR[s.id] && !s.wi) s.wi = IMAGE_FOR[s.id]; });
 
 // Cover art for each magazine tile: Wikipedia articles whose lead photos fit Joey's taste
 // (brass gears, Victorian machines, Jules Verne). The first one that has a photo is used.
 const COVERS = {
-  today: ["Prague astronomical clock", "Orrery", "Analytical Engine"],
-  etymology: ["Movable type", "Book of Kells", "Rosetta Stone"],
-  jewish: ["Hanukkah", "Hanukkah menorah", "Sefer Torah"],
-  inventions: ["Astrolabe", "Phonograph", "Orrery", "Printing press", "Steam engine"],
-  tech: ["Analytical Engine", "Difference engine", "ENIAC"],
-  music: ["Violin", "Wiener Musikverein", "Pipe organ"],
-  scifi: ["Twenty Thousand Leagues Under the Seas", "From the Earth to the Moon", "Nautilus (fictional submarine)"]
+  today: ["Orrery", "ENIAC", "Rosetta Stone"],
+  etymology: ["Rosetta Stone", "Book of Kells", "Library of Celsus"],
+  inventions: ["Astrolabe", "Phonograph", "Orrery"],
+  tech: ["ENIAC", "Difference engine", "Apollo Guidance Computer"],
+  music: ["Musikverein", "Vienna State Opera", "Palais Garnier"],
+  scifi: ["Nautilus (fictional submarine)", "Orion Nebula", "Very Large Telescope"],
+  philosophy: ["The School of Athens", "Hubble Ultra-Deep Field", "Socrates"],
+  jewish: ["Western Wall", "Dead Sea Scrolls", "Old New Synagogue"],
+  french: ["Paris"],
+  book: ["Library of Congress"]
 };
 function cover(key){
-  let list = COVERS[key] || [];
-  if (key === "today") list = list.slice(dayNum % list.length).concat(list.slice(0, dayNum % list.length));
-  const t = list.find(x => IMG[x]);
-  return t ? { w: t } : null;
+  // a different photo every day: the section's own article photos plus a few stock covers, rotated by date
+  const own = STORIES.filter(s => key === "today" || s.s === key).map(s => s.wi || s.w);
+  const list = [...new Set(own.concat(COVERS[key] || []))].filter(x => x && IMG[x]);
+  if (!list.length) return null;
+  const off = [...key].reduce((a, c) => a + c.charCodeAt(0), 0); // so sections don't all step together
+  return { w: list[(dayNum + off) % list.length] };
 }
 
 // Frame photos: if a photo's shape is far from its frame, show it whole over a blurred copy.
 window.jfFit = img => {
-  const box = img.parentNode; if (!box || img.classList.contains("fit")) return;
+  const box = img.parentNode; if (!box || img.classList.contains("fit") || box.closest(".cover")) return;
   const bw = box.clientWidth, bh = box.clientHeight; if (!bw || !bh || !img.naturalWidth) return;
   const ir = img.naturalWidth / img.naturalHeight, br = bw / bh, off = ir > br ? ir / br : br / ir;
   if (off > 1.45) { const bg = document.createElement("img"); bg.className = "bg"; bg.alt = ""; bg.src = img.src; box.insertBefore(bg, img); img.classList.add("fit"); }
@@ -373,9 +451,12 @@ function seeded(list, seed){
   return a;
 }
 const hello = () => { const h = now.getHours(); return h < 5 ? "Up late" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"; };
-const mins = s => Math.max(1, Math.round(s.p.join(" ").split(/\s+/).length / 200)) + " min read";
+const mins = s => !s.p.length ? (s.by ? "By " + s.by : "") : Math.max(1, Math.round(s.p.join(" ").split(/\s+/).length / 200)) + " min read";
 const secOf = s => s.wiki ? { n: "Wikipedia", g: "W" } : SECTIONS[s.s];
 const hash = s => "#" + secOf(s).n.replace(/\s*&\s*/g, " & ");
+// Good News: today's pick first, then everything else newest first
+const goodOrder = () => { const g = STORIES.filter(s => s.s === "good"); const today = g.filter(s => s.day && s.day <= TODAY_ISO).sort((a, b) => b.day.localeCompare(a.day))[0];
+  return (today ? [today] : []).concat(g.filter(s => s !== today).sort((a, b) => (b.date || "").localeCompare(a.date || ""))); };
 const unreadIn = k => STORIES.filter(s => s.s === k && !read[s.id]).length;
 const withImg = list => list.find(s => s && (s.wi ? IMG[s.wi] : IMG[s.w])) || list[0];
 const isWide = () => innerWidth > innerHeight;
@@ -404,7 +485,7 @@ async function searchWiki(q){
 let IMG = (store.get("img", { m: {} }).m) || {};
 async function loadImages(force){
   const cache = store.get("img", null);
-  const titles = [...new Set(STORIES.map(s => s.wi || s.w).concat(DOGS.map(d => d.w), Object.values(COVERS).flat()).filter(Boolean))];
+  const titles = [...new Set(STORIES.map(s => s.wi || s.w).concat(DOGS.map(d => d.w), FRENCH.map(f => f.w), BOOK && BOOK.w ? [BOOK.w] : [], Object.values(COVERS).flat()).filter(Boolean))];
   if (!force && cache && Date.now() - cache.t < 14 * 864e5 && titles.every(t => t in cache.m)) return;
   const map = {};
   for (let i = 0; i < titles.length; i += 45) {
@@ -428,10 +509,42 @@ function photo(o, key){
 }
 function att(s, light){
   return '<div class="att"><span class="a" style="background:var(--' + s.s + ')">' + esc(secOf(s).g.slice(0, 2)) + '</span>' +
-    '<span><b>' + APP + '</b> in <span class="u">' + esc(secOf(s).n) + '</span><br><span class="m">' + mins(s) + (read[s.id] ? ' · <span class="readmark">READ</span>' : "") + '</span></span>' +
+    '<span><b>' + esc(s.src || APP) + '</b> in <span class="u">' + esc(secOf(s).n) + '</span><br><span class="m">' + [s.date ? esc(new Date(s.date + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })) : "", esc(mins(s)), read[s.id] ? '<span class="readmark">READ</span>' : ""].filter(Boolean).join(" · ") + '</span></span>' +
+    (read[s.id] && !s.wiki ? '<button class="ratebtn' + (fb[s.id] ? ' done' : '') + '" data-rate="' + esc(s.id) + '">' + (fb[s.id] ? RLAB[fb[s.id].r] : 'Rate') + '</button>' : "") +
     (s.wiki ? "" : '<button class="plus' + (saved[s.id] ? " on" : "") + '" data-save="' + esc(s.id) + '" aria-label="Save to Read Later">' + (saved[s.id] ? I.check : I.plus) + '</button>') + '</div>';
 }
-const excerpt = s => '<p class="exc"><span class="bolt">⚡</span> <b>' + esc(secOf(s).n) + '</b> · ' + esc(s.p[0]) + '</p>';
+const excerpt = s => '<p class="exc"><span class="bolt">⚡</span> <b>' + esc(secOf(s).n) + '</b> · ' + esc(s.d || s.p[0] || "") + '</p>';
+
+// ---------- inside jokes from Dean (data/jokes.js) ----------
+const hnum = x => { let h = 2166136261; for (const c of x) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+const RX = {};
+const kwHit = (text, kw) => kw.some(k => (RX[k] = RX[k] || new RegExp("(^|[^a-z])" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(s|es)?([^a-z]|$)")).test(text));
+let NOTES = {};
+function pickLine(k, n){ const P = JOKES[k]; return { k, who: P.who, line: P.lines[(dayNum * 3 + n) % P.lines.length], img: P.img.length ? P.img[(dayNum + n) % P.img.length] : "" }; }
+function assignNotes(){
+  NOTES = {}; const used = {};
+  const order = seeded(STORIES, dayKey + "notes");
+  order.forEach(s => {
+    const text = " " + (s.t + " " + (s.d || "")).toLowerCase() + " ";
+    let pools = Object.keys(JOKES).filter(k => k !== "book" && k !== "liz" && JOKES[k].kw.length && kwHit(text, JOKES[k].kw));
+    if (/(^|[^a-z])(dog|dogs|puppy|puppies|canine|canines)([^a-z]|$)/.test(text)) JDOGS.forEach(k => { if (!pools.includes(k)) pools.push(k); });
+    pools = pools.filter(k => JOKES[k] && (used[k] || 0) < 2);
+    if (!pools.length || hnum(s.id + dayKey) % 100 > 85) return;
+    const k = pools[hnum(s.id) % pools.length]; NOTES[s.id] = pickLine(k, used[k] || 0); used[k] = (used[k] || 0) + 1;
+  });
+  // Buddy, editor-in-chief, stamps one more story a day
+  const stamp = order.find(s => !NOTES[s.id] && s.url);
+  if (stamp && JOKES.buddy && (used.buddy || 0) < 2) NOTES[stamp.id] = pickLine("buddy", used.buddy || 0);
+}
+assignNotes();
+function noteHtml(s, onImg){
+  const n = NOTES[s.id]; if (!n) return "";
+  return '<div class="dnote' + (onImg ? " light" : "") + '">' + (n.img ? '<img alt="" src="' + esc(n.img) + '">' : '<span class="dav">' + esc(n.who[0]) + '</span>') +
+    '<p>' + (n.line.includes(n.who.split(" ")[0]) ? "" : '<b>' + esc(n.who) + '</b> ') + esc(n.line) + '</p></div>';
+}
+const french = () => FRENCH.length ? FRENCH[((dayNum % FRENCH.length) + FRENCH.length) % FRENCH.length] : null;
+const lizLine = () => JOKES.liz ? JOKES.liz.lines[((dayNum % JOKES.liz.lines.length) + JOKES.liz.lines.length) % JOKES.liz.lines.length] : "";
+const bookDays = () => { if (!BOOK || !BOOK.date) return null; const d = Math.round((new Date(BOOK.date + "T12:00:00") - new Date(TODAY_ISO + "T12:00:00")) / 864e5); return d >= 0 && d <= 10 ? d : null; };
 
 // ---------- home (magazine grid) ----------
 function homeTiles(){
@@ -442,21 +555,41 @@ function homeTiles(){
   tiles.push({ w: 2, html: '<button class="mt wide" data-go="today">' + photo(cover("today") || tl, tl.s) +
     '<div class="tt"><b>Today\'s Edition</b><small>' + esc(hello()) + ', ' + READER + '</small></div>' +
     '<div class="from"><em>From</em>' + fromNames.map(esc).join("<br>") + '<br>&amp; more</div></button>' });
-  Object.keys(SECTIONS).forEach(k => {
+  const goods = goodOrder();
+  if (goods[0]) tiles.push({ w: 1, html: '<button class="mt" data-go="section:good">' + photo(goods[0], "good") + '<div class="tt"><b>#Good News</b><small>' + esc(goods[0].t) + '</small></div>' + (unreadIn("good") ? '<span class="cnt">' + unreadIn("good") + ' new</span>' : "") + '</button>' });
+  const bd = bookDays();
+  if (bd !== null) tiles.push({ w: 1, html: '<button class="mt" data-go="book">' + photo(BOOK.w ? { w: BOOK.w } : cover("book"), "book") + '<div class="tt"><b>Book Club Cram Session</b><small>' + esc(BOOK.title) + ' · ' + (bd === 0 ? "Today!" : bd === 1 ? "Tomorrow" : bd + " days to go") + '</small></div></button>' });
+  const fr = french();
+  if (fr) tiles.push({ w: 1, html: '<button class="mt quote fr" data-act="quote"><div class="qt"><small>French Phrase of the Day</small><b>' + esc(fr.p) + '</b><em>' + esc(fr.m) + '</em><i>' + esc(lizLine()) + '</i></div></button>' });
+  if (DOGS.length) { const d = dog(); tiles.push({ w: 1, html: '<button class="mt" data-go="dog">' + photo(d, "dogs") + '<div class="tt"><b>#Dog of the Day</b><small>' + esc(d.t) + '</small></div></button>' }); }
+  Object.keys(SECTIONS).filter(k => k !== "good").forEach(k => {
     const pick = withImg(seeded(STORIES.filter(s => s.s === k), dayKey + k));
     const u = unreadIn(k);
     tiles.push({ w: 1, html: '<button class="mt" data-go="section:' + k + '">' + photo(cover(k) || pick, k) +
       '<div class="tt"><b>#' + esc(SECTIONS[k].n) + '</b></div>' + (u ? '<span class="cnt">' + u + ' new</span>' : "") + '</button>' });
   });
-  const d = dog();
-  tiles.push({ w: 1, html: '<button class="mt" data-go="dog">' + photo(d, "dogs") + '<div class="tt"><b>#Dog of the Day</b><small>' + esc(d.t) + '</small></div></button>' });
   const sv = STORIES.filter(s => saved[s.id]);
   tiles.push({ w: 1, html: '<button class="mt' + (sv[0] ? "" : " green") + '" data-go="saved">' + (sv[0] ? photo(sv[0], sv[0].s) : "") + '<div class="tt"><b>Read Later</b><small>' + sv.length + ' saved</small></div></button>' });
   const hist = STORIES.filter(s => read[s.id]);
   tiles.push({ w: 1, html: '<button class="mt' + (hist[0] ? "" : " green") + '" data-go="history">' + (hist[0] ? photo(hist[0], hist[0].s) : "") + '<div class="tt"><b>History</b><small>' + hist.length + ' read</small></div></button>' });
-  const sur = seeded(STORIES.filter(s => !read[s.id]), dayKey + "sur")[0] || STORIES[0];
+  const sur = seeded(STORIES.filter(s => !old(s)), dayKey + "sur")[0] || STORIES[0];
   tiles.push({ w: 1, html: '<button class="mt" data-open="' + esc(sur.id) + '">' + photo(sur, sur.s) + '<div class="tt"><b>Surprise Me</b><small>A random story</small></div></button>' });
   return tiles;
+}
+const coverSeed = Date.now();
+function coverPage(){
+  const pool = STORIES.filter(s => s.url && !old(s));
+  const withPic = pool.filter(s => IMG[s.wi || s.w]);
+  const pickFrom = withPic.length ? withPic : pool.length ? pool : STORIES;
+  const s = pickFrom[Math.floor((coverSeed / 1000) % pickFrom.length)];
+  const host = s.url ? new URL(s.url).hostname.replace(/^www\./, "") : "";
+  const plus = [...new Set(seeded(pool, dayKey + "plus").map(x => x.src).filter(x => x && x !== s.src))].slice(0, 4);
+  return '<div class="cover" data-open="' + esc(s.id) + '" role="button" tabindex="0">' + photo(s, s.s) +
+    '<div class="cshade"></div><div class="clogo">' + logo() + '</div>' +
+    '<div class="cplus"><b>PLUS</b>' + plus.map(x => '<span>' + esc(x.toUpperCase()) + '</span>').join("") + '<span>&amp; MORE</span></div>' +
+    '<div class="cbody"><small class="cfor">FOR YOU</small><h1' + (s.t.length > 90 ? ' class="long"' : s.t.length > 60 ? ' class="mid"' : '') + '>' + esc(s.t) + '</h1>' +
+    '<div class="csrc"><span class="cdot">' + logo() + '</span><span>' + esc(s.src || APP) + (host ? ' / ' + esc(host) : "") + '<br><em>From ' + esc((SECTIONS[s.s] || {}).n || "") + '</em></span></div></div>' +
+    '<button class="cflip" data-act="next" aria-label="Flip to your magazines">‹ FLIP</button></div>';
 }
 function homePages(){
   const wide = isWide(), narrow = innerWidth < 640;
@@ -466,23 +599,23 @@ function homePages(){
   const pages = []; let cur = [], used = 0;
   tiles.forEach(t => { const w = Math.min(t.w, cols); if (used + w > cap) { pages.push(cur); cur = []; used = 0; } cur.push(t.html); used += w; });
   // fill the last page with unread stories, the way Flipboard fills a grid
-  const extra = seeded(STORIES.filter(s => !read[s.id]), dayKey + "fill");
+  const extra = seeded(STORIES.filter(s => !old(s)), dayKey + "fill");
   let k = 0; while (used < cap && extra[k]) { const s = extra[k++];
     cur.push('<button class="mt story" data-open="' + esc(s.id) + '">' + photo(s, s.s) + '<div class="tt"><b>' + esc(s.t) + '</b><small>' + esc(hash(s)) + '</small></div></button>'); used++; }
   pages.push(cur);
-  return pages.map(p => '<div class="home">' +
-    '<div class="mgrid" style="--cols:' + cols + ';grid-template-rows:repeat(' + rows + ',1fr)">' + p.join("") + '</div></div>');
+  return [coverPage()].concat(pages.map(p => '<div class="home">' +
+    '<div class="mgrid" style="--cols:' + cols + ';grid-template-rows:repeat(' + rows + ',1fr)">' + p.join("") + '</div></div>'));
 }
 
 // ---------- story pages ----------
 function heroBlock(s){
   return '<div class="hero' + (read[s.id] ? " done" : "") + '" data-open="' + esc(s.id) + '" role="button" tabindex="0">' + photo(s, s.s) +
-    '<div class="ov"><span class="tag">' + esc(hash(s)) + '</span><h2>' + esc(s.t) + '</h2>' + att(s) + '</div></div>';
+    '<div class="ov"><span class="tag">' + esc(hash(s)) + '</span><h2>' + esc(s.t) + '</h2>' + noteHtml(s, true) + att(s) + '</div></div>';
 }
 function item(s, txt){
   return '<div class="it' + (txt ? " txt" : "") + (read[s.id] ? " done" : "") + '" data-open="' + esc(s.id) + '" role="button" tabindex="0">' +
     '<div class="pbox">' + photo(s, s.s) + '<span class="tag on-img">' + esc(hash(s)) + '</span></div>' +
-    '<h3>' + esc(s.t) + '</h3>' + att(s) + excerpt(s) + '</div>';
+    '<h3>' + esc(s.t) + '</h3>' + noteHtml(s) + att(s) + excerpt(s) + '</div>';
 }
 function storyPages(list){
   const out = []; let i = 0, k = 0;
@@ -515,8 +648,8 @@ function endPage(title, sub){
 }
 function todays(){
   const picks = [];
-  Object.keys(SECTIONS).forEach(k => { const pool = seeded(STORIES.filter(s => s.s === k), dayKey + k); const p = pool.find(s => !read[s.id]) || pool[0]; if (p) picks.push(p); });
-  const extra = seeded(STORIES.filter(s => !read[s.id] && !picks.includes(s)), dayKey + "x")[0];
+  Object.keys(SECTIONS).forEach(k => { const pool = seeded(STORIES.filter(s => s.s === k), dayKey + k); const p = pool.find(s => !old(s)) || pool[0]; if (p) picks.push(p); });
+  const extra = seeded(STORIES.filter(s => !old(s) && !picks.includes(s)), dayKey + "x")[0];
   if (extra) picks.push(extra);
   return seeded(picks, dayKey);
 }
@@ -525,18 +658,26 @@ function routeInfo(){
   if (r.name === "home") return { title: APP, pages: homePages() };
   if (r.name === "today") {
     const t = todays(), ids = new Set(t.map(s => s.id));
-    const more = seeded(STORIES.filter(s => !ids.has(s.id) && !read[s.id]), dayKey + "more").slice(0, 7);
+    const more = seeded(STORIES.filter(s => !ids.has(s.id) && !old(s)), dayKey + "more").slice(0, 7);
     return { title: "Today's Edition", pages: storyPages(t.concat(more)).concat([endPage("That's today's edition")]) };
   }
   if (r.name === "section") {
-    const list = STORIES.filter(s => s.s === r.id);
-    const ordered = list.filter(s => !read[s.id]).concat(list.filter(s => read[s.id]));
+    const list = r.id === "good" ? goodOrder() : STORIES.filter(s => s.s === r.id);
+    const ordered = list.filter(s => !old(s)).concat(list.filter(s => old(s)));
     return { title: "#" + SECTIONS[r.id].n, pages: storyPages(ordered).concat([endPage("You're caught up on " + SECTIONS[r.id].n)]) };
   }
   if (r.name === "dog") return { title: "#Dog of the Day", pages: [dogPage()] };
+  if (r.name === "book" && BOOK) {
+    const bd = bookDays(), bl = JOKES.book ? JOKES.book.lines[((dayNum % JOKES.book.lines.length) + JOKES.book.lines.length) % JOKES.book.lines.length] : "";
+    return { title: "Book Club Cram Session", pages: ['<div class="bookpg"><div class="bin"><small>Book Club Cram Session</small><h2>' + esc(BOOK.title) + '</h2><p class="who">' + esc(BOOK.author || "") + (bd !== null ? ' · Meeting ' + (bd === 0 ? "today" : bd === 1 ? "tomorrow" : "in " + bd + " days") : "") + '</p>' +
+      (bl ? '<p class="bnote">' + esc(bl) + '</p>' : "") +
+      ((BOOK.points || []).length ? '<h4>Things worth saying</h4><ul>' + BOOK.points.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul>' : "") +
+      ((BOOK.links || []).length ? '<h4>The whole story, spoilers and all</h4>' + BOOK.links.map(l => '<a class="deeper" href="' + esc(l.url) + '" target="_blank" rel="noopener"><small>' + esc(l.src) + '</small><b>' + esc(l.t) + '</b><span>Read it ›</span></a>').join("") : "") +
+      '</div></div>'] };
+  }
   if (r.name === "saved") {
     const list = STORIES.filter(s => saved[s.id]).sort((a, b) => saved[b.id] - saved[a.id]);
-    return { title: "Read Later", pages: list.length ? storyPages(list).concat([endPage("That's your Read Later list")]) : [endPage("Nothing saved yet", "Tap + on any story to save it for later.")] };
+    return { title: "Read Later", pages: list.length ? storyPages(list).concat([endPage("That's your Read Later list", "Tap the check on an article when you are done with it.")]) : [endPage("Nothing saved yet", "Articles you open land here automatically, and you can tap + to save others. Tap the check when you are done with one.")] };
   }
   if (r.name === "history") {
     const list = STORIES.filter(s => read[s.id]).sort((a, b) => read[b.id] - read[a.id]);
@@ -545,7 +686,7 @@ function routeInfo(){
   if (r.name === "search") {
     const q = r.q.toLowerCase();
     const words = q.split(/\s+/).filter(Boolean);
-    const list = STORIES.filter(s => { const hay = (s.t + " " + s.d + " " + s.p.join(" ") + " " + secOf(s).n).toLowerCase(); return words.every(w => hay.includes(w)); });
+    const list = STORIES.filter(s => { const hay = (s.t + " " + s.d + " " + (s.src || "") + " " + (s.by || "") + " " + s.p.join(" ") + " " + secOf(s).n).toLowerCase(); return words.every(w => hay.includes(w)); });
     const wk = WIKI[q];
     if (!wk) searchWiki(q);
     const all = list.concat(wk || []);
@@ -581,6 +722,7 @@ function show(){
   const info = routeInfo(); PAGES = info.pages; TITLE = info.title;
   page = Math.max(0, Math.min(page, PAGES.length - 1));
   $("#deck").innerHTML = '<div class="layer">' + PAGES[page] + '</div>';
+  document.body.classList.toggle("covermode", route.name === "home" && page === 0);
   renderTop(); renderBot();
   store.set("pos", { day: dayKey, route, page });
 }
@@ -663,13 +805,18 @@ function act(a){
   else if (a === "home") { stack.length = 0; route = { name: "home" }; page = 0; closeMenu(); show(); }
   else if (a === "back") goBack();
   else if (a === "dog") { dogOffset++; show(); }
+  else if (a === "next") { go(1); }
   else if (a === "settings") toggleSettings();
+  else if (a === "quote") openQuote();
+  else if (a === "feedback") openFeedback();
   else if (a === "search") { stack.length = 0; route = { name: "home" }; page = 0; show(); setTimeout(() => $("#q") && $("#q").focus(), 50); }
   else if (a === "refresh") { const b = document.querySelector(".spin"); if (b) { b.classList.remove("go"); void b.offsetWidth; b.classList.add("go"); } loadImages(true); loadDaily(); setTimeout(show, 650); }
 }
 function handleClick(e){
+  const rt = e.target.closest("[data-rate]");
+  if (rt) { e.stopPropagation(); openRate(rt.dataset.rate); return true; }
   const sv = e.target.closest("[data-save]");
-  if (sv) { e.stopPropagation(); toggleSave(sv.dataset.save); return true; }
+  if (sv) { e.stopPropagation(); const id = sv.dataset.save, was = saved[id]; toggleSave(id); if (was && read[id] && !fb[id]) openRate(id, "Done with this one?"); return true; }
   const a = e.target.closest("[data-act]"); if (a) { act(a.dataset.act); return true; }
   const g = e.target.closest("[data-go]");
   if (g) { const [n, id] = g.dataset.go.split(":"); navigate(id ? { name: n, id } : { name: n }); return true; }
@@ -683,8 +830,9 @@ $("#top").addEventListener("keydown", e => {
   if (e.target.id === "q" && e.key === "Enter") { const q = e.target.value.trim(); searchQ = q; if (q) navigate({ name: "search", q }); e.target.blur(); }
 });
 document.addEventListener("keydown", e => {
-  if (e.target.tagName === "INPUT") return;
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
   if ($("#reader").classList.contains("open")) { if (e.key === "Escape") closeStory(); return; }
+  if ($("#rate").classList.contains("on")) { if (e.key === "Escape") closeRate(); return; }
   if ($("#menu").classList.contains("on")) { if (e.key === "Escape") closeMenu(); return; }
   if (["ArrowRight","ArrowDown","PageDown"," "].includes(e.key)) { e.preventDefault(); go(1); }
   if (["ArrowLeft","ArrowUp","PageUp"].includes(e.key)) { e.preventDefault(); go(-1); }
@@ -697,16 +845,82 @@ function toggleSave(id){
   if (!flipping) show();
 }
 
+// ---------- ratings and feedback ----------
+function toast(msg){ const el = $("#toast"); el.textContent = msg; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2600); }
+function closeRate(){ $("#rate").classList.remove("on"); if (!flipping) show(); }
+function openRate(id, heading){
+  const s = STORIES.find(x => x.id === id); if (!s) return;
+  const f = Object.assign({ r: 0, tags: [], note: "" }, fb[id] || {});
+  const draw = () => {
+    $("#ratesh").innerHTML = '<h3>' + esc(heading || "How was it?") + '</h3><p class="sub">' + esc(s.t) + ' · ' + esc(s.src || "") + '</p>' +
+      '<div class="rb">' + [3, 2, 1].map(r => '<button data-r="' + r + '" aria-pressed="' + (f.r === r) + '">' + RLAB[r] + '</button>').join("") + '</div>' +
+      (f.r ? '<div class="chips">' + RTAGS[f.r].map(g => '<button data-tag="' + esc(g) + '" aria-pressed="' + f.tags.includes(g) + '">' + esc(g) + '</button>').join("") + '</div>' : "") +
+      '<textarea id="rnote" placeholder="Anything else? Why you liked it or didn\'t, what you\'d want more or less of...">' + esc(f.note) + '</textarea>' +
+      '<div class="act"><button data-x="skip">Skip</button><button class="pri" data-x="save">Save</button></div>';
+  };
+  draw();
+  $("#ratesh").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    f.note = $("#rnote").value;
+    if (b.dataset.r) { const r = +b.dataset.r; if (r !== f.r) f.tags = []; f.r = r; draw(); }
+    else if (b.dataset.tag) { const g = b.dataset.tag; f.tags = f.tags.includes(g) ? f.tags.filter(x => x !== g) : f.tags.concat(g); draw(); }
+    else if (b.dataset.x === "skip") closeRate();
+    else if (b.dataset.x === "save") {
+      if (!f.r && !f.note.trim()) { closeRate(); return; }
+      fb[id] = { r: f.r, tags: f.tags, note: f.note.trim(), ts: Date.now() }; store.set("fb", fb); closeRate(); toast("Thanks, saved");
+    }
+  };
+  $("#rate").classList.add("on");
+}
+$("#rate").addEventListener("click", e => { if (e.target.id === "rate") closeRate(); });
+// ask for a rating when he comes back from an article (skip if he was gone under 20 seconds)
+function backFromArticle(){
+  if (!pendingRate || document.visibilityState !== "visible") return;
+  const p = pendingRate; pendingRate = null;
+  if (Date.now() - p.at > 20000 && !fb[p.id]) setTimeout(() => openRate(p.id), 350);
+}
+document.addEventListener("visibilitychange", backFromArticle);
+addEventListener("focus", backFromArticle);
+function feedbackText(all){
+  const items = Object.entries(fb).filter(([, f]) => all || f.ts > fbSent).sort((a, b) => a[1].ts - b[1].ts);
+  const lines = ["JoeyFlip feedback (" + new Date().toLocaleString() + ")", ""];
+  if (fbNote.trim()) lines.push("General notes:", fbNote.trim(), "");
+  items.forEach(([id, f]) => { const s = STORIES.find(x => x.id === id) || { t: id, s: "?" };
+    lines.push("[" + (RLAB[f.r] || "No rating") + "] " + s.t + " (" + (s.src || "") + ", " + ((SECTIONS[s.s] || {}).n || s.s) + ", id " + id + ")" +
+      (f.tags.length ? "\n  Tags: " + f.tags.join(", ") : "") + (f.note ? "\n  Note: " + f.note : "")); });
+  return { text: lines.join("\n"), n: items.length };
+}
+function openFeedback(){
+  closeMenu();
+  const fresh = feedbackText(false).n, total = Object.keys(fb).length;
+  $("#ratesh").innerHTML = '<h3>Feedback for Claude</h3><p class="sub">' + fresh + ' new rating' + (fresh === 1 ? "" : "s") + ' since you last sent, ' + total + ' in all.</p>' +
+    '<textarea id="gnote" placeholder="General notes about the app: sections, mix of stories, look, anything.">' + esc(fbNote) + '</textarea>' +
+    '<div class="act"><button data-x="all">Send everything</button><button class="pri" data-x="send">Send new</button></div>' +
+    '<p class="note">This opens the share sheet. Choose Claude, or Copy and paste it into your chat with Claude.</p>' +
+    '<div class="act"><button data-x="close">Close</button></div>';
+  $("#ratesh").onclick = async e => {
+    const b = e.target.closest("button"); if (!b) return;
+    fbNote = $("#gnote").value; store.set("fbnote", fbNote);
+    if (b.dataset.x === "close") { closeRate(); return; }
+    const { text } = feedbackText(b.dataset.x === "all");
+    let ok = false;
+    try { if (navigator.share) { await navigator.share({ title: "JoeyFlip feedback", text }); ok = true; } } catch (err) { if (err && err.name === "AbortError") return; }
+    if (!ok) { try { await navigator.clipboard.writeText(text); ok = true; toast("Copied. Paste it into your chat with Claude."); } catch (err) {} }
+    if (ok) { fbSent = Date.now(); store.set("fbsent", fbSent); fbNote = ""; store.set("fbnote", ""); closeRate(); }
+  };
+  $("#rate").classList.add("on");
+}
+
 // ---------- menu ----------
 function openMenu(){
   const cur = route.name === "section" ? "section:" + route.id : route.name;
   const btn = (go, label) => '<button data-go="' + go + '" aria-current="' + (cur === go) + '">' + esc(label) + '</button>';
-  $("#mleft").innerHTML = '<h4>' + READER.toUpperCase() + '</h4>' + btn("home", "Home") + btn("saved", "Read Later") + btn("history", "History") +
-    '<h4>DISCOVER MORE</h4>' + btn("today", "Today's Edition") + Object.keys(SECTIONS).map(k => btn("section:" + k, SECTIONS[k].n)).join("") + btn("dog", "Dog of the Day");
+  $("#mleft").innerHTML = '<h4>' + READER.toUpperCase() + '</h4>' + btn("home", "Home") + btn("saved", "Read Later") + btn("history", "History") + '<button data-act="feedback">Send Feedback</button>' +
+    '<h4>DISCOVER MORE</h4>' + btn("today", "Today's Edition") + Object.keys(SECTIONS).map(k => btn("section:" + k, SECTIONS[k].n)).join("") + "";
   const tiles = [["today", "Today's Edition", withImg(todays())]].concat(Object.keys(SECTIONS).map(k => ["section:" + k, "#" + SECTIONS[k].n, withImg(seeded(STORIES.filter(s => s.s === k), dayKey + k))]));
   $("#mright").innerHTML = '<h2>Following<button data-act="home">Done</button></h2><div class="tabs"><button aria-pressed="true">ALL</button></div><div class="fgrid">' +
     tiles.map(([go, n, s]) => '<button class="mt" data-go="' + go + '">' + photo(cover(go === "today" ? "today" : go.split(":")[1]) || s, s.s) + '<div class="tt"><b>' + esc(n) + '</b></div></button>').join("") +
-    '<button class="mt" data-go="dog">' + photo(dog(), "dogs") + '<div class="tt"><b>#Dog of the Day</b><small>' + esc(dog().t) + '</small></div></button></div>';
+    '</div>';
   $("#menu").classList.add("on"); $("#scrim").classList.add("on");
 }
 function closeMenu(){ $("#menu").classList.remove("on"); $("#scrim").classList.remove("on"); }
@@ -736,35 +950,11 @@ function applyPrefs(){ document.documentElement.style.setProperty("--rs", { s: "
 const STOP = new Set("the a an and or of to in on for with that this was were is are be by as at from it its his her their they he she you your we our but not have has had which who what when where why how than then there these those into about after before over under more most some such can could would should may might also just only very one two three first new old other out up so if no yes all any each many much own same too".split(" "));
 const words = s => new Set((s.t + " " + s.d + " " + s.p.join(" ")).toLowerCase().replace(/[^a-z\s]/g, " ").split(/\s+/).filter(w => w.length > 3 && !STOP.has(w)));
 let WORDS = null;
-const RELATED = {
- "ety-nine-yards":["ety-sincere","ety-salary"],"ety-salary":["ety-mortgage","ety-nine-yards"],"ety-goodbye":["ety-hello","jew-mazel-tov"],
- "ety-muscle":["ety-nice","inv-stethoscope"],"ety-quarantine":["inv-glasses","ety-mortgage"],"ety-nice":["ety-sincere","ety-muscle"],
- "ety-mortgage":["ety-salary","ety-quarantine"],"ety-clue":["sf-robot","ety-sincere"],"ety-hello":["inv-phonograph","ety-goodbye"],
- "ety-sincere":["jew-kippah","ety-nine-yards"],
- "jew-dreidel":["jew-menorah","jew-mazel-tov"],"jew-challah":["jew-bagel","jew-afikomen"],"jew-mezuzah":["jew-kippah","jew-dreidel"],
- "jew-bat-mitzvah":["jew-kippah","jew-challah"],"jew-kippah":["jew-mezuzah","ety-sincere"],"jew-bagel":["jew-challah","ety-salary"],
- "jew-mazel-tov":["ety-goodbye","jew-dreidel"],"jew-shofar":["mus-oboe-a","jew-menorah"],"jew-menorah":["jew-dreidel","jew-shofar"],
- "jew-afikomen":["jew-challah","ety-quarantine"],
- "inv-postit":["inv-bubble-wrap","inv-velcro"],"inv-microwave":["inv-postit","sf-tractor"],"inv-velcro":["inv-zipper","inv-postit"],
- "inv-safety-pin":["inv-zipper","inv-velcro"],"inv-printing":["inv-glasses","tech-lovelace"],"inv-glasses":["inv-printing","inv-stethoscope"],
- "inv-zipper":["inv-velcro","inv-safety-pin"],"inv-stethoscope":["inv-glasses","ety-muscle"],"inv-bubble-wrap":["tech-byte","inv-postit"],
- "inv-phonograph":["ety-hello","mus-pachelbel"],
- "tech-bug":["ety-hello","tech-lovelace"],"tech-mouse":["sf-cyberspace","tech-qwerty"],"tech-qwerty":["tech-mouse","tech-at-sign"],
- "tech-lovelace":["tech-bug","sf-three-laws"],"tech-spam":["tech-at-sign","ety-nice"],"tech-at-sign":["tech-spam","tech-qwerty"],
- "tech-wifi":["tech-bluetooth","tech-spam"],"tech-bluetooth":["tech-wifi","tech-byte"],"tech-pixel":["tech-mouse","tech-byte"],
- "tech-byte":["tech-pixel","inv-bubble-wrap"],
- "mus-oboe-a":["jew-shofar","mus-strad"],"mus-piano":["mus-strad","mus-surprise"],"mus-surprise":["mus-ninth","mus-bolero"],
- "mus-ninth":["mus-requiem","mus-surprise"],"mus-requiem":["mus-ninth","mus-lully"],"mus-strad":["mus-oboe-a","mus-piano"],
- "mus-pachelbel":["inv-phonograph","mus-bolero"],"mus-rite":["mus-bolero","mus-lully"],"mus-lully":["mus-rite","mus-oboe-a"],
- "mus-bolero":["mus-rite","mus-pachelbel"],
- "sf-robot":["sf-three-laws","tech-lovelace"],"sf-three-laws":["sf-robot","tech-lovelace"],"sf-clarke-orbit":["sf-space-elevator","sf-time-dilation"],
- "sf-warp":["sf-time-dilation","sf-dyson"],"sf-cyberspace":["tech-mouse","sf-robot"],"sf-dyson":["sf-warp","sf-clarke-orbit"],
- "sf-tractor":["sf-warp","inv-microwave"],"sf-frankenstein":["sf-robot","ety-clue"],"sf-time-dilation":["sf-clarke-orbit","sf-warp"],
- "sf-space-elevator":["sf-clarke-orbit","sf-dyson"]
-};
+const RELATED = {};
 function related(s, n){
-  const picked = (s.r || RELATED[s.id] || []).map(id => STORIES.find(x => x.id === id)).filter(Boolean);
-  return picked.length ? picked.slice(0, n) : autoRelated(s, n);
+  const picked = (s.r || RELATED[s.id] || []).map(id => STORIES.find(x => x.id === id)).filter(Boolean).slice(0, n);
+  if (picked.length < n) autoRelated(s, n + 2).forEach(x => { if (picked.length < n && !picked.includes(x)) picked.push(x); });
+  return picked;
 }
 function autoRelated(s, n){
   if (!WORDS) { WORDS = {}; STORIES.forEach(x => WORDS[x.id] = words(x)); }
@@ -777,9 +967,10 @@ function autoRelated(s, n){
 
 // ---------- reader ----------
 let current = null;
-function setSaveBtn(){ $("#rsave").innerHTML = saved[current.id] ? I.check : I.plus; $("#rsave").style.color = saved[current.id] ? "var(--gd)" : ""; }
+function setSaveBtn(){ if (!current) return; $("#rsave").innerHTML = saved[current.id] ? I.check : I.plus; $("#rsave").style.color = saved[current.id] ? "var(--gd)" : ""; }
 function openStory(id){
   const s = STORIES.find(x => x.id === id) || Object.values(WIKI).flat().find(x => x.id === id); if (!s) return;
+  if (s.url && !s.wiki && !s.p.length) { read[id] = Date.now(); store.set("read", read); if (!saved[id]) { saved[id] = Date.now(); store.set("saved", saved); } pendingRate = { id, at: Date.now() }; window.open(s.url, "_blank", "noopener"); setTimeout(show, 400); return; }
   current = s; read[id] = read[id] || Date.now(); store.set("read", read);
   const wiki = "https://en.wikipedia.org/wiki/" + encodeURIComponent(s.w.replace(/ /g, "_"));
   if (s.wiki) delete read[id], store.set("read", read);
@@ -790,8 +981,21 @@ function openStory(id){
   $("#article").innerHTML = '<div class="pbox">' + photo(s, s.s) + '<span class="tag on-img">' + esc(hash(s)) + '</span></div>' +
     '<h2>' + esc(s.t) + '</h2>' + att(s).replace(/<button class="plus[\s\S]*?<\/button>/, "") + '<p class="dek">' + esc(s.d) + '</p><div class="body">' + s.p.map(p => '<p>' + esc(p) + '</p>').join("") + '</div>' +
     relHtml +
+    (s.url ? '<a class="deeper" href="' + esc(s.url) + '" target="_blank" rel="noopener"><small>Read the original</small><b>' + esc(s.src || "Source") + '</b><span>The full news story ›</span></a>' : "") +
     '<a class="deeper" href="' + esc(wiki) + '" target="_blank" rel="noopener"><small>Go deeper</small><b>' + esc(s.w) + '</b><span>The full story on Wikipedia ›</span></a>';
   setSaveBtn(); $("#rsave").style.visibility = s.wiki ? "hidden" : "";
+  $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
+}
+function openQuote(){
+  const f = french(); if (!f) return;
+  current = null;
+  $("#rtitle").textContent = "French Phrase of the Day";
+  $("#rsave").style.visibility = "hidden";
+  $("#article").innerHTML = '<div class="pbox">' + photo(f, "french") + '</div>' +
+    '<div class="frcard"><small>French Phrase of the Day</small><h2>' + esc(f.p) + '</h2><p class="say">Say it: ' + esc(f.say) + '</p><p class="mean">' + esc(f.m) + '</p></div>' +
+    '<div class="body"><h3 class="qh">Word for word</h3><p>' + esc(f.lit) + '</p><h3 class="qh">Try it</h3><p class="ex"><b>' + esc(f.ex) + '</b><br>' + esc(f.en) + '</p>' +
+    '<h3 class="qh">When to use it</h3><p>' + esc(f.note) + '</p></div>' +
+    '<div class="dnote big"><span class="dav">L</span><p>' + esc(lizLine()) + '</p></div>';
   $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
 }
 function closeStory(){ $("#reader").classList.remove("open"); current = null; show(); }
@@ -812,7 +1016,7 @@ function loadDaily(){
   fetch("daily.json", { cache: "no-store" }).then(r => r.ok ? r.json() : []).then(extra => {
     if (!Array.isArray(extra) || !extra.length) return;
     const have = new Set(STORIES.map(s => s.id)); let added = 0;
-    extra.forEach(s => { if (s && s.id && SECTIONS[s.s] && Array.isArray(s.p) && !have.has(s.id)) { STORIES.push(s); added++; } });
+    extra.forEach(s => { if (s && s.id && SECTIONS[s.s] && typeof s.url === "string" && /^https:\/\//.test(s.url) && s.t && !have.has(s.id)) { STORIES.push(norm(s)); added++; } });
     if (added) { show(); loadImages(); }
   }).catch(() => {});
 }
