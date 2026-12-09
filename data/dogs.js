@@ -20,7 +20,7 @@ window.DOGS = [
   { t: "Leaf piles", v: "Tu3HN-MmJc4", d: "Autumn's best toy.", w: "Samoyed dog", q: "dogs playing in leaf piles" },
   { t: "Clumsy puppies", v: "a-Gs_WaQ4w4", d: "Paws too big, plans too ambitious.", w: "Newfoundland dog", q: "clumsy puppies compilation" },
   { t: "Greyhound goofballs", v: "8-fmQbrXoxw", d: "Racing speed, couch-potato soul.", w: "Greyhound", q: "funny greyhound compilation" },
-  { t: "Dressed up", v: "xphiJoCzt78", d: "Costumes, sweaters, and reluctant models.", w: "French Bulldog", q: "dogs in costumes funny" },
+  { t: "Boots on", v: "etYwoEOdhD4", d: "First time in winter booties. Every step is a crisis.", w: "French Bulldog", q: "dogs wearing boots for the first time" },
   { t: "Dogs vs. mirrors", v: "kHTPiM2OsJI", d: "Who is that handsome stranger?", w: "Boston Terrier", q: "dogs seeing themselves in mirror funny" },
   { t: "Welcome home", v: "Bw1gslPGXRw", d: "The happiest reunions you'll ever see.", w: "German Shepherd", q: "dogs welcoming owners home after long time" },
   { t: "Learning to swim", v: "BN_C4F2Qs-s", d: "Paddling with total commitment.", w: "Poodle", q: "dogs learning to swim funny" },
