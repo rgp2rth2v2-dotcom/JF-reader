@@ -13,7 +13,7 @@ window.JOKES = {
     ] },
   liz: { who: "Liz", img: [], kw: ["french", "paris", "france"],
     lines: [
-      "Liz-approved, or Liz-mortified? Only one way to find out.",
+      "Try this one on Liz. Will she be impressed or mortified?",
       "Try this on Liz at breakfast and watch her face.",
       "Today's phrase, pending review by Liz.",
       "Is this what people actually say in Paris, or just in textbooks? Ask Liz.",
