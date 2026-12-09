@@ -50,7 +50,7 @@ export function extract(html, url){
   });
   // last pass: drop short leftover blocks that are clearly sign-up or navigation prompts
   const clean = new JSDOM("<div id=x>" + content + "</div>").window.document;
-  const PROMPT = /(newsletter|sign up|subscribe|get highlights|comment on this article|next article|also in |discover more|read more:|related:|jpass|follow us)/i;
+  const PROMPT = /(newsletter|sign up|subscribe|get highlights|comment on this article|next article|also in |discover more|read more:|related:|jpass|follow us|donat|support our|free for everyone|play our |icon indicates free access)/i;
   clean.querySelectorAll("#x a[href], #x img").forEach(el => {
     const v = (el.getAttribute("href") || "") + " " + (el.getAttribute("src") || "") + " " + (el.getAttribute("alt") || "");
     if (/jpass|utm_campaign=[^&]*(newsletter|promo)|\/subscribe|doubleclick|adservice/i.test(v)) (el.closest("figure,p") && (el.closest("figure,p").textContent || "").trim().length < 80 ? el.closest("figure,p") : el).remove();
@@ -59,6 +59,7 @@ export function extract(html, url){
     const t = (el.textContent || "").trim();
     if (t.length < 220 && PROMPT.test(t)) el.remove();
   });
+  clean.querySelectorAll("#x figure").forEach(f => { if (!f.querySelector("img") && !(f.textContent || "").trim()) f.remove(); });
   return { ok: true, title: art.title || "", byline: art.byline || "", site: art.siteName || "", content: clean.getElementById("x").innerHTML };
 }
 
