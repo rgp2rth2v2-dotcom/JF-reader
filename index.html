@@ -140,7 +140,9 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .it h3{font:500 clamp(22px,2.7vw,31px)/1.12 var(--cond);margin:12px 0 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .it .att{margin-bottom:8px}
 .it .exc{-webkit-line-clamp:4;font-size:clamp(17px,1.7vw,17px)}
-.it.txt .pbox{display:none}
+.it.txt .pbox,.it.hasnote .pbox{display:none}
+.it .pbox{min-height:110px}
+.it .exc{flex:none;margin-bottom:22px}.it.hasnote .exc{-webkit-line-clamp:3}.it.hasnote h3{-webkit-line-clamp:2}
 .it.done h3,.hero.done h2{opacity:.6}
 .readmark{font-size:17px;font-weight:800;color:var(--gd);letter-spacing:.05em}
 .hero .readmark{color:var(--g)}
@@ -311,8 +313,10 @@ body.covermode #deck{top:0;bottom:0}
 .dnote p{margin:0;font:600 21px/1.3 var(--sans);color:var(--ink)}
 .dnote.light{background:rgba(0,0,0,.5);border-left-color:#d9f28c;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}.dnote.light p{color:#fff}.dnote.light small{color:#d9f28c}
 .dnote.big{margin:24px 0}.dnote.big img,.dnote.big .dav{width:120px;height:120px}.dnote.big p{font-size:23px}
-.it.txt .dnote{flex-direction:column;align-items:stretch;gap:12px}
-.it.txt .dnote img,.it.txt .dnote .dav{width:100%;height:200px;object-position:50% 30%}
+.it.hasnote .exc{margin-bottom:4px}
+.it.hasnote .dnote{flex:1 1 auto;min-height:0;flex-direction:column;align-items:stretch;gap:10px;margin:10px 0 24px;overflow:hidden}
+.it.hasnote .dnote img,.it.hasnote .dnote .dav{flex:1 1 0;width:100%;height:auto;min-height:110px;max-height:240px;object-position:50% 30%}
+.it.hasnote .dnote .dtx{flex:none}
 .dnote.big{cursor:default}
 #joke{position:fixed;inset:0;z-index:41;display:none;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:rgba(0,0,0,.92);padding:28px;color:#fff;text-align:center;cursor:zoom-out}
 #joke.on{display:flex}
@@ -651,9 +655,9 @@ function heroBlock(s){
     '<div class="ov"><span class="tag">' + esc(hash(s)) + '</span><h2>' + esc(s.t) + '</h2>' + noteHtml(s, true) + att(s) + '</div></div>';
 }
 function item(s, txt){
-  return '<div class="it' + (txt ? " txt" : "") + (read[s.id] ? " done" : "") + '" data-open="' + esc(s.id) + '" role="button" tabindex="0">' +
+  return '<div class="it' + (txt ? " txt" : "") + (NOTES[s.id] ? " hasnote" : "") + (read[s.id] ? " done" : "") + '" data-open="' + esc(s.id) + '" role="button" tabindex="0">' +
     '<div class="pbox">' + photo(s, s.s) + '<span class="tag on-img">' + esc(hash(s)) + '</span></div>' +
-    '<h3>' + esc(s.t) + '</h3>' + noteHtml(s) + att(s) + excerpt(s) + '</div>';
+    '<h3>' + esc(s.t) + '</h3>' + att(s) + excerpt(s) + noteHtml(s) + '</div>';
 }
 function storyPages(list){
   const out = []; let i = 0, k = 0;
