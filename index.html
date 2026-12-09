@@ -1051,7 +1051,7 @@ function autoRelated(s, n){
 // ---------- Reader View ----------
 // Articles open inside JoeyFlip as clean text with no ads. The helper on Vercel (api/read.js)
 // fetches the article; if it can't (paywall, blocked site), a big button opens the publisher's page.
-const READER_API = ""; // set to "https://<vercel-project>.vercel.app/api/read" once the helper is live
+const READER_API = "https://jf-reader-helper.vercel.app/api/read"; // helper lives on Vercel (project jf-reader-helper)
 const rvCache = {};
 let rvOpen = null;
 function rvGet(url){

@@ -33,6 +33,13 @@ export function extract(html, url){
     const lazy = img.getAttribute("data-src") || img.getAttribute("data-lazy-src") || img.getAttribute("data-original");
     if (lazy && (!img.getAttribute("src") || img.getAttribute("src").startsWith("data:"))) img.setAttribute("src", lazy);
   });
+  // strip page furniture Readability sometimes keeps: forms, newsletter and promo boxes, "next article" blocks
+  doc.querySelectorAll("form, nav, aside, iframe, [aria-label*='newsletter' i]").forEach(el => el.remove());
+  const JUNK = /(^|[\s_-])(newsletter|subscribe|subscription|signup|sign-up|promo|promotion|related|recommend|more-stories|next-article|also-in|share|social|advert|ads?|sponsor|outbrain|taboola|paywall|comments?|jpass|banner)([\s_-]|$)/i;
+  doc.querySelectorAll("[class],[id]").forEach(el => {
+    if (el === doc.body || el.tagName === "ARTICLE" || el.tagName === "MAIN") return;
+    if (JUNK.test((el.getAttribute("class") || "") + " " + (el.getAttribute("id") || ""))) el.remove();
+  });
   const art = new Readability(doc, { charThreshold: 400 }).parse();
   if (!art || !art.content || (art.textContent || "").trim().length < MIN_CHARS) return { ok: false, reason: "no-article" };
   const purify = createDOMPurify(new JSDOM("").window);
@@ -41,7 +48,14 @@ export function extract(html, url){
     ALLOWED_ATTR: ["href","src","srcset","sizes","alt","title"],
     ALLOW_DATA_ATTR: false
   });
-  return { ok: true, title: art.title || "", byline: art.byline || "", site: art.siteName || "", content };
+  // last pass: drop short leftover blocks that are clearly sign-up or navigation prompts
+  const clean = new JSDOM("<div id=x>" + content + "</div>").window.document;
+  const PROMPT = /(newsletter|sign up|subscribe|get highlights|comment on this article|next article|also in |discover more|read more:|related:|jpass|follow us)/i;
+  clean.querySelectorAll("#x p, #x h2, #x h3, #x h4, #x h5, #x ul, #x li, #x div, #x section").forEach(el => {
+    const t = (el.textContent || "").trim();
+    if (t.length < 220 && PROMPT.test(t)) el.remove();
+  });
+  return { ok: true, title: art.title || "", byline: art.byline || "", site: art.siteName || "", content: clean.getElementById("x").innerHTML };
 }
 
 export default async function handler(req, res){
