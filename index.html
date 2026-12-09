@@ -318,6 +318,7 @@ body.covermode #deck{top:0;bottom:0}
 .bin small{font:800 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gd)}.bin h2{font:800 clamp(32px,5vw,52px)/1.05 var(--cond);margin:10px 0 6px}
 .bin .who{color:var(--mute);margin:0 0 16px}.bin .bnote{font:700 18px/1.35 var(--sans);padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--g) 18%,var(--bg))}
 .bin h4{font:800 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gd);margin:26px 0 10px}.bin li{margin:0 0 10px;font-size:18px}
+.pv{margin:0 0 10px;color:var(--mute);font-size:14px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -350,7 +351,16 @@ const SECTIONS = {
   philosophy:{n:"Philosophy",g:"Why?"},
   jewish:{n:"Jewish Traditions",g:"5787"}
 };
-const TODAY_ISO = (d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"))(new Date());
+// ---------- preview until Christmas, then a fresh start for Joey ----------
+const LAUNCH = "2026-12-25";
+const isoOf = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const PREVIEW = isoOf(new Date()) < LAUNCH;
+// The first time the app opens on or after Christmas Day, everything from Dean's testing (reading history,
+// Read Later, ratings, notes, settings) is wiped once, so Joey starts fresh.
+if (!PREVIEW) { try { if (!localStorage.getItem("jf3-launched")) { Object.keys(localStorage).filter(k => k.indexOf("jf3-") === 0).forEach(k => localStorage.removeItem(k)); localStorage.setItem("jf3-launched", "1"); } } catch(e){} }
+// Preview only: pretend it's another day, to see other jokes, phrases and dog themes.
+let DAY_SHIFT = 0; if (PREVIEW) { try { DAY_SHIFT = parseInt(localStorage.getItem("jf3-shift") || "0", 10) || 0; } catch(e){} }
+const TODAY_ISO = isoOf(new Date(Date.now() + DAY_SHIFT * 864e5));
 const norm = s => { s.p = s.p || []; s.w = s.w || s.wi || ""; return s; };
 let STORIES = (window.STORIES || []).map(norm);
 const FRENCH = window.FRENCH || [];
@@ -371,7 +381,7 @@ const RTAGS = { 3: ["More like this", "Great writing", "Learned something", "Lov
   1: ["Boring topic", "Too long", "Paywall", "Too sad", "Already knew this", "Too similar to others", "Didn't load"] };
 let prefs = Object.assign({ flip: "book", size: "m" }, store.get("prefs", {}));
 if (prefs.flip === "auto") prefs.flip = "book";
-const now = new Date();
+const now = new Date(Date.now() + DAY_SHIFT * 864e5);
 const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
 const old = s => read[s.id] && read[s.id] < todayStart; // opened before today
 const dayKey = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
@@ -544,7 +554,7 @@ function noteHtml(s, onImg){
 }
 const french = () => FRENCH.length ? FRENCH[((dayNum % FRENCH.length) + FRENCH.length) % FRENCH.length] : null;
 const lizLine = () => JOKES.liz ? JOKES.liz.lines[((dayNum % JOKES.liz.lines.length) + JOKES.liz.lines.length) % JOKES.liz.lines.length] : "";
-const bookDays = () => { if (!BOOK || !BOOK.date) return null; const d = Math.round((new Date(BOOK.date + "T12:00:00") - new Date(TODAY_ISO + "T12:00:00")) / 864e5); return d >= 0 && d <= 10 ? d : null; };
+const bookDays = () => { if (!BOOK || !BOOK.date) return null; const d = Math.round((new Date(BOOK.date + "T12:00:00") - new Date(TODAY_ISO + "T12:00:00")) / 864e5); return d >= 0 && (d <= 10 || PREVIEW) ? d : null; };
 
 // ---------- home (magazine grid) ----------
 function homeTiles(){
@@ -710,7 +720,7 @@ function renderTop(){
 }
 function renderBot(){
   let mid;
-  if (route.name === "home") mid = '<span>Page ' + (page + 1) + ' of ' + PAGES.length + '</span>';
+  if (route.name === "home") mid = '<span>' + (PREVIEW ? (DAY_SHIFT ? "Preview · " + now.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + " · " : "Preview · ") : "") + 'Page ' + (page + 1) + ' of ' + PAGES.length + '</span>';
   else {
     const n = PAGES.length, maxDots = 12;
     const dots = Array.from({ length: Math.min(n, maxDots) }, (_, i) => '<i class="' + (Math.round(page * (Math.min(n, maxDots) - 1) / Math.max(1, n - 1)) === i ? "on" : "") + '"></i>').join("");
@@ -932,11 +942,15 @@ function renderSettings(){
   const seg = (key, opts) => '<div class="seg">' + opts.map(([v, l]) => '<button data-pref="' + key + ':' + v + '" aria-pressed="' + (prefs[key] === v) + '">' + l + '</button>').join("") + '</div>';
   $("#settings").innerHTML = '<h3>Settings</h3><label>Text size</label>' + seg("size", [["s", "Small"], ["m", "Medium"], ["l", "Large"]]) +
     '<label>Page flip</label>' + seg("flip", [["book", "Left to right"], ["updown", "Up and down"]]) +
+    (PREVIEW ? '<label>Preview mode (until Christmas)</label><p class="pv">Showing ' + esc(now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })) + '. On Christmas Day the app wipes your testing history once so Joey starts fresh.</p>' +
+      '<div class="seg"><button data-shift="' + (DAY_SHIFT - 1) + '">‹ Day before</button><button data-shift="0" aria-pressed="' + (DAY_SHIFT === 0) + '">Today</button><button data-shift="' + (DAY_SHIFT + 1) + '">Next day ›</button></div>' : "") +
     '<button class="danger" data-reset="1">' + (window._confirmReset ? "Tap again to clear reading history" : "Clear reading history") + '</button>';
 }
 function toggleSettings(){ const on = !$("#settings").classList.contains("on"); window._confirmReset = false; renderSettings(); $("#settings").classList.toggle("on", on); $("#scrim").classList.toggle("on", on); }
 function closeSettings(){ $("#settings").classList.remove("on"); }
 $("#settings").addEventListener("click", e => {
+  const sh = e.target.closest("[data-shift]");
+  if (sh) { try { localStorage.setItem("jf3-shift", sh.dataset.shift); localStorage.removeItem("jf3-pos"); } catch(err){} location.reload(); return; }
   const p = e.target.closest("[data-pref]");
   if (p) { const [k, v] = p.dataset.pref.split(":"); prefs[k] = v; store.set("prefs", prefs); applyPrefs(); renderSettings(); return; }
   if (e.target.closest("[data-reset]")) {
