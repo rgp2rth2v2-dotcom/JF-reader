@@ -51,6 +51,10 @@ export function extract(html, url){
   // last pass: drop short leftover blocks that are clearly sign-up or navigation prompts
   const clean = new JSDOM("<div id=x>" + content + "</div>").window.document;
   const PROMPT = /(newsletter|sign up|subscribe|get highlights|comment on this article|next article|also in |discover more|read more:|related:|jpass|follow us)/i;
+  clean.querySelectorAll("#x a[href], #x img").forEach(el => {
+    const v = (el.getAttribute("href") || "") + " " + (el.getAttribute("src") || "") + " " + (el.getAttribute("alt") || "");
+    if (/jpass|utm_campaign=[^&]*(newsletter|promo)|\/subscribe|doubleclick|adservice/i.test(v)) (el.closest("figure,p") && (el.closest("figure,p").textContent || "").trim().length < 80 ? el.closest("figure,p") : el).remove();
+  });
   clean.querySelectorAll("#x p, #x h2, #x h3, #x h4, #x h5, #x ul, #x li, #x div, #x section").forEach(el => {
     const t = (el.textContent || "").trim();
     if (t.length < 220 && PROMPT.test(t)) el.remove();
