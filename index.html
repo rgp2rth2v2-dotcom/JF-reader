@@ -230,11 +230,11 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .rbar h1{margin:0;font:600 19px/1 var(--sans)}
 .rbar .r{display:flex;justify-content:flex-end;gap:4px}
 /* Web / Reader View toggle */
-.seg{display:none;background:var(--line);border-radius:999px;padding:4px;gap:2px}
-#reader.rv-on .seg{display:inline-flex}
+.rvseg{display:none;background:var(--line);border-radius:999px;padding:4px;gap:2px;width:max-content;margin:0 auto}
+#reader.rv-on .rvseg{display:inline-flex}
 #reader.rv-on #rtitle{display:none}
-.seg button{font:600 18px/1 var(--sans);white-space:nowrap;padding:10px 20px;border-radius:999px;min-height:44px;color:var(--mute)}
-.seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.rvseg button{flex:none;width:auto;font:600 18px/1 var(--sans);white-space:nowrap;padding:10px 20px;border-radius:999px;min-height:44px;color:var(--mute)}
+.rvseg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 .rv{font:400 var(--rs)/1.65 var(--serif)}
 .rv p,.rv li{margin:0 0 1.05em}
 .rv h2,.rv h3,.rv h4,.rv h5{font:600 28px/1.2 var(--cond);margin:1.4em 0 .5em}
@@ -375,7 +375,7 @@ body.covermode #deck{top:0;bottom:0}
 <aside id="menu" aria-label="Menu"><div class="mleft" id="mleft"></div><div class="mright" id="mright"></div></aside>
 <div id="settings" role="dialog" aria-label="Settings"></div>
 <div id="reader" role="dialog" aria-modal="true" aria-label="Story">
-  <div class="rbar"><div><button class="ib" id="close" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div><div style="text-align:center"><h1 id="rtitle"></h1><div class="seg" id="rseg" role="group" aria-label="View"><button data-m="web">Web</button><button data-m="reader" class="on">Reader View</button></div></div><div class="r"><button class="ib" id="rsave" aria-label="Save to Read Later"></button></div></div>
+  <div class="rbar"><div><button class="ib" id="close" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div><div style="text-align:center"><h1 id="rtitle"></h1><div class="rvseg" id="rseg" role="group" aria-label="View"><button data-m="web">Web</button><button data-m="reader" class="on">Reader View</button></div></div><div class="r"><button class="ib" id="rsave" aria-label="Save to Read Later"></button></div></div>
   <article id="article"></article>
 </div>
 <script src="data/links.js"></script>
