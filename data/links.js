@@ -105,6 +105,12 @@ window.STORIES = (window.STORIES || []).concat([
 { id: "tech-hopper-compiler", s: "tech", src: "IEEE Spectrum", by: "Joanna Goodrich", date: "2024-09-13", t: "From Punch Cards to Python",
   d: "How Grace Hopper's first compiler opened the door to every language since.", wi: "Grace Hopper",
   url: "https://spectrum.ieee.org/from-punch-cards-to-python" },
+{ id: "tech-shakey", s: "tech", src: "IEEE Spectrum", by: "Tekla S. Perry", date: "2017-02-17", t: "SRI's Pioneering Mobile Robot Shakey Honored as IEEE Milestone",
+  d: "The wobbly 1960s robot that first learned to plan its own moves.", wi: "Shakey the robot",
+  url: "https://spectrum.ieee.org/sri-shakey-robot-honored-as-ieee-milestone" },
+{ id: "tech-aibo", s: "tech", src: "IEEE Spectrum", by: "Tim Hornyak", date: "2024-12-09", t: "Zen and the Art of Aibo Engineering",
+  d: "How Sony engineers gave a robot dog a calm, curious personality.", wi: "AIBO",
+  url: "https://spectrum.ieee.org/aibo" },
 
 // ---------- Classical Music ----------
 { id: "mus-bach", s: "music", src: "Smithsonian", date: "2025-11-21", t: "These Bach Compositions Were Lost to History. They Were Just Performed for the First Time in 300 Years—and You Can Listen to Them",
@@ -137,6 +143,12 @@ window.STORIES = (window.STORIES || []).concat([
 { id: "mus-vienna-new-year", s: "music", src: "The Scotsman", by: "Anthony Mudge", date: "2025-12-17", t: "'Musical comfort food': How Viennese New Year concerts took over the world",
   d: "Waltzes, polkas and the Radetzky March: how one New Year's concert went global.", wi: "Musikverein",
   url: "https://www.scotsman.com/whats-on/arts-and-entertainment/musical-comfort-food-how-viennese-new-year-concerts-took-over-the-world-5445776" },
+{ id: "mus-pointe-shoes", s: "music", src: "Pointe Magazine", by: "Julia Rosica", date: "2020-08-04", t: "The History of Pointe Shoes: The Landmark Moments That Made Ballet's Signature Shoe What It Is Today",
+  d: "From soft slippers to the modern box and shank, how ballerinas got up on their toes.", wi: "Pointe shoe",
+  url: "https://pointemagazine.com/history-of-pointe-shoes/" },
+{ id: "mus-swan-lake", s: "music", src: "History Hit", by: "Celeste Neill", date: "2023-03-16", t: "From Disaster to Masterpiece: The Unlikely Success Story of Tchaikovsky’s Swan Lake Ballet",
+  d: "Swan Lake's first night in Moscow fell flat. Here is how it became the ballet.", wi: "Swan Lake",
+  url: "https://www.historyhit.com/culture/1877-disastrous-premiere-tchaikovskys-swan-lake/" },
 
 // ---------- Sci-Fi Ideas ----------
 { id: "sf-dune-ecology", s: "scifi", src: "JSTOR Daily", by: "Jess Romeo", date: "2021-11-15", t: "The Ecological Prescience of Dune",
@@ -169,6 +181,9 @@ window.STORIES = (window.STORIES || []).concat([
 { id: "sf-clarke-satellites", s: "scifi", src: "CBS News", by: "Charles Cooper", date: "2011-05-25", t: "The day Arthur C. Clarke helped invent the future",
   d: "A 1945 article by a young Clarke sketched the communications satellite.", wi: "Geostationary orbit",
   url: "https://www.cbsnews.com/news/the-day-arthur-c-clarke-helped-invent-the-future" },
+{ id: "sf-nellie-bly", s: "scifi", src: "Smithsonian", by: "Maris Fessenden", date: "2016-01-25", t: "Nellie Bly’s Record-Breaking Trip Around the World Was, to Her Surprise, A Race",
+  d: "A reporter set out to beat Jules Verne's 80 days and found a rival on the road.", wi: "Nellie Bly",
+  url: "https://www.smithsonianmag.com/smart-news/nellie-blys-record-breaking-trip-around-world-was-to-her-surprise-race-180957910/" },
 
 // ---------- Philosophy ----------
 { id: "phil-anything", s: "philosophy", src: "Aeon", by: "Andrew T Brenner", t: "Why anything exists",
@@ -198,6 +213,15 @@ window.STORIES = (window.STORIES || []).concat([
 { id: "phil-infinity-experiments", s: "philosophy", src: "NOVA | PBS", by: "Attabey Rodríguez Benítez", date: "2022-11-29", t: "4 mind-bending math experiments that explain infinity",
   d: "Hilbert's Hotel, Zeno's paradox and Cantor's sets, made easy to picture.", wi: "Georg Cantor",
   url: "https://www.pbs.org/wgbh/nova/article/math-thought-experiment-zero-infinity" },
+{ id: "phil-wonder", s: "philosophy", src: "Psyche", by: "Frank Keil", t: "How to revive your sense of wonder",
+  d: "A psychologist on getting back the childhood habit of asking how and why.", wi: "Milky Way",
+  url: "https://psyche.co/guides/how-to-have-a-life-full-of-wonder-and-learning-about-the-world" },
+{ id: "phil-posthuman-dog", s: "philosophy", src: "Aeon", by: "Jessica Pierce", date: "2021-11-01", t: "The posthuman dog",
+  d: "A thought experiment: what would dogs become if people were gone?", wi: "Dog",
+  url: "https://aeon.co/essays/who-could-dogs-become-without-humans-in-their-lives" },
+{ id: "phil-erring-animals", s: "philosophy", src: "Aeon", by: "Sam Alma", date: "2024-06-24", t: "The problem of erring animals",
+  d: "Why medieval thinkers puzzled over animals that make mistakes.", wi: "William of Ockham",
+  url: "https://aeon.co/essays/why-medieval-philosophers-cared-if-animals-made-mistakes" },
 
 // ---------- Jewish Traditions ----------
 { id: "jew-dreidel", s: "jewish", src: "My Jewish Learning", t: "The Surprising Origin of the Dreidel",
