@@ -127,12 +127,6 @@ window.STORIES = (window.STORIES || []).concat([
   url: "https://www.myjewishlearning.com/article/the-origin-of-the-dreidel/" },
 { id: "jew-9things", s: "jewish", src: "My Jewish Learning", t: "9 Things You Didn’t Know About Hanukkah",
   d: "Lesser-known facts about the festival of lights.", wi: "Hanukkah menorah",
-  url: "https://www.myjewishlearning.com/article/9-things-you-didnt-know-about-hanukkah/" },
-{ id: "jew-traditions", s: "jewish", src: "My Jewish Learning", t: "8 Hanukkah Traditions From Around the World",
-  d: "How Jewish communities in different countries mark the holiday.", wi: "Sufganiyah",
-  url: "https://www.myjewishlearning.com/article/8-hanukkah-traditions-from-around-the-world/" },
-{ id: "jew-israel", s: "jewish", src: "My Jewish Learning", t: "How Hanukkah Is Celebrated in Israel",
-  d: "What the holiday looks and tastes like in Israel.", wi: "Jerusalem",
-  url: "https://www.myjewishlearning.com/article/how-hanukkah-is-celebrated-in-israel/" }
+  url: "https://www.myjewishlearning.com/article/9-things-you-didnt-know-about-hanukkah/" }
 
 ]);
