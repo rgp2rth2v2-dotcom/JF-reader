@@ -597,16 +597,17 @@ function assignNotes(){
   if (stamp && JOKES.buddy && (used.buddy || 0) < 2) NOTES[stamp.id] = pickLine("buddy", used.buddy || 0);
 }
 assignNotes();
+const noteLabel = n => n.k === "mark" ? "Art with Mark" : "From " + n.who;
 function noteHtml(s, onImg){
   const n = NOTES[s.id]; if (!n) return "";
   return '<div class="dnote' + (onImg ? " light" : "") + '" data-joke="' + esc(s.id) + '" role="button" aria-label="Enlarge note from ' + esc(n.who) + '">' +
     (n.img ? '<img alt="" src="' + esc(n.img) + '">' : '<span class="dav">' + esc(n.who[0]) + '</span>') +
-    '<div class="dtx"><small>From ' + esc(n.who) + '</small><p>' + esc(n.line) + '</p></div></div>';
+    '<div class="dtx"><small>' + esc(noteLabel(n)) + '</small><p>' + esc(n.line) + '</p></div></div>';
 }
 function openJoke(id){
   const n = NOTES[id]; if (!n) return;
   $("#joke").innerHTML = (n.img ? '<img alt="" src="' + esc(n.img) + '">' : '<span class="jav">' + esc(n.who[0]) + '</span>') +
-    '<small>From ' + esc(n.who) + '</small><p>' + esc(n.line) + '</p><button type="button">Done</button>';
+    '<small>' + esc(noteLabel(n)) + '</small><p>' + esc(n.line) + '</p><button type="button">Done</button>';
   $("#joke").classList.remove("photo"); $("#joke").classList.add("on");
 }
 function openPhoto(src, cap){
