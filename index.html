@@ -1251,7 +1251,7 @@ function openQuote(){
     '<div class="frcard"><small>French Phrase of the Day</small><h2>' + esc(f.p) + '</h2><p class="say">Say it: ' + esc(f.say) + '</p><p class="mean">' + esc(f.m) + '</p></div>' +
     '<div class="body"><h3 class="qh">Word for word</h3><p>' + esc(f.lit) + '</p><h3 class="qh">Try it</h3><p class="ex"><b>' + esc(f.ex) + '</b><br>' + esc(f.en) + '</p>' +
     '<h3 class="qh">When to use it</h3><p>' + esc(f.note) + '</p></div>' +
-    '<div class="dnote big liz"><img alt="Liz" src="' + lizPic() + '"><div class="dtx"><small>For Liz</small><p>' + esc(lizLine()) + '</p></div></div>';
+    '<div class="dnote big liz"><img alt="Liz" src="' + lizPic() + '"><div class="dtx"><small>Le français avec Liz</small><p>' + esc(lizLine()) + '</p></div></div>';
   $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
 }
 function openTIH(){
@@ -1264,7 +1264,7 @@ function openTIH(){
     '<div class="frcard"><small>' + esc(t.day) + ', ' + esc(tihYear(t)) + '</small><h2 class="tihh">' + esc(t.text) + '</h2><p class="mean">' + esc(tihAgo(t)) + '</p></div>' +
     (paras.length ? '<div class="body"><h3 class="qh">The backstory' + (t.title ? ': ' + esc(t.title) : "") + '</h3>' + paras.map(x => '<p>' + esc(x) + '</p>').join("") + '<p class="src">From Wikipedia</p></div>' : "") +
     '<a class="deeper" href="' + esc(t.url) + '" target="_blank" rel="noopener"><b>Read the full story</b><span>On Wikipedia ›</span></a>' +
-    '<div class="dnote big liz"><img alt="Charles" src="' + charlesPic() + '"><div class="dtx"><small>History with Charles</small><p>' + esc(charlesLine()) + '</p></div></div>';
+    '<div class="dnote big liz"><img alt="Charles" src="' + charlesPic() + '"><div class="dtx"><small>A footnote from Charles</small><p>' + esc(charlesLine()) + '</p></div></div>';
   $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
 }
 function closeStory(){
