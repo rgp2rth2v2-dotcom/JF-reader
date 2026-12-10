@@ -605,6 +605,7 @@ function openJoke(id){
   $("#joke").classList.add("on");
 }
 const french = () => FRENCH.length ? FRENCH[((dayNum % FRENCH.length) + FRENCH.length) % FRENCH.length] : null;
+const lizPic = () => "img/liz-" + (((dayNum % 2) + 2) % 2 + 1) + ".jpg";
 const lizLine = () => JOKES.liz ? JOKES.liz.lines[((dayNum % JOKES.liz.lines.length) + JOKES.liz.lines.length) % JOKES.liz.lines.length] : "";
 const bookDays = () => { if (!BOOK || !BOOK.date) return null; const d = Math.round((new Date(BOOK.date + "T12:00:00") - new Date(TODAY_ISO + "T12:00:00")) / 864e5); return d >= 0 && (d <= 10 || PREVIEW) ? d : null; };
 
@@ -622,7 +623,7 @@ function homeTiles(){
   const bd = bookDays();
   if (bd !== null) tiles.push({ w: 1, html: '<button class="mt" data-go="book">' + photo(BOOK.w ? { w: BOOK.w } : cover("book"), "book") + '<div class="tt"><b>Book Club Cram Session</b><small>' + esc(BOOK.title) + ' · ' + (bd === 0 ? "Today!" : bd === 1 ? "Tomorrow" : bd + " days to go") + '</small></div></button>' });
   const fr = french();
-  if (fr) tiles.push({ w: 1, html: '<button class="mt quote fr" data-act="quote"><img class="lizbg" alt="" src="img/liz-1.jpg"><div class="qt"><small>French Phrase of the Day</small><b>' + esc(fr.p) + '</b><em>' + esc(fr.m) + '</em><i>' + esc(lizLine()) + '</i></div></button>' });
+  if (fr) tiles.push({ w: 1, html: '<button class="mt quote fr" data-act="quote"><img class="lizbg" alt="" src="' + lizPic() + '"><div class="qt"><small>French Phrase of the Day</small><b>' + esc(fr.p) + '</b><em>' + esc(fr.m) + '</em><i>' + esc(lizLine()) + '</i></div></button>' });
   if (DOGS.length) { const d = dog(); tiles.push({ w: 1, html: '<button class="mt" data-go="dog">' + photo(d, "dogs") + '<div class="tt"><b>#Dog of the Day</b><small>' + esc(d.t) + '</small></div></button>' }); }
   Object.keys(SECTIONS).filter(k => k !== "good").forEach(k => {
     const pick = withImg(seeded(STORIES.filter(s => s.s === k), dayKey + k));
@@ -1132,7 +1133,7 @@ function openQuote(){
     '<div class="frcard"><small>French Phrase of the Day</small><h2>' + esc(f.p) + '</h2><p class="say">Say it: ' + esc(f.say) + '</p><p class="mean">' + esc(f.m) + '</p></div>' +
     '<div class="body"><h3 class="qh">Word for word</h3><p>' + esc(f.lit) + '</p><h3 class="qh">Try it</h3><p class="ex"><b>' + esc(f.ex) + '</b><br>' + esc(f.en) + '</p>' +
     '<h3 class="qh">When to use it</h3><p>' + esc(f.note) + '</p></div>' +
-    '<div class="dnote big liz"><img alt="Liz" src="img/liz-1.jpg"><div class="dtx"><small>For Liz</small><p>' + esc(lizLine()) + '</p></div></div>';
+    '<div class="dnote big liz"><img alt="Liz" src="' + lizPic() + '"><div class="dtx"><small>For Liz</small><p>' + esc(lizLine()) + '</p></div></div>';
   $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
 }
 function closeStory(){
