@@ -34,7 +34,7 @@ LAYOUT: top bar, flip deck, bottom bar; menu slides in from the right; stories o
 --g:#94c11a;--gd:#6f9410;--gink:#152006;
 --bg:light-dark(#ffffff,#121212);--ink:light-dark(#1b1b1b,#efefef);--mute:light-dark(#6d6d6d,#a3a3a3);
 --line:light-dark(#e3e3e3,#2c2c2c);--soft:light-dark(#f2f2f2,#1e1e1e);--panel:light-dark(#f4f4f4,#1a1a1a);
---etymology:#6a48c9;--inventions:#d9581c;--tech:#0e8577;--music:#a3264b;--scifi:#3b36a6;--philosophy:#4b5563;--jewish:#1f5fbf;--dogs:#c88a12;--french:#2b4fa3;--book:#8a5a2b;--misc:#5b5b5b;--wiki:#3d3d3d;
+--etymology:#6a48c9;--inventions:#d9581c;--tech:#0e8577;--music:#a3264b;--scifi:#3b36a6;--philosophy:#4b5563;--jewish:#1f5fbf;--art:#b4452f;--dogs:#c88a12;--french:#2b4fa3;--book:#8a5a2b;--misc:#5b5b5b;--wiki:#3d3d3d;
 --topH:calc(64px + env(safe-area-inset-top));--botH:calc(50px + env(safe-area-inset-bottom));
 --sans:"Nunito Sans",system-ui,sans-serif;--cond:"Barlow Semi Condensed","Arial Narrow",sans-serif;--serif:"Source Serif 4",Georgia,serif;
 --rs:20px}
@@ -380,6 +380,7 @@ body.covermode #deck{top:0;bottom:0}
   <article id="article"></article>
 </div>
 <script src="data/links.js"></script>
+<script src="data/art.js"></script>
 <script src="data/french.js"></script>
 <script src="data/jokes.js"></script>
 <script src="data/dogs.js"></script>
@@ -394,7 +395,8 @@ const SECTIONS = {
   music:{n:"Classical Music",g:"Op."},
   scifi:{n:"Sci-Fi Ideas",g:"2049"},
   philosophy:{n:"Philosophy",g:"Why?"},
-  jewish:{n:"Jewish Traditions",g:"5787"}
+  jewish:{n:"Jewish Traditions",g:"5787"},
+  art:{n:"Art with Mark",g:"Art"}
 };
 // ---------- preview until Christmas, then a fresh start for Joey ----------
 const LAUNCH = "2026-12-25";
@@ -477,6 +479,7 @@ const COVERS = {
   scifi: ["Nautilus (fictional submarine)", "Orion Nebula", "Very Large Telescope"],
   philosophy: ["The School of Athens", "Hubble Ultra-Deep Field", "Socrates"],
   jewish: ["Western Wall", "Dead Sea Scrolls", "Old New Synagogue"],
+  art: ["Venus de Milo", "The Starry Night", "Water Lilies (Monet series)"],
   french: ["Paris"],
   book: ["Library of Congress"]
 };
@@ -583,7 +586,7 @@ function assignNotes(){
     const text = " " + (s.t + " " + (s.d || "")).toLowerCase() + " ";
     let pools = Object.keys(JOKES).filter(k => k !== "book" && k !== "liz" && k !== "charles" && JOKES[k].kw.length && kwHit(text, JOKES[k].kw));
     if (/(^|[^a-z])(dog|dogs|puppy|puppies|canine|canines)([^a-z]|$)/.test(text)) JDOGS.forEach(k => { if (!pools.includes(k)) pools.push(k); });
-    pools = pools.filter(k => JOKES[k] && (used[k] || 0) < 2);
+    pools = pools.filter(k => JOKES[k] && (k !== "mark" || s.s === "art") && (used[k] || 0) < (k === "mark" ? 4 : 2));
     if (!pools.length || hnum(s.id + dayKey) % 100 > 85) return;
     const k = pools[hnum(s.id) % pools.length]; NOTES[s.id] = pickLine(k, used[k] || 0); used[k] = (used[k] || 0) + 1;
   });
@@ -789,7 +792,13 @@ function routeInfo(){
     return { title: "Today's Edition", pages: storyPages(t.concat(more)).concat([endPage("That's today's edition")]) };
   }
   if (r.name === "section") {
-    const list = r.id === "good" ? goodOrder() : STORIES.filter(s => s.s === r.id);
+    let list = r.id === "good" ? goodOrder() : STORIES.filter(s => s.s === r.id);
+    if (r.id === "art") {
+      const rot = a => a.length ? a.slice(dayNum % a.length).concat(a.slice(0, dayNum % a.length)) : a;
+      const m = rot(list.filter(s => s.e === "m")), c = rot(list.filter(s => s.e !== "m"));
+      const [a1, a2] = dayNum % 2 ? [m, c] : [c, m]; list = [];
+      for (let i = 0; i < Math.max(a1.length, a2.length); i++) { if (a1[i]) list.push(a1[i]); if (a2[i]) list.push(a2[i]); }
+    }
     const ordered = list.filter(s => !old(s)).concat(list.filter(s => old(s)));
     return { title: "#" + SECTIONS[r.id].n, pages: storyPages(ordered).concat([endPage("You're caught up on " + SECTIONS[r.id].n)]) };
   }

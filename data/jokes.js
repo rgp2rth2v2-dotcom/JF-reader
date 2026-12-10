@@ -21,6 +21,16 @@ window.JOKES = {
       "File under: things Charles can explain in more detail than anyone asked for.",
       "Somewhere, Charles just sat up a little straighter."
     ] },
+  mark: { who: "Mark", img: [], kw: ["painting", "painter", "paintings", "sculpture", "sculptor", "canvas", "masterpiece", "museum", "marble", "portrait", "gallery", "abstract"],
+    lines: [
+      "Mark has opinions about this one. Ask him, then pull up a chair.",
+      "Show this to Mark and watch him lean in.",
+      "Mark would want you to see this one in person. Road trip?",
+      "Bet Mark can tell you what the museum label left out.",
+      "Mark's verdict pending. Expect at least one dramatic pause.",
+      "Next time Mark's over, bring this up and enjoy the lecture.",
+      "Mark could stand in front of this for an hour. Minimum."
+    ] },
   liz: { who: "Liz", img: [], kw: ["french", "paris", "france"],
     lines: [
       "Try this one on Liz. Will she be impressed or mortified?",
