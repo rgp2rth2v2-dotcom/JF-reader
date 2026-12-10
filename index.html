@@ -607,7 +607,7 @@ function openJoke(id){
 const french = () => FRENCH.length ? FRENCH[((dayNum % FRENCH.length) + FRENCH.length) % FRENCH.length] : null;
 const LIZ_PICS = 3; // img/liz-1.jpg ... liz-N.jpg, one per day in rotation
 const lizPic = () => "img/liz-" + (((dayNum % LIZ_PICS) + LIZ_PICS) % LIZ_PICS + 1) + ".jpg";
-const CHARLES_PICS = 1; // img/charles-1.jpg ... charles-N.jpg, one per day in rotation
+const CHARLES_PICS = 2; // img/charles-1.jpg ... charles-N.jpg, one per day in rotation
 const charlesPic = () => "img/charles-" + (((dayNum % CHARLES_PICS) + CHARLES_PICS) % CHARLES_PICS + 1) + ".jpg";
 const charlesLine = () => JOKES.charles ? JOKES.charles.lines[((dayNum % JOKES.charles.lines.length) + JOKES.charles.lines.length) % JOKES.charles.lines.length] : "";
 // ---------- Today in History: the oldest event listed on Wikipedia's page for today's date ----------
