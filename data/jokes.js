@@ -14,22 +14,17 @@ window.JOKES = {
   charles: { who: "Charles", img: ["img/charles-1.jpg"], kw: [],
     lines: [
       "Ask Charles about this one. Clear your afternoon first.",
-      "Charles probably has a follow-up story involving the Maccabees. He always does.",
-      "Bring this up at dinner and Charles will take it from here.",
+      "Charles probably has a follow-up story with many details. He always does.",
       "Ask Charles what happened next. He'll know, and then some.",
-      "Charles was not there for this one. Probably.",
+      "If asked, Charles would say he already knew 87.4% of this information before reading this article.",
       "File under: things Charles can explain in more detail than anyone asked for.",
-      "Somewhere, Charles just sat up a little straighter."
+      "“This is fun talk”"
     ] },
   mark: { who: "Mark", img: ["img/mark-1.jpg", "img/mark-2.jpg"], kw: ["painting", "painter", "paintings", "sculpture", "sculptor", "canvas", "masterpiece", "museum", "marble", "portrait", "gallery", "abstract"],
     lines: [
-      "Mark has opinions about this one. Ask him, then pull up a chair.",
-      "Show this to Mark and watch him lean in.",
-      "Mark would want you to see this one in person. Road trip?",
-      "Bet Mark can tell you what the museum label left out.",
-      "Mark's verdict pending. Expect at least one dramatic pause.",
-      "Next time Mark's over, bring this up and enjoy the lecture.",
-      "Mark could stand in front of this for an hour. Minimum."
+      "Mark has opinions about this but has to confirm with Carrie first.",
+      "Mark would want you to see this one in person. Road trip on a flat tire?",
+      "Better than that Beverly Hills Art Walk"
     ] },
   liz: { who: "Liz", img: [], kw: ["french", "paris", "france"],
     lines: [
