@@ -246,6 +246,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .rv table{display:block;overflow-x:auto;border-collapse:collapse;font-size:18px}
 .rv td,.rv th{border:1px solid var(--line);padding:6px 10px}
 .rv pre{white-space:pre-wrap;font-size:18px}
+.rvopen{display:block;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .rvwait{font:600 24px/1.4 var(--sans);color:var(--mute);text-align:center;padding:40px 0}
 .rvfrom{font:600 19px/1.4 var(--sans);color:var(--mute);margin:0 0 18px}
 article{max-width:760px;margin:0 auto;padding:0 max(5vw,18px) 90px}
@@ -1088,8 +1089,9 @@ function openReaderView(s){
       if (h && (beforeText || norm(h.textContent) === norm(s.t) || norm(h.textContent) === norm(j.title))) h.remove();
     } else {
       // could not get a clean copy: show the teaser and one big friendly button, never an error
-      $("#article").innerHTML = '<div class="pbox">' + photo(s, s.s) + '<span class="tag on-img">' + esc(hash(s)) + '</span></div>' + head +
-        '<p class="dek">' + esc(s.d) + '</p><p class="rvfrom">This one opens on the ' + esc(s.src || "publisher") + ' website.</p>' + rvOriginal(s) + relHtml;
+      // the whole top of the page (photo, headline, teaser, button) opens the article
+      $("#article").innerHTML = '<a class="rvopen" href="' + esc(s.url) + '" target="_blank" rel="noopener"><div class="pbox">' + photo(s, s.s) + '<span class="tag on-img">' + esc(hash(s)) + '</span></div>' + head +
+        '<p class="dek">' + esc(s.d) + '</p><p class="rvfrom">This one opens on the ' + esc(s.src || "publisher") + ' website.</p></a>' + rvOriginal(s) + relHtml;
     }
   });
 }
@@ -1142,6 +1144,7 @@ function closeStory(){
 $("#close").addEventListener("click", closeStory);
 $("#rsave").addEventListener("click", () => current && toggleSave(current.id));
 $("#article").addEventListener("click", e => {
+  if (rvOpen && e.target.closest(".rvopen,.deeper")) { rvOpen.mode = "web"; if (!fb[rvOpen.s.id]) pendingRate = { id: rvOpen.s.id, at: Date.now() }; return; }
   const ra = e.target.closest(".rv a[href]"); if (ra) { e.preventDefault(); if (/^https?:/.test(ra.href)) window.open(ra.href, "_blank", "noopener"); return; }
   const n = e.target.closest("[data-next]"); if (n) { openStory(n.dataset.next); return; }
   const o = e.target.closest(".opt"); if (!o || !current || quiz[current.id] != null) return;
