@@ -348,6 +348,7 @@ body.covermode #deck{top:0;bottom:0}
 #joke p{margin:0;max-width:760px;font:600 clamp(26px,3.6vw,36px)/1.3 var(--sans)}
 #joke button{border:0;border-radius:24px;padding:12px 28px;background:var(--g);color:#fff;font:700 19px var(--sans)}
 .mt.fr{background:#2b4fa3}.mt.tih{background:#4a2e1c}.mt.tih .lizbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 8%}.mt.tih .lizbg+.qt{justify-content:flex-end;gap:6px;background:linear-gradient(180deg,rgba(58,34,18,0) 0%,rgba(58,34,18,0) 30%,rgba(58,34,18,.9) 50%,rgba(58,34,18,.97) 100%);text-shadow:0 1px 3px rgba(0,0,0,.5)}.mt.tih .qt b{-webkit-line-clamp:4;font-size:clamp(17px,2vw,21px)}.mt.tih .qt i{display:block;margin-top:6px;font-style:normal;font-weight:700;color:#f2c879}.frcard h2.tihh{font:700 clamp(26px,4vw,36px)/1.25 var(--serif);max-width:780px;margin:12px auto}article .body p.src{font:700 17px var(--sans);color:var(--mute)}.mt.fr .lizbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%}.mt.fr .lizbg+.qt{justify-content:flex-end;gap:6px;background:linear-gradient(180deg,rgba(23,45,105,0) 0%,rgba(23,45,105,0) 34%,rgba(23,45,105,.88) 52%,rgba(23,45,105,.97) 100%);text-shadow:0 1px 3px rgba(0,0,0,.5)}.dnote.big.liz img{width:180px;height:180px;object-position:50% 25%}.mt.fr .qt i{display:block;margin-top:10px;font-style:normal;font-weight:700;color:#d9f28c}
+@media (max-width:600px){.mt.fr .qt i,.mt.tih .qt i{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}} /* phone tiles: long fun facts show in full when the tile is opened */
 .frcard{text-align:center;padding:22px 0 8px}.frcard small{font:800 17px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gd)}
 .frcard h2{font:800 clamp(34px,6vw,56px)/1.05 var(--cond);margin:10px 0}.frcard .say{color:var(--mute);margin:0 0 6px}.frcard .mean{font-size:21px;font-weight:700;margin:0}
 .ex b{font-family:var(--serif);font-size:20px}
@@ -580,7 +581,16 @@ const hnum = x => { let h = 2166136261; for (const c of x) { h ^= c.charCodeAt(0
 const RX = {};
 const kwHit = (text, kw) => kw.some(k => (RX[k] = RX[k] || new RegExp("(^|[^a-z])" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(s|es)?([^a-z]|$)")).test(text));
 let NOTES = {};
-function pickLine(k, n){ const P = JOKES[k]; return { k, who: P.who, line: P.lines[(dayNum * 3 + n) % P.lines.length], img: P.img.length ? P.img[(dayNum + n) % P.img.length] : "" }; }
+// A pool can also carry "facts": they mix in with the jokes, spread evenly, so jokes don't repeat as often.
+function linePool(P){
+  const J = P.lines.map(l => ({ l })), F = (P.facts || []).map(l => ({ l, fact: true }));
+  if (!F.length) return J;
+  const out = [], step = Math.max(1, Math.round(F.length / Math.max(1, J.length)));
+  F.forEach((f, i) => { if (i % step === 0 && J.length) out.push(J.shift()); out.push(f); });
+  return out.concat(J);
+}
+const dailyLine = k => { if (!JOKES[k]) return null; const L = linePool(JOKES[k]); return L[((dayNum % L.length) + L.length) % L.length]; };
+function pickLine(k, n){ const P = JOKES[k], L = linePool(P), x = L[(dayNum * 3 + n) % L.length]; return { k, who: P.who, line: x.l, fact: !!x.fact, img: P.img.length ? P.img[(dayNum + n) % P.img.length] : "" }; }
 function assignNotes(){
   NOTES = {}; const used = {};
   const order = seeded(STORIES, dayKey + "notes");
@@ -597,7 +607,7 @@ function assignNotes(){
   if (stamp && JOKES.buddy && (used.buddy || 0) < 2) NOTES[stamp.id] = pickLine("buddy", used.buddy || 0);
 }
 assignNotes();
-const noteLabel = n => n.k === "mark" ? "Art with Mark" : "From " + n.who;
+const noteLabel = n => n.k === "mark" ? (n.fact ? "Art with Mark: Fun fact" : "Art with Mark") : "From " + n.who;
 function noteHtml(s, onImg){
   const n = NOTES[s.id]; if (!n) return "";
   return '<div class="dnote' + (onImg ? " light" : "") + '" data-joke="' + esc(s.id) + '" role="button" aria-label="Enlarge note from ' + esc(n.who) + '">' +
@@ -630,7 +640,8 @@ const LIZ_PICS = 3; // img/liz-1.jpg ... liz-N.jpg, one per day in rotation
 const lizPic = () => "img/liz-" + (((dayNum % LIZ_PICS) + LIZ_PICS) % LIZ_PICS + 1) + ".jpg";
 const CHARLES_PICS = 2; // img/charles-1.jpg ... charles-N.jpg, one per day in rotation
 const charlesPic = () => "img/charles-" + (((dayNum % CHARLES_PICS) + CHARLES_PICS) % CHARLES_PICS + 1) + ".jpg";
-const charlesLine = () => JOKES.charles ? JOKES.charles.lines[((dayNum % JOKES.charles.lines.length) + JOKES.charles.lines.length) % JOKES.charles.lines.length] : "";
+const tileLine = k => { const x = dailyLine(k); return x ? (x.fact ? "Fun fact: " : "") + x.l : ""; };
+const charlesLine = () => tileLine("charles");
 // ---------- Today in History: the oldest event listed on Wikipedia's page for today's date ----------
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 let TIH = store.get("tih", null);
@@ -690,7 +701,7 @@ async function loadTIH(){
 }
 const tihYear = t => t.year < 0 ? (-t.year) + " BC" : (t.year < 1000 ? "AD " + t.year : String(t.year));
 const tihAgo = t => { const y = now.getFullYear() - t.year - (t.year < 0 ? 1 : 0); return y.toLocaleString() + " years ago"; };
-const lizLine = () => JOKES.liz ? JOKES.liz.lines[((dayNum % JOKES.liz.lines.length) + JOKES.liz.lines.length) % JOKES.liz.lines.length] : "";
+const lizLine = () => tileLine("liz");
 const bookDays = () => { if (!BOOK || !BOOK.date) return null; const d = Math.round((new Date(BOOK.date + "T12:00:00") - new Date(TODAY_ISO + "T12:00:00")) / 864e5); return d >= 0 && (d <= 10 || PREVIEW) ? d : null; };
 
 // ---------- home (magazine grid) ----------

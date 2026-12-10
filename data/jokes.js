@@ -19,12 +19,46 @@ window.JOKES = {
       "If asked, Charles would say he already knew 87.4% of this information before reading this article.",
       "File under: things Charles can explain in more detail than anyone asked for.",
       "“This is fun talk”"
+    ],
+    // Fun facts (sources in the JoeyFlip Joke Pools doc), mixed in so jokes repeat less.
+    facts: [
+      "The Samaritans still exist today: about 900 people, living on Mount Gerizim and in Holon, near Tel Aviv.",
+      "Hanukkah marks the Maccabees rededicating the Temple in Jerusalem in 164 BCE, three years after Antiochus IV had desecrated it.",
+      "The name Maccabee is thought to come from the word for hammer.",
+      "Cleopatra lived closer in time to us than to the building of the Great Pyramid.",
+      "When pirates kidnapped a young Julius Caesar and asked a ransom of 20 talents, he laughed and told them to ask for 50.",
+      "The oldest known customer complaint is a clay tablet from about 1750 BCE. A man named Nanni wrote it to Ea-nasir, a merchant who had sold him bad copper.",
+      "The first Dead Sea Scrolls were found in 1947 by a young Bedouin shepherd searching for a stray goat.",
+      "Roman concrete can heal its own cracks, thanks to small chunks of lime mixed in hot. MIT researchers worked that out in 2023.",
+      "The Antikythera mechanism, pulled from a Greek shipwreck, is a bronze gearbox over 2,000 years old that tracked the sun, moon and eclipses. It's often called the first computer.",
+      "The Great Pyramid was the tallest structure on Earth for over 3,800 years, until Lincoln Cathedral's spire beat it around 1311.",
+      "The Rosetta Stone carries the same decree from 196 BCE in three scripts. That's how Champollion cracked hieroglyphs in 1822.",
+      "Rome's Pantheon, dedicated around 128 CE, still has the world's largest unreinforced concrete dome."
     ] },
   mark: { who: "Mark", img: ["img/mark-1.jpg", "img/mark-2.jpg"], kw: ["painting", "painter", "paintings", "sculpture", "sculptor", "canvas", "masterpiece", "museum", "marble", "portrait", "gallery", "abstract"],
     lines: [
       "Mark has opinions about this but has to confirm with Carrie first.",
       "Mark would want you to see this one in person. Road trip on a flat tire?",
       "Better than that Beverly Hills Art Walk"
+    ],
+    // Art fun facts (sources listed in the JoeyFlip Joke Pools doc). Mixed in with the jokes above.
+    facts: [
+      "In 1961, MoMA hung Matisse's Le Bateau upside down for 47 days. About 116,000 visitors walked past before a stockbroker finally noticed.",
+      "Mondrian's New York City I has probably hung upside down since 1945. The museum is leaving it that way because its tape is too fragile to move.",
+      "Mummy Brown was a real paint made from ground-up Egyptian mummies. When Edward Burne-Jones found out, he buried his tube in the garden.",
+      "In 1964, the last maker of Mummy Brown paint reportedly ran out of mummies.",
+      "The Statue of Liberty was the color of a new penny when it was unveiled in 1886. It started turning green in the early 1900s.",
+      "Rodin's The Thinker was first called The Poet. He was meant to be Dante, sitting on top of The Gates of Hell.",
+      "Ultramarine blue was ground from lapis lazuli mined in Afghanistan and at times cost more than gold. That's why painters often saved it for the Virgin Mary's robes.",
+      "Leonardo painted The Last Supper on a dry wall instead of wet plaster. It started deteriorating within a few years of being finished.",
+      "According to Munch's own notes, the figure in The Scream isn't the one screaming. It's hearing a great scream passing through nature.",
+      "Munch made four color versions of The Scream, and both painted ones have been stolen and later recovered.",
+      "The Pietà is the only work Michelangelo ever signed. He carved his name across Mary's sash after overhearing visitors credit another sculptor.",
+      "From 1974 until his death in 1987, Andy Warhol filled 610 cardboard boxes with everyday stuff from his life. He called them Time Capsules.",
+      "Anish Kapoor got exclusive artistic rights to Vantablack, the blackest black. So Stuart Semple made the pinkest pink and sold it to everyone except Kapoor.",
+      "Alexander Calder invented the mobile, but Marcel Duchamp named it.",
+      "Yves Klein never actually patented International Klein Blue. He registered how the paint was made, not the color itself.",
+      "Van Gogh painted The Starry Night during the day, in a studio with no view. The village in it isn't what he saw from his window."
     ] },
   liz: { who: "Liz", img: [], kw: ["french", "paris", "france"],
     lines: [
@@ -34,6 +68,20 @@ window.JOKES = {
       "Is this what people actually say in Paris, or just in textbooks? Ask Liz.",
       "If Liz uses this one unprompted, you win the weekend.",
       "Say it to Liz this weekend. Bonus points if she laughs with you, not at you."
+    ],
+    // Fun facts (sources in the JoeyFlip Joke Pools doc), mixed in so jokes repeat less.
+    facts: [
+      "The Eiffel Tower was supposed to be taken down after 20 years. It was saved because it made such a useful radio antenna.",
+      "Thanks to its overseas territories, France has 12 time zones, more than any other country.",
+      "When the Bastille was stormed in 1789, only seven prisoners were inside.",
+      "The Tour de France was invented in 1903 to sell more copies of a sports newspaper, L'Auto. The leader's jersey is yellow because the paper was printed on yellow paper.",
+      "In 2022, the know-how and culture of the French baguette was added to UNESCO's list of intangible cultural heritage.",
+      "The croissant was inspired by the Austrian kipferl, brought to Paris by a Viennese bakery in the 1830s. That's why croissants count as viennoiseries.",
+      "For about 300 years after 1066, French was the language of England's kings and courtiers.",
+      "Paris has its own quarter-size Statue of Liberty on a small island in the Seine. It faces west, toward its big sister in New York.",
+      "Gustave Eiffel, of Eiffel Tower fame, designed the inside structure of the Statue of Liberty.",
+      "The Louvre started out around 1190 as a fortress to defend Paris. You can still see its old walls underground in the museum.",
+      "The Eiffel Tower gets a little taller in summer heat, because its iron expands. It also leans slightly away from the sun."
     ] },
   buddy: { who: "Buddy", img: ["img/buddy-1.jpg"], kw: ["clumsy", "clumsiness", "pratfall", "slapstick", "stumble", "tripped", "blunder"],
     lines: [
