@@ -345,7 +345,7 @@ body.covermode #deck{top:0;bottom:0}
 #joke small{font:800 19px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#d9f28c}
 #joke p{margin:0;max-width:760px;font:600 clamp(26px,3.6vw,36px)/1.3 var(--sans)}
 #joke button{border:0;border-radius:24px;padding:12px 28px;background:var(--g);color:#fff;font:700 19px var(--sans)}
-.mt.fr{background:#2b4fa3}.mt.fr .lizbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%}.mt.fr .lizbg+.qt{justify-content:flex-end;gap:6px;background:linear-gradient(180deg,rgba(23,45,105,0) 0%,rgba(23,45,105,0) 34%,rgba(23,45,105,.88) 52%,rgba(23,45,105,.97) 100%);text-shadow:0 1px 3px rgba(0,0,0,.5)}.dnote.big.liz img{width:180px;height:180px;object-position:50% 25%}.mt.fr .qt i{display:block;margin-top:10px;font-style:normal;font-weight:700;color:#d9f28c}
+.mt.fr{background:#2b4fa3}.mt.tih{background:#4a2e1c}.mt.tih .lizbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 8%}.mt.tih .lizbg+.qt{justify-content:flex-end;gap:6px;background:linear-gradient(180deg,rgba(58,34,18,0) 0%,rgba(58,34,18,0) 30%,rgba(58,34,18,.9) 50%,rgba(58,34,18,.97) 100%);text-shadow:0 1px 3px rgba(0,0,0,.5)}.mt.tih .qt b{-webkit-line-clamp:4;font-size:clamp(17px,2vw,21px)}.mt.tih .qt i{display:block;margin-top:6px;font-style:normal;font-weight:700;color:#f2c879}.frcard h2.tihh{font:700 clamp(26px,4vw,36px)/1.25 var(--serif);max-width:780px;margin:12px auto}article .body p.src{font:700 17px var(--sans);color:var(--mute)}.mt.fr .lizbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%}.mt.fr .lizbg+.qt{justify-content:flex-end;gap:6px;background:linear-gradient(180deg,rgba(23,45,105,0) 0%,rgba(23,45,105,0) 34%,rgba(23,45,105,.88) 52%,rgba(23,45,105,.97) 100%);text-shadow:0 1px 3px rgba(0,0,0,.5)}.dnote.big.liz img{width:180px;height:180px;object-position:50% 25%}.mt.fr .qt i{display:block;margin-top:10px;font-style:normal;font-weight:700;color:#d9f28c}
 .frcard{text-align:center;padding:22px 0 8px}.frcard small{font:800 17px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gd)}
 .frcard h2{font:800 clamp(34px,6vw,56px)/1.05 var(--cond);margin:10px 0}.frcard .say{color:var(--mute);margin:0 0 6px}.frcard .mean{font-size:21px;font-weight:700;margin:0}
 .ex b{font-family:var(--serif);font-size:20px}
@@ -581,7 +581,7 @@ function assignNotes(){
   const order = seeded(STORIES, dayKey + "notes");
   order.forEach(s => {
     const text = " " + (s.t + " " + (s.d || "")).toLowerCase() + " ";
-    let pools = Object.keys(JOKES).filter(k => k !== "book" && k !== "liz" && JOKES[k].kw.length && kwHit(text, JOKES[k].kw));
+    let pools = Object.keys(JOKES).filter(k => k !== "book" && k !== "liz" && k !== "charles" && JOKES[k].kw.length && kwHit(text, JOKES[k].kw));
     if (/(^|[^a-z])(dog|dogs|puppy|puppies|canine|canines)([^a-z]|$)/.test(text)) JDOGS.forEach(k => { if (!pools.includes(k)) pools.push(k); });
     pools = pools.filter(k => JOKES[k] && (used[k] || 0) < 2);
     if (!pools.length || hnum(s.id + dayKey) % 100 > 85) return;
@@ -607,6 +607,68 @@ function openJoke(id){
 const french = () => FRENCH.length ? FRENCH[((dayNum % FRENCH.length) + FRENCH.length) % FRENCH.length] : null;
 const LIZ_PICS = 3; // img/liz-1.jpg ... liz-N.jpg, one per day in rotation
 const lizPic = () => "img/liz-" + (((dayNum % LIZ_PICS) + LIZ_PICS) % LIZ_PICS + 1) + ".jpg";
+const CHARLES_PICS = 1; // img/charles-1.jpg ... charles-N.jpg, one per day in rotation
+const charlesPic = () => "img/charles-" + (((dayNum % CHARLES_PICS) + CHARLES_PICS) % CHARLES_PICS + 1) + ".jpg";
+const charlesLine = () => JOKES.charles ? JOKES.charles.lines[((dayNum % JOKES.charles.lines.length) + JOKES.charles.lines.length) % JOKES.charles.lines.length] : "";
+// ---------- Today in History: the oldest event listed on Wikipedia's page for today's date ----------
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+let TIH = store.get("tih", null);
+if (TIH && TIH.d !== dayKey) TIH = null;
+function wikiClean(t){
+  t = t.replace(/<!--[\s\S]*?-->/g, "").replace(/<ref[^>]*\/>/gi, "").replace(/<ref[^>]*>[\s\S]*?<\/ref>/gi, "");
+  for (let i = 0; i < 6 && /\{\{[^{}]*\}\}/.test(t); i++) t = t.replace(/\{\{([^{}]*)\}\}/g, (m, x) => {
+    const parts = x.split("|"), n = parts[0].trim().toLowerCase();
+    if (/^(snd|ndash|spaced ndash)$/.test(n)) return " – ";
+    if (n === "circa" || n === "c.") return "c. ";
+    if (/^(nowrap|lang|langx|transl|small|em|sic|nobr|lang-[a-z]+)$/.test(n)) return parts[parts.length - 1].replace(/^\s*\w+\s*=\s*/, "");
+    return "";
+  });
+  t = t.replace(/\[\[(?:File|Image|Category):[^\]]*\]\]/gi, "").replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, "$2").replace(/\[\[([^\]]+)\]\]/g, "$1");
+  return t.replace(/'{2,}/g, "").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").replace(/^[\s:–-]+/, "").trim();
+}
+function firstLink(t){
+  const re = /\[\[([^\]|#]+)(?:[|#][^\]]*)?\]\]/g; let m;
+  while ((m = re.exec(t))) { const x = m[1].trim(); if (!/^(File|Image|Category):/i.test(x) && !/^(AD )?\d/.test(x) && !/^\d*\s*BC$/.test(x)) return x; }
+  return "";
+}
+function parseDay(wt){
+  const a = wt.search(/==\s*Events\s*==/), b = wt.search(/==\s*Births\s*==/);
+  if (a < 0) return [];
+  const out = []; let last = null;
+  wt.slice(a, b > a ? b : undefined).split("\n").forEach(line => {
+    const m = line.match(/^(\*+)\s*(.*)$/); if (!m) return;
+    let rest = m[2], year = null;
+    const ym = rest.match(/^\[\[(?:AD\s*)?(\d{1,4})(\s*BC)?(?:\|[^\]]*)?\]\]\s*(?:–|—|-|&ndash;|\{\{snd\}\}|\{\{spaced ndash\}\})?\s*/);
+    if (ym) { year = ym[2] ? -parseInt(ym[1], 10) : parseInt(ym[1], 10); rest = rest.slice(ym[0].length); if (m[1].length === 1) last = year; }
+    else if (m[1].length > 1) year = last;
+    if (year === null || !rest.trim()) return;
+    const text = wikiClean(rest); if (text.length < 12) return;
+    out.push({ year, text, link: firstLink(rest) });
+  });
+  return out;
+}
+async function loadTIH(){
+  if (TIH) return;
+  try {
+    const title = MONTHS[now.getMonth()] + "_" + now.getDate();
+    const j = await (await fetch("https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&prop=revisions&rvprop=content&rvslots=main&titles=" + title)).json();
+    const evs = parseDay(j.query.pages[0].revisions[0].slots.main.content);
+    if (!evs.length) return;
+    evs.sort((x, y) => x.year - y.year);
+    const ev = evs[0], t = { d: dayKey, year: ev.year, text: ev.text, link: ev.link, day: title.replace("_", " ") };
+    if (ev.link) {
+      try {
+        const k = await (await fetch("https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=extracts|pageimages|info&exintro=1&explaintext=1&exsentences=6&piprop=thumbnail&pithumbsize=1280&inprop=url&titles=" + encodeURIComponent(ev.link))).json();
+        const pg = k.query.pages[0];
+        if (pg && !pg.missing) { t.title = pg.title; t.extract = pg.extract || ""; t.img = pg.thumbnail ? pg.thumbnail.source : ""; t.url = pg.fullurl || ""; }
+      } catch(e){}
+    }
+    if (!t.url) t.url = "https://en.wikipedia.org/wiki/" + title;
+    TIH = t; store.set("tih", t); show();
+  } catch(e){}
+}
+const tihYear = t => t.year < 0 ? (-t.year) + " BC" : (t.year < 1000 ? "AD " + t.year : String(t.year));
+const tihAgo = t => { const y = now.getFullYear() - t.year - (t.year < 0 ? 1 : 0); return y.toLocaleString() + " years ago"; };
 const lizLine = () => JOKES.liz ? JOKES.liz.lines[((dayNum % JOKES.liz.lines.length) + JOKES.liz.lines.length) % JOKES.liz.lines.length] : "";
 const bookDays = () => { if (!BOOK || !BOOK.date) return null; const d = Math.round((new Date(BOOK.date + "T12:00:00") - new Date(TODAY_ISO + "T12:00:00")) / 864e5); return d >= 0 && (d <= 10 || PREVIEW) ? d : null; };
 
@@ -625,6 +687,7 @@ function homeTiles(){
   if (bd !== null) tiles.push({ w: 1, html: '<button class="mt" data-go="book">' + photo(BOOK.w ? { w: BOOK.w } : cover("book"), "book") + '<div class="tt"><b>Book Club Cram Session</b><small>' + esc(BOOK.title) + ' · ' + (bd === 0 ? "Today!" : bd === 1 ? "Tomorrow" : bd + " days to go") + '</small></div></button>' });
   const fr = french();
   if (fr) tiles.push({ w: 1, html: '<button class="mt quote fr" data-act="quote"><img class="lizbg" alt="" src="' + lizPic() + '"><div class="qt"><small>French Phrase of the Day</small><b>' + esc(fr.p) + '</b><em>' + esc(fr.m) + '</em><i>' + esc(lizLine()) + '</i></div></button>' });
+  if (TIH) tiles.push({ w: 1, html: '<button class="mt quote tih" data-act="tih"><img class="lizbg" alt="" src="' + charlesPic() + '"><div class="qt"><small>Today in History</small><b>' + esc(TIH.text) + '</b><em>' + esc(tihYear(TIH)) + ' · ' + esc(tihAgo(TIH)) + '</em><i>History with Charles</i></div></button>' });
   if (DOGS.length) { const d = dog(); tiles.push({ w: 1, html: '<button class="mt" data-go="dog">' + photo(d, "dogs") + '<div class="tt"><b>#Dog of the Day</b><small>' + esc(d.t) + '</small></div></button>' }); }
   Object.keys(SECTIONS).filter(k => k !== "good").forEach(k => {
     const pick = withImg(seeded(STORIES.filter(s => s.s === k), dayKey + k));
@@ -887,6 +950,7 @@ function act(a){
   else if (a === "next") { go(1); }
   else if (a === "settings") toggleSettings();
   else if (a === "quote") openQuote();
+  else if (a === "tih") openTIH();
   else if (a === "feedback") openFeedback();
   else if (a === "search") { stack.length = 0; route = { name: "home" }; page = 0; show(); setTimeout(() => $("#q") && $("#q").focus(), 50); }
   else if (a === "refresh") { const b = document.querySelector(".spin"); if (b) { b.classList.remove("go"); void b.offsetWidth; b.classList.add("go"); } loadImages(true); loadDaily(); setTimeout(show, 650); }
@@ -1137,6 +1201,19 @@ function openQuote(){
     '<div class="dnote big liz"><img alt="Liz" src="' + lizPic() + '"><div class="dtx"><small>For Liz</small><p>' + esc(lizLine()) + '</p></div></div>';
   $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
 }
+function openTIH(){
+  const t = TIH; if (!t) return;
+  current = null; rvOpen = null; $("#reader").classList.remove("rv-on");
+  $("#rtitle").textContent = "Today in History";
+  $("#rsave").style.visibility = "hidden";
+  const paras = (t.extract || "").split(/\n+/).filter(Boolean);
+  $("#article").innerHTML = (t.img ? '<div class="pbox">' + photo({ img: t.img }, "misc") + '</div>' : "") +
+    '<div class="frcard"><small>' + esc(t.day) + ', ' + esc(tihYear(t)) + '</small><h2 class="tihh">' + esc(t.text) + '</h2><p class="mean">' + esc(tihAgo(t)) + '</p></div>' +
+    (paras.length ? '<div class="body"><h3 class="qh">The backstory' + (t.title ? ': ' + esc(t.title) : "") + '</h3>' + paras.map(x => '<p>' + esc(x) + '</p>').join("") + '<p class="src">From Wikipedia</p></div>' : "") +
+    '<a class="deeper" href="' + esc(t.url) + '" target="_blank" rel="noopener"><b>Read the full story</b><span>On Wikipedia ›</span></a>' +
+    '<div class="dnote big liz"><img alt="Charles" src="' + charlesPic() + '"><div class="dtx"><small>History with Charles</small><p>' + esc(charlesLine()) + '</p></div></div>';
+  $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
+}
 function closeStory(){
   const r = rvOpen; rvOpen = null;
   $("#reader").classList.remove("open", "rv-on"); current = null; show();
@@ -1173,7 +1250,7 @@ const pos = store.get("pos", null);
 if (pos && pos.day === dayKey && pos.route && (pos.route.name !== "section" || SECTIONS[pos.route.id])) { route = pos.route; page = pos.page || 0; }
 show();
 if (!store.get("hinted", 0)) { $("#hint").textContent = axis() === "y" ? "Swipe left to flip the page" : "Swipe up to flip the page"; $("#hint").style.opacity = 1; setTimeout(() => $("#hint").style.opacity = 0, 5000); }
-loadImages(); loadDaily();
+loadImages(); loadDaily(); loadTIH();
 }
 </script>
 </body>

@@ -11,6 +11,16 @@ window.JOKES = {
       "Dean read the headline and has started saying please and thank you to the microwave.",
       "Cool story. Dean will be sleeping with one eye open."
     ] },
+  charles: { who: "Charles", img: ["img/charles-1.jpg"], kw: [],
+    lines: [
+      "Ask Charles about this one. Clear your afternoon first.",
+      "Charles probably has a follow-up story involving the Maccabees. He always does.",
+      "Bring this up at dinner and Charles will take it from here.",
+      "Ask Charles what happened next. He'll know, and then some.",
+      "Charles was not there for this one. Probably.",
+      "File under: things Charles can explain in more detail than anyone asked for.",
+      "Somewhere, Charles just sat up a little straighter."
+    ] },
   liz: { who: "Liz", img: [], kw: ["french", "paris", "france"],
     lines: [
       "Try this one on Liz. Will she be impressed or mortified?",
