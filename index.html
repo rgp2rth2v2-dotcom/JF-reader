@@ -335,12 +335,14 @@ body.covermode #deck{top:0;bottom:0}
 .dnote.big{margin:24px 0}.dnote.big img,.dnote.big .dav{width:120px;height:120px}.dnote.big p{font-size:23px}
 .it.hasnote .exc{margin-bottom:4px}
 .it.hasnote .dnote{flex:1 1 auto;min-height:0;flex-direction:column;align-items:stretch;gap:10px;margin:10px 0 24px;overflow:hidden}
-.it.hasnote .dnote img,.it.hasnote .dnote .dav{flex:1 1 0;width:100%;height:auto;min-height:110px;max-height:240px;object-position:50% 30%}
+.it.hasnote .dnote img,.it.hasnote .dnote .dav{flex:1 1 0;width:100%;height:auto;min-height:0;max-height:240px;object-position:50% 30%}
+.it.hasnote .dnote.compact{flex:none;flex-direction:row;align-items:center}.it.hasnote .dnote.compact .dtx{flex:1 1 auto}.it.hasnote .dnote.compact img,.it.hasnote .dnote.compact .dav{flex:none;width:96px;height:96px;min-height:0}
 .it.hasnote .dnote .dtx{flex:none}
-.dnote.big{cursor:default}
-#joke{position:fixed;inset:0;z-index:41;display:none;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:rgba(0,0,0,.92);padding:28px;color:#fff;text-align:center;cursor:zoom-out}
+.dnote.big{cursor:default}.dnote.big img{cursor:zoom-in}
+#joke{position:fixed;inset:0;z-index:41;display:none;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:rgba(0,0,0,.97);padding:28px;color:#fff;text-align:center;cursor:zoom-out}
 #joke.on{display:flex}
-#joke img{max-width:min(900px,100%);max-height:62vh;border-radius:18px;object-fit:contain;border:4px solid var(--g)}
+#joke{gap:16px;padding:16px}#joke img{flex:0 1 auto;min-height:0;max-width:100%;max-height:calc(100vh - 230px);border-radius:14px;object-fit:contain;border:4px solid var(--g)}
+#joke.photo img{max-height:calc(100vh - 140px)}
 #joke .jav{width:180px;height:180px;border-radius:24px;display:grid;place-items:center;background:var(--g);color:var(--gink);font:800 96px/1 var(--cond)}
 #joke small{font:800 19px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#d9f28c}
 #joke p{margin:0;max-width:760px;font:600 clamp(26px,3.6vw,36px)/1.3 var(--sans)}
@@ -396,7 +398,7 @@ const SECTIONS = {
   scifi:{n:"Sci-Fi Ideas",g:"2049"},
   philosophy:{n:"Philosophy",g:"Why?"},
   jewish:{n:"Jewish Traditions",g:"5787"},
-  art:{n:"Art with Mark",g:"Art"}
+  art:{n:"Art",g:"Art"}
 };
 // ---------- preview until Christmas, then a fresh start for Joey ----------
 const LAUNCH = "2026-12-25";
@@ -605,7 +607,22 @@ function openJoke(id){
   const n = NOTES[id]; if (!n) return;
   $("#joke").innerHTML = (n.img ? '<img alt="" src="' + esc(n.img) + '">' : '<span class="jav">' + esc(n.who[0]) + '</span>') +
     '<small>From ' + esc(n.who) + '</small><p>' + esc(n.line) + '</p><button type="button">Done</button>';
-  $("#joke").classList.add("on");
+  $("#joke").classList.remove("photo"); $("#joke").classList.add("on");
+}
+function openPhoto(src, cap){
+  $("#joke").innerHTML = '<img alt="" src="' + esc(src) + '">' + (cap ? '<small>' + esc(cap) + '</small>' : "") + '<button type="button">Done</button>';
+  $("#joke").classList.add("photo", "on");
+}
+// Note cards on story pages: if the space is too short for a tall photo, switch to a small photo beside the words.
+function fitNotes(){
+  document.querySelectorAll(".it.hasnote .dnote").forEach(d => {
+    d.classList.remove("compact");
+    const im = d.querySelector("img,.dav"), it = d.closest(".it");
+    const over = () => { const t = d.querySelector(".dtx").getBoundingClientRect().bottom, lim = Math.min(d.getBoundingClientRect().bottom, it.getBoundingClientRect().bottom); return t > lim + 1; };
+    d.style.display = "";
+    if ((im && im.getBoundingClientRect().height < 100) || over()) d.classList.add("compact");
+    if (over()) d.style.display = "none"; // still no room (small screen sideways): skip the note on this page
+  });
 }
 const french = () => FRENCH.length ? FRENCH[((dayNum % FRENCH.length) + FRENCH.length) % FRENCH.length] : null;
 const LIZ_PICS = 3; // img/liz-1.jpg ... liz-N.jpg, one per day in rotation
@@ -858,6 +875,7 @@ function show(){
   const info = routeInfo(); PAGES = info.pages; TITLE = info.title;
   page = Math.max(0, Math.min(page, PAGES.length - 1));
   $("#deck").innerHTML = '<div class="layer">' + PAGES[page] + '</div>';
+  fitNotes(); document.querySelectorAll(".it.hasnote .dnote img").forEach(i => { if (!i.complete) i.addEventListener("load", fitNotes, { once: true }); });
   document.body.classList.toggle("covermode", route.name === "home" && page === 0);
   renderTop(); renderBot();
   store.set("pos", { day: dayKey, route, page });
@@ -948,6 +966,9 @@ function openVid(){
 function closeVid(){ $("#vid").classList.remove("on"); $("#vbox").textContent = ""; }
 $("#vclose").addEventListener("click", closeVid);
 $("#joke").addEventListener("click", () => $("#joke").classList.remove("on"));
+$("#article").addEventListener("click", e => { const im = e.target.closest(".dnote.big img"); if (!im) return; e.preventDefault(); e.stopPropagation(); const c = im.closest(".dnote").querySelector("small"); openPhoto(im.src, c ? c.textContent : ""); });
+window.addEventListener("resize", () => fitNotes());
+if (document.fonts) document.fonts.ready.then(fitNotes);
 $("#vid").addEventListener("click", e => { if (e.target.id === "vid") closeVid(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#vid").classList.contains("on")) closeVid(); });
 function act(a){

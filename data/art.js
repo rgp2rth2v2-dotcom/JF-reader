@@ -1,4 +1,4 @@
-// Art with Mark: real articles about painting and sculpture.
+// Art: real articles about painting and sculpture. (Mark appears now and then in a green note.)
 // e = "m" for modern (Mark's side) or "c" for classics (Joey's side); the section alternates them.
 // t = the publication's own headline, src = publication, d = a one-line teaser in our own words,
 // wi = Wikipedia title used only for the photo. URLs and headlines checked on 2026-12-09.
