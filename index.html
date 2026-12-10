@@ -687,7 +687,6 @@ function homeTiles(){
   if (bd !== null) tiles.push({ w: 1, html: '<button class="mt" data-go="book">' + photo(BOOK.w ? { w: BOOK.w } : cover("book"), "book") + '<div class="tt"><b>Book Club Cram Session</b><small>' + esc(BOOK.title) + ' · ' + (bd === 0 ? "Today!" : bd === 1 ? "Tomorrow" : bd + " days to go") + '</small></div></button>' });
   const fr = french();
   if (fr) tiles.push({ w: 1, html: '<button class="mt quote fr" data-act="quote"><img class="lizbg" alt="" src="' + lizPic() + '"><div class="qt"><small>French Phrase of the Day</small><b>' + esc(fr.p) + '</b><em>' + esc(fr.m) + '</em><i>' + esc(lizLine()) + '</i></div></button>' });
-  if (TIH) tiles.push({ w: 1, html: '<button class="mt quote tih" data-act="tih"><img class="lizbg" alt="" src="' + charlesPic() + '"><div class="qt"><small>Today in History</small><b>' + esc(TIH.text) + '</b><em>' + esc(tihYear(TIH)) + ' · ' + esc(tihAgo(TIH)) + '</em><i>History with Charles</i></div></button>' });
   if (DOGS.length) { const d = dog(); tiles.push({ w: 1, html: '<button class="mt" data-go="dog">' + photo(d, "dogs") + '<div class="tt"><b>#Dog of the Day</b><small>' + esc(d.t) + '</small></div></button>' }); }
   Object.keys(SECTIONS).filter(k => k !== "good").forEach(k => {
     const pick = withImg(seeded(STORIES.filter(s => s.s === k), dayKey + k));
@@ -695,6 +694,7 @@ function homeTiles(){
     tiles.push({ w: 1, html: '<button class="mt" data-go="section:' + k + '">' + photo(cover(k) || pick, k) +
       '<div class="tt"><b>#' + esc(SECTIONS[k].n) + '</b></div>' + (u ? '<span class="cnt">' + u + ' new</span>' : "") + '</button>' });
   });
+  if (TIH) tiles.push({ w: 1, html: '<button class="mt quote tih" data-act="tih"><img class="lizbg" alt="" src="' + charlesPic() + '"><div class="qt"><small>Today in History</small><b>' + esc(TIH.text) + '</b><em>' + esc(tihYear(TIH)) + ' · ' + esc(tihAgo(TIH)) + '</em><i>History with Charles</i></div></button>' });
   const sv = STORIES.filter(s => saved[s.id]);
   tiles.push({ w: 1, html: '<button class="mt' + (sv[0] ? "" : " green") + '" data-go="saved">' + (sv[0] ? photo(sv[0], sv[0].s) : "") + '<div class="tt"><b>Read Later</b><small>' + sv.length + ' saved</small></div></button>' });
   const hist = STORIES.filter(s => read[s.id]);
