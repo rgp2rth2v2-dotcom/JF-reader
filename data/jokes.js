@@ -21,7 +21,7 @@ window.JOKES = {
       "File under: things Charles can explain in more detail than anyone asked for.",
       "Somewhere, Charles just sat up a little straighter."
     ] },
-  mark: { who: "Mark", img: ["img/mark-1.jpg"], kw: ["painting", "painter", "paintings", "sculpture", "sculptor", "canvas", "masterpiece", "museum", "marble", "portrait", "gallery", "abstract"],
+  mark: { who: "Mark", img: ["img/mark-1.jpg", "img/mark-2.jpg"], kw: ["painting", "painter", "paintings", "sculpture", "sculptor", "canvas", "masterpiece", "museum", "marble", "portrait", "gallery", "abstract"],
     lines: [
       "Mark has opinions about this one. Ask him, then pull up a chair.",
       "Show this to Mark and watch him lean in.",
