@@ -590,9 +590,19 @@ function linePool(P){
   return out.concat(J);
 }
 const dailyLine = k => { if (!JOKES[k]) return null; const L = linePool(JOKES[k]); return L[((dayNum % L.length) + L.length) % L.length]; };
-function pickLine(k, n){ const P = JOKES[k], L = linePool(P), x = L[(dayNum * 3 + n) % L.length]; return { k, who: P.who, line: x.l, fact: !!x.fact, img: P.img.length ? P.img[(dayNum + n) % P.img.length] : "" }; }
+// seen: lines already shown today, so the same joke or fact never appears twice in one day.
+function pickLine(k, n, seen){
+  const P = JOKES[k], L = linePool(P), m = (a, b) => ((a % b) + b) % b;
+  for (let i = 0; i < L.length; i++) {
+    const x = L[m(dayNum * 3 + n + i, L.length)];
+    if (seen && seen.has(x.l)) continue;
+    if (seen) seen.add(x.l);
+    return { k, who: P.who, line: x.l, fact: !!x.fact, img: P.img.length ? P.img[m(dayNum + n, P.img.length)] : "" };
+  }
+  return null; // every line in this pool is already used today
+}
 function assignNotes(){
-  NOTES = {}; const used = {};
+  NOTES = {}; const used = {}, seen = new Set();
   const order = seeded(STORIES, dayKey + "notes");
   order.forEach(s => {
     const text = " " + (s.t + " " + (s.d || "")).toLowerCase() + " ";
@@ -600,11 +610,12 @@ function assignNotes(){
     if (/(^|[^a-z])(dog|dogs|puppy|puppies|canine|canines)([^a-z]|$)/.test(text)) JDOGS.forEach(k => { if (!pools.includes(k)) pools.push(k); });
     pools = pools.filter(k => JOKES[k] && (k !== "mark" || s.s === "art") && (used[k] || 0) < (k === "mark" ? 4 : 2));
     if (!pools.length || hnum(s.id + dayKey) % 100 > 85) return;
-    const k = pools[hnum(s.id) % pools.length]; NOTES[s.id] = pickLine(k, used[k] || 0); used[k] = (used[k] || 0) + 1;
+    const k = pools[hnum(s.id) % pools.length], note = pickLine(k, used[k] || 0, seen); used[k] = (used[k] || 0) + 1;
+    if (note) NOTES[s.id] = note;
   });
   // Buddy, editor-in-chief, stamps one more story a day
   const stamp = order.find(s => !NOTES[s.id] && s.url);
-  if (stamp && JOKES.buddy && (used.buddy || 0) < 2) NOTES[stamp.id] = pickLine("buddy", used.buddy || 0);
+  if (stamp && JOKES.buddy && (used.buddy || 0) < 2) { const note = pickLine("buddy", used.buddy || 0, seen); if (note) NOTES[stamp.id] = note; }
 }
 assignNotes();
 const noteLabel = n => n.k === "mark" ? (n.fact ? "Art with Mark: Fun fact" : "Art with Mark") : "From " + n.who;
