@@ -605,7 +605,8 @@ function openJoke(id){
   $("#joke").classList.add("on");
 }
 const french = () => FRENCH.length ? FRENCH[((dayNum % FRENCH.length) + FRENCH.length) % FRENCH.length] : null;
-const lizPic = () => "img/liz-" + (((dayNum % 2) + 2) % 2 + 1) + ".jpg";
+const LIZ_PICS = 3; // img/liz-1.jpg ... liz-N.jpg, one per day in rotation
+const lizPic = () => "img/liz-" + (((dayNum % LIZ_PICS) + LIZ_PICS) % LIZ_PICS + 1) + ".jpg";
 const lizLine = () => JOKES.liz ? JOKES.liz.lines[((dayNum % JOKES.liz.lines.length) + JOKES.liz.lines.length) % JOKES.liz.lines.length] : "";
 const bookDays = () => { if (!BOOK || !BOOK.date) return null; const d = Math.round((new Date(BOOK.date + "T12:00:00") - new Date(TODAY_ISO + "T12:00:00")) / 864e5); return d >= 0 && (d <= 10 || PREVIEW) ? d : null; };
 
