@@ -490,7 +490,10 @@ const COVERS = {
   french: ["Paris"],
   book: ["Library of Congress"]
 };
+// Dean's own artwork for a section: always used instead of the rotating photos
+const FIXED_COVERS = { scifi: "img/scifi-cover.jpg" };
 function cover(key){
+  if (FIXED_COVERS[key]) return { img: FIXED_COVERS[key] };
   // a different photo every day: the section's own article photos plus a few stock covers, rotated by date
   const own = STORIES.filter(s => key === "today" || s.s === key).map(s => s.wi || s.w);
   const list = [...new Set(own.concat(COVERS[key] || []))].filter(x => x && IMG[x]);
