@@ -491,7 +491,7 @@ const COVERS = {
   book: ["Library of Congress"]
 };
 // Dean's own artwork for a section: always used instead of the rotating photos
-const FIXED_COVERS = { scifi: "img/scifi-cover.jpg", music: "img/music-cover.jpg", jewish: "img/jewish-cover.jpg", philosophy: "img/philosophy-cover.jpg", tech: "img/tech-cover.jpg", art: "img/art-cover.jpg" }; // a list rotates daily
+const FIXED_COVERS = { scifi: "img/scifi-cover.jpg", music: "img/music-cover.jpg", jewish: "img/jewish-cover.jpg", philosophy: "img/philosophy-cover.jpg", tech: "img/tech-cover.jpg", book: "img/book-cover.jpg", art: "img/art-cover.jpg" }; // a list rotates daily
 function cover(key){
   const fc = FIXED_COVERS[key];
   if (fc) return { img: Array.isArray(fc) ? fc[((dayNum % fc.length) + fc.length) % fc.length] : fc };
@@ -750,7 +750,7 @@ function homeTiles(){
   const cb = clickbait();
   if (cb) tiles.push({ w: 1, html: '<button class="mt cbait" data-act="cb" aria-label="Clickbait of the Day"><img alt="" src="img/clickbait.jpg"></button>' });
   const bd = bookDays();
-  if (bd !== null) tiles.push({ w: 1, html: '<button class="mt" data-go="book">' + photo(BOOK.w ? { w: BOOK.w } : cover("book"), "book") + '<div class="tt"><b>Book Club Cram Session</b><small>' + esc(BOOK.title) + ' · ' + (bd === 0 ? "Today!" : bd === 1 ? "Tomorrow" : bd + " days to go") + '</small></div></button>' });
+  if (bd !== null) tiles.push({ w: 1, html: '<button class="mt" data-go="book">' + photo(FIXED_COVERS.book ? cover("book") : BOOK.w ? { w: BOOK.w } : cover("book"), "book") + '<div class="tt"><b>Book Club Cram Session</b><small>' + esc(BOOK.title) + ' · ' + (bd === 0 ? "Today!" : bd === 1 ? "Tomorrow" : bd + " days to go") + '</small></div></button>' });
   const fr = french();
   if (fr) tiles.push({ w: 1, html: '<button class="mt quote fr" data-act="quote"><img class="lizbg" alt="" src="' + lizPic() + '"><div class="qt"><small>French Phrase of the Day</small><b>' + esc(fr.p) + '</b><em>' + esc(fr.m) + '</em><i>' + esc(lizLine()) + '</i></div></button>' });
   if (DOGS.length) { const d = dog(), dp = deanPic(); tiles.push({ w: 1, html: '<button class="mt quote dean" data-go="dog">' + (dp ? '<img class="lizbg" alt="" src="' + dp + '">' : photo(d, "dogs")) + '<div class="qt"><small>Dean\'s Dog of the Day</small><b>' + esc(d.t) + '</b><em>' + esc(d.d) + '</em><i>Tap to watch with Dean</i></div></button>' }); }
