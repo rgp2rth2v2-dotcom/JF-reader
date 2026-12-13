@@ -491,9 +491,10 @@ const COVERS = {
   book: ["Library of Congress"]
 };
 // Dean's own artwork for a section: always used instead of the rotating photos
-const FIXED_COVERS = { scifi: "img/scifi-cover.jpg" };
+const FIXED_COVERS = { scifi: "img/scifi-cover.jpg", art: ["img/art-cover-1.jpg", "img/art-cover-2.jpg"] }; // a list rotates daily
 function cover(key){
-  if (FIXED_COVERS[key]) return { img: FIXED_COVERS[key] };
+  const fc = FIXED_COVERS[key];
+  if (fc) return { img: Array.isArray(fc) ? fc[((dayNum % fc.length) + fc.length) % fc.length] : fc };
   // a different photo every day: the section's own article photos plus a few stock covers, rotated by date
   const own = STORIES.filter(s => key === "today" || s.s === key).map(s => s.wi || s.w);
   const list = [...new Set(own.concat(COVERS[key] || []))].filter(x => x && IMG[x]);
@@ -757,8 +758,6 @@ function homeTiles(){
   Object.keys(SECTIONS).filter(k => k !== "good").forEach(k => {
     const pick = withImg(seeded(STORIES.filter(s => s.s === k), dayKey + k));
     const u = unreadIn(k);
-    if (k === "art" && JOKES.mark && JOKES.mark.img.length) { const lead = artOrder()[0], n = lead && NOTES[lead.id];
-      tiles.push({ w: 1, html: '<button class="mt quote markt" data-go="section:art"><img class="lizbg" alt="" src="' + esc(JOKES.mark.img[((dayNum % JOKES.mark.img.length) + JOKES.mark.img.length) % JOKES.mark.img.length]) + '"><div class="qt"><small>Art with Mark</small>' + (lead ? '<b>' + esc(lead.t) + '</b>' : "") + (n ? '<i>' + esc(n.line) + '</i>' : "") + '</div>' + (u ? '<span class="cnt">' + u + ' new</span>' : "") + '</button>' }); return; }
     tiles.push({ w: 1, html: '<button class="mt" data-go="section:' + k + '">' + photo(cover(k) || pick, k) +
       '<div class="tt"><b>#' + esc(SECTIONS[k].n) + '</b></div>' + (u ? '<span class="cnt">' + u + ' new</span>' : "") + '</button>' });
   });
