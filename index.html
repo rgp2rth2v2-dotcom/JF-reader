@@ -786,7 +786,19 @@ function homePages(){
   const wide = isWide(), narrow = innerWidth < 640;
   const cols = narrow ? 2 : wide ? 4 : 3, rows = narrow ? 4 : wide ? 2 : 3;
   const cap = cols * rows;
-  const tiles = homeTiles();
+  let tiles = homeTiles();
+  // Front page is fixed: Liz, Dean and Charles across the middle, Clickbait in the bottom-right corner.
+  const tag = t => /data-go="today"/.test(t.html) ? "today" : /data-go="book"/.test(t.html) ? "book" : /mt quote fr/.test(t.html) ? "fr" : /mt quote dean/.test(t.html) ? "dean" : /mt quote tih/.test(t.html) ? "tih" : /mt cbait/.test(t.html) ? "cb" : "";
+  const pick = k => tiles.find(t => tag(t) === k);
+  const rest = tiles.filter(t => !tag(t));
+  const take = k => (k && pick(k)) || rest.shift();
+  const slots = cols === 4 ? ["today", "book", "", "fr", "dean", "tih"] : ["today", "book", "fr", "dean", "tih"];
+  const first = slots.map(take).filter(Boolean);
+  let w = first.reduce((n, t) => n + Math.min(t.w, cols), 0);
+  const cbt = pick("cb");
+  while (rest.length && w < cap - (cbt ? 1 : 0)) { const t = rest.shift(); first.push(t); w += Math.min(t.w, cols); }
+  if (cbt) first.push(cbt);
+  tiles = first.concat(rest);
   const pages = []; let cur = [], used = 0;
   tiles.forEach(t => { const w = Math.min(t.w, cols); if (used + w > cap) { pages.push(cur); cur = []; used = 0; } cur.push(t.html); used += w; });
   // fill the last page with unread stories, the way Flipboard fills a grid
