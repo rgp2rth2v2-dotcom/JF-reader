@@ -46,6 +46,7 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}
 a{color:inherit}
 svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+svg.i.gear{width:28px;height:28px;fill:currentColor;stroke:none}
 /* top bar */
 .top{position:fixed;top:0;left:0;right:0;height:var(--topH);padding:env(safe-area-inset-top) 0 0 16px;display:flex;align-items:center;gap:14px;background:var(--bg);z-index:6;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;flex:none}
@@ -409,7 +410,7 @@ body.covermode #deck{top:0;bottom:0}
   </ul>
   <p class="wsign">Love, Dean</p>
   <button id="wgo">Start reading</button>
-</div><div id="bartpop" role="dialog" aria-label="Bart"><img src="img/bart-1.jpg" alt="Bart"><button>Close</button></div></div>
+</div><div id="bartpop" role="dialog" aria-label="Bart"><img src="img/bart-4.jpg" alt="Bart"><button>Close</button></div></div>
 <div id="reader" role="dialog" aria-modal="true" aria-label="Story">
   <div class="rbar"><div><button class="ib" id="close" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div><div style="text-align:center"><h1 id="rtitle"></h1><div class="rvseg" id="rseg" role="group" aria-label="View"><button data-m="web">Web</button><button data-m="reader" class="on">Reader View</button></div></div><div class="r"><button class="ib" id="rsave" aria-label="Save to Read Later"></button></div></div>
   <article id="article"></article>
@@ -496,7 +497,7 @@ const I = {
   menu:'<svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
   back:'<svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
   refresh:'<svg class="i" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4v4h-4"/></svg>',
-  gear:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>',
+  gear:'<svg class="i gear" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M19.76 9.34 L22.73 9.60 L22.73 14.40 L19.76 14.66 L19.36 15.61 L21.29 17.89 L17.89 21.29 L15.61 19.36 L14.66 19.76 L14.40 22.73 L9.60 22.73 L9.34 19.76 L8.39 19.36 L6.11 21.29 L2.71 17.89 L4.64 15.61 L4.24 14.66 L1.27 14.40 L1.27 9.60 L4.24 9.34 L4.64 8.39 L2.71 6.11 L6.11 2.71 L8.39 4.64 L9.34 4.24 L9.60 1.27 L14.40 1.27 L14.66 4.24 L15.61 4.64 L17.89 2.71 L21.29 6.11 L19.36 8.39 Z M12 8.4 A3.6 3.6 0 1 0 12 15.6 A3.6 3.6 0 1 0 12 8.4 Z"/></svg>',
   plus:'<svg class="i" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>',
   check:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   play:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'
