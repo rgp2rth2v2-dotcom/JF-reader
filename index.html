@@ -539,7 +539,7 @@ const COVERS = {
   book: ["Library of Congress"]
 };
 // Dean's own artwork for a section: always used instead of the rotating photos
-const FIXED_COVERS = { today: "img/today-cover.jpg", scifi: "img/scifi-cover.jpg", music: "img/music-cover.jpg", jewish: "img/jewish-cover.jpg", philosophy: "img/philosophy-cover.jpg", tech: "img/tech-cover.jpg", inventions: "img/inventions-cover.jpg", etymology: "img/etymology-cover.jpg", book: "img/book-cover.jpg", art: "img/art-cover.jpg" }; // a list rotates daily
+const FIXED_COVERS = { scifi: "img/scifi-cover.jpg", music: "img/music-cover.jpg", jewish: "img/jewish-cover.jpg", philosophy: "img/philosophy-cover.jpg", tech: "img/tech-cover.jpg", inventions: "img/inventions-cover.jpg", etymology: "img/etymology-cover.jpg", book: "img/book-cover.jpg", art: "img/art-cover.jpg" }; // a list rotates daily
 function cover(key){
   const fc = FIXED_COVERS[key];
   if (fc) return { img: Array.isArray(fc) ? fc[((dayNum % fc.length) + fc.length) % fc.length] : fc };
@@ -790,7 +790,7 @@ function homeTiles(){
   const fromNames = [...new Set(t.map(s => secOf(s).n.toUpperCase()))].slice(0, 3);
   const tiles = [];
   const tl = withImg(t);
-  tiles.push({ w: 2, html: '<button class="mt wide" data-go="today">' + photo(cover("today") || tl, tl.s) +
+  tiles.push({ w: 2, html: '<button class="mt wide" data-go="today">' + photo(TODAY_ISO === "2026-12-25" ? { img: "img/xmas-today.jpg" } : cover("today") || tl, tl.s) +
     '<div class="tt"><b>Today\'s Edition</b><small>' + esc(hello()) + ', ' + READER + '</small></div>' +
     '<div class="from"><em>From</em>' + fromNames.map(esc).join("<br>") + '<br>&amp; more</div></button>' });
   const goods = goodOrder();
