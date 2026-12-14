@@ -60,7 +60,7 @@ window.JOKES = {
       "Yves Klein never actually patented International Klein Blue. He registered how the paint was made, not the color itself.",
       "Van Gogh painted The Starry Night during the day, in a studio with no view. The village in it isn't what he saw from his window."
     ] },
-  eric: { who: "Eric", img: ["img/eric-1.jpg"], kw: ["repair", "restore", "restoration", "fix", "fixing", "tinker", "workshop", "welding", "clockwork", "art car", "mutant vehicle"],
+  eric: { who: "Eric", img: ["img/eric-2.jpg", "img/eric-1.jpg"], kw: ["repair", "restore", "restoration", "fix", "fixing", "tinker", "workshop", "welding", "clockwork", "art car", "mutant vehicle"],
     lines: [
       "Eric read this and went straight to the garage.",
       "Eric says this would look great bolted onto Trotsea.",
