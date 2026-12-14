@@ -96,7 +96,7 @@ svg.i.gear{width:28px;height:28px;fill:currentColor;stroke:none}
 .mt.story .tt b{font:700 clamp(19px,2.2vw,26px)/1.12 var(--cond)}
 .mt.blank{background:var(--soft)}
 .mt.quote{background:var(--g);color:#fff}
-.mt.song{background:radial-gradient(circle at 30% 20%,#ff3fa4 0,#7a1fd1 55%,#1b0a3a 100%);text-decoration:none}.mt.song .snote{position:absolute;right:14px;top:6px;font-size:96px;line-height:1;color:rgba(255,255,255,.22)}
+.mt.song{background:radial-gradient(circle at 30% 20%,#ff3fa4 0,#7a1fd1 55%,#1b0a3a 100%);text-decoration:none}.mt.song .lizbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}.mt.song .lizbg+.qt{justify-content:flex-end;gap:6px;background:linear-gradient(180deg,rgba(40,10,70,0) 0%,rgba(40,10,70,0) 34%,rgba(40,10,70,.88) 52%,rgba(40,10,70,.97) 100%);text-shadow:0 1px 3px rgba(0,0,0,.5)}.mt.song .qt i{display:block;margin-top:6px;font-style:normal;font-weight:700;color:#f7b6ff}.mt.song .snote{position:absolute;right:14px;top:6px;font-size:96px;line-height:1;color:rgba(255,255,255,.22)}
 .mt .qt{position:absolute;inset:0;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:8px}
 .mt .qt small{font:800 17px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;opacity:.85}
 .mt .qt b{font:400 clamp(17px,2vw,22px)/1.35 var(--serif);display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
@@ -471,7 +471,7 @@ let STORIES = (window.STORIES || []).map(norm);
 const FRENCH = window.FRENCH || [];
 const CLICKBAIT = window.CLICKBAIT || [];
 const SONGS = window.SONGS || [];
-const MISS_ANDY = []; // photos of Miss Andy go here, e.g. "img/missandy-1.jpg"
+const MISS_ANDY = ["img/missandy-1.jpg"]; // photos of Miss Andy go here, e.g. "img/missandy-1.jpg"
 const clickbait = () => (TODAY_ISO === "2026-12-25" && CLICKBAIT.find(c => c.v === "AK92-MW1osI")) || (CLICKBAIT.length ? CLICKBAIT[((dayNum % CLICKBAIT.length) + CLICKBAIT.length) % CLICKBAIT.length] : null);
 const BOOK = window.BOOKCLUB || null;
 // Song of the Day: each day gets the newest song this device hasn't been shown yet (Joey's list starts fresh at Christmas).
@@ -562,7 +562,7 @@ const COVERS = {
   book: ["Library of Congress"]
 };
 // Dean's own artwork for a section: always used instead of the rotating photos
-const FIXED_COVERS = { scifi: "img/scifi-cover.jpg", music: "img/music-cover.jpg", jewish: "img/jewish-cover.jpg", philosophy: "img/philosophy-cover.jpg", tech: "img/tech-cover.jpg", inventions: "img/inventions-cover.jpg", etymology: "img/etymology-cover.jpg", book: "img/book-cover.jpg", art: "img/art-cover.jpg" }; // a list rotates daily
+const FIXED_COVERS = { scifi: "img/scifi-cover.jpg", music: "img/music-cover.jpg", jewish: "img/jewish-cover.jpg", philosophy: "img/philosophy-cover.jpg", tech: "img/tech-cover.jpg", inventions: "img/inventions-cover.jpg", etymology: "img/etymology-cover.jpg", book: "img/book-cover.jpg", art: "img/art-cover.jpg", repair: "img/eric-1.jpg" }; // a list rotates daily
 function cover(key){
   const fc = FIXED_COVERS[key];
   if (fc) return { img: Array.isArray(fc) ? fc[((dayNum % fc.length) + fc.length) % fc.length] : fc };
