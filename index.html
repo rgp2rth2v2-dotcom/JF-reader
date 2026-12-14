@@ -94,6 +94,7 @@ svg.i.gear{width:28px;height:28px;fill:currentColor;stroke:none}
 .mt.story .tt b{font:700 clamp(19px,2.2vw,26px)/1.12 var(--cond)}
 .mt.blank{background:var(--soft)}
 .mt.quote{background:var(--g);color:#fff}
+.mt.song{background:radial-gradient(circle at 30% 20%,#ff3fa4 0,#7a1fd1 55%,#1b0a3a 100%);text-decoration:none}.mt.song .snote{position:absolute;right:14px;top:6px;font-size:96px;line-height:1;color:rgba(255,255,255,.22)}
 .mt .qt{position:absolute;inset:0;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:8px}
 .mt .qt small{font:800 17px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;opacity:.85}
 .mt .qt b{font:400 clamp(17px,2vw,22px)/1.35 var(--serif);display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
@@ -418,6 +419,7 @@ body.covermode #deck{top:0;bottom:0}
 <script src="data/links.js"></script>
 <script src="data/art.js"></script>
 <script src="data/repair.js"></script>
+<script src="data/songs.js"></script>
 <script src="data/french.js"></script>
 <script src="data/clickbait.js"></script>
 <script src="data/jokes.js"></script>
@@ -465,8 +467,22 @@ const norm = s => { s.p = s.p || []; s.w = s.w || s.wi || ""; return s; };
 let STORIES = (window.STORIES || []).map(norm);
 const FRENCH = window.FRENCH || [];
 const CLICKBAIT = window.CLICKBAIT || [];
+const SONGS = window.SONGS || [];
+const MISS_ANDY = []; // photos of Miss Andy go here, e.g. "img/missandy-1.jpg"
 const clickbait = () => (TODAY_ISO === "2026-12-25" && CLICKBAIT.find(c => c.v === "AK92-MW1osI")) || (CLICKBAIT.length ? CLICKBAIT[((dayNum % CLICKBAIT.length) + CLICKBAIT.length) % CLICKBAIT.length] : null);
 const BOOK = window.BOOKCLUB || null;
+// Song of the Day: each day gets the newest song this device hasn't been shown yet (Joey's list starts fresh at Christmas).
+function songOfDay(){
+  if (!SONGS.length) return null;
+  const plays = store.get("songs", {});
+  if (plays[TODAY_ISO]) { const s = SONGS.find(x => x.id === plays[TODAY_ISO]); if (s) return s; }
+  const shown = new Set(Object.values(plays));
+  const fresh = SONGS.filter(x => !shown.has(x.id)).sort((a, b) => (b.rel || "").localeCompare(a.rel || ""));
+  let pick = fresh[0];
+  if (!pick) { const last = {}; Object.keys(plays).forEach(d => { last[plays[d]] = d; }); pick = SONGS.slice().sort((a, b) => (last[a.id] || "").localeCompare(last[b.id] || ""))[0]; }
+  plays[TODAY_ISO] = pick.id; store.set("songs", plays);
+  return pick;
+}
 // Hand-picked lead story for a section on a given day (Dean's choices).
 const LEADS = { "2026-12-25": { jewish: "jew-gefilte-fish" } };
 const JOKES = window.JOKES || {}, JDOGS = window.JOKE_DOGS || [];
@@ -819,6 +835,8 @@ function homeTiles(){
     tiles.push({ w: 1, html: '<button class="mt" data-go="section:' + k + '">' + photo(cover(k) || pick, k) +
       '<div class="tt"><b>#' + esc(SECTIONS[k].n) + '</b></div>' + (u ? '<span class="cnt">' + u + ' new</span>' : "") + '</button>' });
   });
+  const song = songOfDay();
+  if (song) tiles.push({ w: 1, html: '<a class="mt quote song" href="' + esc(song.url) + '" target="_blank" rel="noopener">' + (MISS_ANDY.length ? '<img class="lizbg" alt="" src="' + MISS_ANDY[((dayNum % MISS_ANDY.length) + MISS_ANDY.length) % MISS_ANDY.length] + '">' : '<div class="snote" aria-hidden="true">&#9835;</div>') + '<div class="qt"><small>Song of the Day</small><b>' + esc(song.t) + '</b><em>' + esc(song.a) + '</em><i>Turn it up with Miss Andy &middot; plays in Apple Music</i></div></a>' });
   const sv = STORIES.filter(s => saved[s.id]);
   tiles.push({ w: 1, html: '<button class="mt" data-go="saved">' + (sv[0] ? photo(sv[0], sv[0].s) : photo({ img: "img/xmas-later.jpg" })) + '<div class="tt"><b>Read Later</b><small>' + sv.length + ' saved</small></div></button>' });
   const hist = STORIES.filter(s => read[s.id]);
@@ -861,9 +879,13 @@ function homePages(){
   // Second page: Philosophy is always the center tile, with Jewish Traditions on its left.
   const ctr = Math.floor(rows / 2) * cols + Math.floor(cols / 2);
   const grab = k => { const i = rest.findIndex(t => t.html.indexOf('data-go="section:' + k + '"') > -1); return i > -1 ? rest.splice(i, 1)[0] : null; };
+  const sgi = rest.findIndex(t => /mt quote song/.test(t.html)); if (sgi > 0) rest.unshift(rest.splice(sgi, 1)[0]);
   const ph = grab("philosophy"), jw = grab("jewish");
   if (jw) rest.splice(Math.min(ctr - 1, rest.length), 0, jw);
   if (ph) rest.splice(Math.min(ctr, rest.length), 0, ph);
+  // The Repair Shop sits directly below Art with Mark.
+  const rpi = rest.findIndex(t => t.html.indexOf('data-go="section:repair"') > -1);
+  if (rpi > -1) { const rp = rest.splice(rpi, 1)[0]; const ai = rest.findIndex(t => t.html.indexOf('data-go="section:art"') > -1); rest.splice(ai > -1 ? Math.min(ai + cols, rest.length) : rest.length, 0, rp); }
   tiles = first.concat(rest);
   const pages = []; let cur = [], used = 0;
   tiles.forEach(t => { const w = Math.min(t.w, cols); if (used + w > cap) { pages.push(cur); cur = []; used = 0; } cur.push(t.html); used += w; });
