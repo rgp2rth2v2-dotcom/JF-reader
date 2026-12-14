@@ -458,7 +458,7 @@ const norm = s => { s.p = s.p || []; s.w = s.w || s.wi || ""; return s; };
 let STORIES = (window.STORIES || []).map(norm);
 const FRENCH = window.FRENCH || [];
 const CLICKBAIT = window.CLICKBAIT || [];
-const clickbait = () => CLICKBAIT.length ? CLICKBAIT[((dayNum % CLICKBAIT.length) + CLICKBAIT.length) % CLICKBAIT.length] : null;
+const clickbait = () => (TODAY_ISO === "2026-12-25" && CLICKBAIT.find(c => c.v === "AK92-MW1osI")) || (CLICKBAIT.length ? CLICKBAIT[((dayNum % CLICKBAIT.length) + CLICKBAIT.length) % CLICKBAIT.length] : null);
 const BOOK = window.BOOKCLUB || null;
 // Hand-picked lead story for a section on a given day (Dean's choices).
 const LEADS = { "2026-12-25": { jewish: "jew-gefilte-fish" } };
