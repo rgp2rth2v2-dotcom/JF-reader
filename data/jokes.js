@@ -60,6 +60,21 @@ window.JOKES = {
       "Yves Klein never actually patented International Klein Blue. He registered how the paint was made, not the color itself.",
       "Van Gogh painted The Starry Night during the day, in a studio with no view. The village in it isn't what he saw from his window."
     ] },
+  eric: { who: "Eric", img: [], kw: ["repair", "restore", "restoration", "fix", "fixing", "tinker", "workshop", "welding", "clockwork", "art car", "mutant vehicle"],
+    lines: [
+      "Eric read this and went straight to the garage.",
+      "Eric says this would look great bolted onto Trotsea.",
+      "Eric could fix this with a welder and a free weekend.",
+      "Eric's verdict: totally doable. Famous last words."
+    ],
+    // Repair fun facts (from the articles in the section). Mixed in with the jokes above.
+    facts: [
+      "During its recent restoration, Big Ben's Great Clock was taken apart and driven more than 300 miles to a workshop in Cumbria.",
+      "A Steinway grand piano has about 12,000 parts and takes close to a year to build.",
+      "The first Repair Caf\u00e9 opened in Amsterdam in 2009. Now there are thousands around the world.",
+      "Carpenters rebuilding Notre Dame's roof used hand-forged axes, just like the medieval builders did.",
+      "Kintsugi got so popular that some collectors were accused of smashing pottery on purpose so it could be mended with gold."
+    ] },
   liz: { who: "Liz", img: [], kw: ["french", "paris", "france"],
     lines: [
       "Try this one on Liz. Will she be impressed or mortified?",

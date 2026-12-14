@@ -34,7 +34,7 @@ LAYOUT: top bar, flip deck, bottom bar; menu slides in from the right; stories o
 --g:#94c11a;--gd:#6f9410;--gink:#152006;
 --bg:light-dark(#ffffff,#121212);--ink:light-dark(#1b1b1b,#efefef);--mute:light-dark(#6d6d6d,#a3a3a3);
 --line:light-dark(#e3e3e3,#2c2c2c);--soft:light-dark(#f2f2f2,#1e1e1e);--panel:light-dark(#f4f4f4,#1a1a1a);
---etymology:#6a48c9;--inventions:#d9581c;--tech:#0e8577;--music:#a3264b;--scifi:#3b36a6;--philosophy:#4b5563;--jewish:#1f5fbf;--art:#b4452f;--dogs:#c88a12;--french:#2b4fa3;--book:#8a5a2b;--misc:#5b5b5b;--wiki:#3d3d3d;
+--etymology:#6a48c9;--inventions:#d9581c;--tech:#0e8577;--music:#a3264b;--scifi:#3b36a6;--philosophy:#4b5563;--jewish:#1f5fbf;--art:#b4452f;--repair:#8a6420;--dogs:#c88a12;--french:#2b4fa3;--book:#8a5a2b;--misc:#5b5b5b;--wiki:#3d3d3d;
 --topH:calc(64px + env(safe-area-inset-top));--botH:calc(50px + env(safe-area-inset-bottom));
 --sans:"Nunito Sans",system-ui,sans-serif;--cond:"Barlow Semi Condensed","Arial Narrow",sans-serif;--serif:"Source Serif 4",Georgia,serif;
 --rs:20px}
@@ -417,6 +417,7 @@ body.covermode #deck{top:0;bottom:0}
 </div>
 <script src="data/links.js"></script>
 <script src="data/art.js"></script>
+<script src="data/repair.js"></script>
 <script src="data/french.js"></script>
 <script src="data/clickbait.js"></script>
 <script src="data/jokes.js"></script>
@@ -433,7 +434,8 @@ const SECTIONS = {
   scifi:{n:"Sci-Fi Ideas",g:"2049"},
   philosophy:{n:"Philosophy",g:"Why?"},
   jewish:{n:"Jewish Traditions",g:"5787"},
-  art:{n:"Art with Mark",g:"Art"}
+  art:{n:"Art with Mark",g:"Art"},
+  repair:{n:"The Repair Shop",g:"Fix"}
 };
 // ---------- preview until Christmas, then a fresh start for Joey ----------
 const LAUNCH = "2026-12-25";
@@ -535,6 +537,7 @@ const COVERS = {
   philosophy: ["The School of Athens", "Hubble Ultra-Deep Field", "Socrates"],
   jewish: ["Western Wall", "Dead Sea Scrolls", "Old New Synagogue"],
   art: ["Venus de Milo", "The Starry Night", "Water Lilies (Monet series)"],
+  repair: ["Kintsugi", "Clockwork", "Steinway & Sons"],
   french: ["Paris"],
   book: ["Library of Congress"]
 };
@@ -666,8 +669,15 @@ function artOrder(){
   for (let i = 0; i < Math.max(a1.length, a2.length); i++) { if (a1[i]) out.push(a1[i]); if (a2[i]) out.push(a2[i]); }
   return out.filter(s => !old(s)).concat(out.filter(s => old(s)));
 }
+// The Repair Shop: rotates daily so a different story leads; unread first. Eric's notes sit on the first three.
+function repairOrder(){
+  const a = STORIES.filter(s => s.s === "repair"), n = a.length ? ((dayNum % a.length) + a.length) % a.length : 0;
+  const out = a.slice(n).concat(a.slice(0, n));
+  return out.filter(s => !old(s)).concat(out.filter(s => old(s)));
+}
 function assignNotes(){
   NOTES = {}; const used = {}, seen = new Set();
+  if (JOKES.eric) repairOrder().slice(0, 3).forEach(s => { const note = pickLine("eric", used.eric || 0, seen); used.eric = (used.eric || 0) + 1; if (note) NOTES[s.id] = note; });
   if (JOKES.mark) artOrder().slice(0, 4).forEach(s => { const note = pickLine("mark", used.mark || 0, seen); used.mark = (used.mark || 0) + 1; if (note) NOTES[s.id] = note; });
   const order = seeded(STORIES, dayKey + "notes");
   order.forEach(s => {
@@ -675,7 +685,7 @@ function assignNotes(){
     const text = " " + (s.t + " " + (s.d || "")).toLowerCase() + " ";
     let pools = Object.keys(JOKES).filter(k => k !== "book" && k !== "liz" && k !== "charles" && JOKES[k].kw.length && kwHit(text, JOKES[k].kw));
     if (/(^|[^a-z])(dog|dogs|puppy|puppies|canine|canines)([^a-z]|$)/.test(text)) JDOGS.forEach(k => { if (!pools.includes(k)) pools.push(k); });
-    pools = pools.filter(k => JOKES[k] && (k !== "mark" || s.s === "art") && (used[k] || 0) < (k === "mark" ? 4 : 2));
+    pools = pools.filter(k => JOKES[k] && (k !== "mark" || s.s === "art") && (k !== "eric" || s.s === "repair") && (used[k] || 0) < (k === "mark" ? 4 : k === "eric" ? 3 : 2));
     if (!pools.length || hnum(s.id + dayKey) % 100 > 85) return;
     const k = pools[hnum(s.id) % pools.length], note = pickLine(k, used[k] || 0, seen); used[k] = (used[k] || 0) + 1;
     if (note) NOTES[s.id] = note;
@@ -685,7 +695,7 @@ function assignNotes(){
   if (stamp && JOKES.buddy && (used.buddy || 0) < 2) { const note = pickLine("buddy", used.buddy || 0, seen); if (note) NOTES[stamp.id] = note; }
 }
 assignNotes();
-const noteLabel = n => n.k === "mark" ? (n.fact ? "Art with Mark: Fun fact" : "Art with Mark") : "From " + n.who;
+const noteLabel = n => n.k === "mark" ? (n.fact ? "Art with Mark: Fun fact" : "Art with Mark") : n.k === "eric" ? (n.fact ? "Eric's fun fact" : "From Eric") : "From " + n.who;
 function noteHtml(s, onImg){
   const n = NOTES[s.id]; if (!n) return "";
   return '<div class="dnote' + (onImg ? " light" : "") + '" data-joke="' + esc(s.id) + '" role="button" aria-label="Enlarge note from ' + esc(n.who) + '">' +
@@ -923,7 +933,8 @@ function routeInfo(){
   if (r.name === "section") {
     let list = r.id === "good" ? goodOrder() : STORIES.filter(s => s.s === r.id);
     if (r.id === "art") list = artOrder();
-    const ordered = r.id === "art" ? list : list.filter(s => !old(s)).concat(list.filter(s => old(s)));
+    if (r.id === "repair") list = repairOrder();
+    const ordered = r.id === "art" || r.id === "repair" ? list : list.filter(s => !old(s)).concat(list.filter(s => old(s)));
     const lead = (LEADS[TODAY_ISO] || {})[r.id], li = lead ? ordered.findIndex(s => s.id === lead) : -1;
     if (li > 0) ordered.unshift(ordered.splice(li, 1)[0]);
     return { title: "#" + SECTIONS[r.id].n, pages: storyPages(ordered).concat([endPage("You're caught up on " + SECTIONS[r.id].n)]) };
