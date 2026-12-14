@@ -533,7 +533,7 @@ const COVERS = {
   book: ["Library of Congress"]
 };
 // Dean's own artwork for a section: always used instead of the rotating photos
-const FIXED_COVERS = { scifi: "img/scifi-cover.jpg", music: "img/music-cover.jpg", jewish: "img/jewish-cover.jpg", philosophy: "img/philosophy-cover.jpg", tech: "img/tech-cover.jpg", inventions: "img/inventions-cover.jpg", etymology: "img/etymology-cover.jpg", book: "img/book-cover.jpg", art: "img/art-cover.jpg" }; // a list rotates daily
+const FIXED_COVERS = { today: "img/today-cover.jpg", scifi: "img/scifi-cover.jpg", music: "img/music-cover.jpg", jewish: "img/jewish-cover.jpg", philosophy: "img/philosophy-cover.jpg", tech: "img/tech-cover.jpg", inventions: "img/inventions-cover.jpg", etymology: "img/etymology-cover.jpg", book: "img/book-cover.jpg", art: "img/art-cover.jpg" }; // a list rotates daily
 function cover(key){
   const fc = FIXED_COVERS[key];
   if (fc) return { img: Array.isArray(fc) ? fc[((dayNum % fc.length) + fc.length) % fc.length] : fc };
