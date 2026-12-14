@@ -358,7 +358,7 @@ body.covermode #deck{top:0;bottom:0}
 .bin .who{color:var(--mute);margin:0 0 16px}.bin .bnote{font:700 18px/1.35 var(--sans);padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--g) 18%,var(--bg))}
 .bin h4{font:800 17px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gd);margin:26px 0 10px}.bin li{margin:0 0 10px;font-size:18px}
 .pv{margin:0 0 10px;color:var(--mute);font-size:17px;line-height:1.4}
-#welcome{position:fixed;inset:0;z-index:999;display:none;overflow:auto;background:radial-gradient(circle at 50% 20%,#2b3a12 0,#10160a 60%,#070a04 100%);color:#fff;-webkit-overflow-scrolling:touch}
+#welcome{position:fixed;inset:0;z-index:999;display:none;overflow:auto;background:#070a04 url(img/welcome-bg.jpg) center/cover no-repeat;color:#fff;-webkit-overflow-scrolling:touch}
 #welcome.on{display:block}
 #welcome .wbox{max-width:640px;margin:0 auto;padding:max(48px,env(safe-area-inset-top)) 32px 56px}
 #welcome .wlogo{width:120px;height:120px;border-radius:22px;display:block;margin:0 0 28px}
@@ -395,12 +395,11 @@ body.covermode #deck{top:0;bottom:0}
 <div id="welcome" role="dialog" aria-label="Welcome"><div class="wbox">
   <img class="wlogo" src="icon.png" alt="JoeyFlip">
   <h2>Merry Christmas, Joey</h2>
-  <p class="wlead">I made this for you. JoeyFlip is your very own reading app. It works like Flipboard, with a few things Flipboard could never do.</p>
+  <p class="wlead">I made this for you. JoeyFlip is your very own reading app. It works like Flipboard, with a few personalized tweaks. For example... Hi Bart!</p>
   <ul>
     <li>Swipe left to flip the pages.</li>
     <li>Every article is real, from writers and magazines worth reading, chosen around the things you love: words, inventions, tech, classical music, sci-fi, philosophy, art and more.</li>
     <li>It never runs out. New stories keep arriving.</li>
-    <li>Look for notes from Liz, Charles, Mark, the dogs and me tucked in along the way.</li>
     <li>Tap + on any story to save it for later. Tap the gear if you want bigger text.</li>
   </ul>
   <p class="wsign">Love, Dean</p>
@@ -809,7 +808,7 @@ function homeTiles(){
   const hist = STORIES.filter(s => read[s.id]);
   tiles.push({ w: 1, html: '<button class="mt" data-go="history">' + (hist[0] ? photo(hist[0], hist[0].s) : photo({ img: "img/xmas-history.jpg" })) + '<div class="tt"><b>History</b><small>' + hist.length + ' read</small></div></button>' });
   const sur = seeded(STORIES.filter(s => !old(s)), dayKey + "sur")[0] || STORIES[0];
-  tiles.push({ w: 1, html: '<button class="mt" data-open="' + esc(sur.id) + '">' + photo(sur, sur.s) + '<div class="tt"><b>Surprise Me</b><small>A random story</small></div></button>' });
+  tiles.push({ w: 1, html: '<button class="mt" data-open="' + esc(sur.id) + '">' + (TODAY_ISO < "2027-01-01" || !IMG[sur.wi || sur.w] ? photo({ img: "img/xmas-surprise.jpg" }) : photo(sur, sur.s)) + '<div class="tt"><b>Surprise Me</b><small>A random story</small></div></button>' });
   return tiles;
 }
 const coverSeed = Date.now();
