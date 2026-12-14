@@ -8,7 +8,6 @@ window.DOGS = [
   { t: "Bath time protests", v: "2oy7xVLKMsk", d: "Dogs who would rather be anywhere else.", w: "Basset Hound", q: "dogs who hate bath time funny" },
   { t: "Talking dogs", v: "iA0HY2dQWFU", d: "Huskies and friends arguing back.", w: "Alaskan Malamute", q: "husky talking back funny" },
   { t: "Dramatic dachshunds", v: "KCwOkeWh_wE", d: "Every inconvenience is a tragedy.", w: "Dachshund", q: "dramatic dachshund funny" },
-  { t: "Meeting the new baby", v: "3qra97yAI2E", d: "Gentle giants meeting tiny humans.", w: "Bernese Mountain Dog", q: "dogs meeting newborn baby" },
   { t: "Guilty faces", v: "B8ISzf2pryI", d: "Caught in the act, and they know it.", w: "Beagle", q: "guilty dog compilation" },
   { t: "Dogs and their cats", v: "6yNZ9c5Z9Y8", d: "Unlikely best friends.", w: "Cavalier King Charles Spaniel", q: "dog and cat best friends" },
   { t: "Pugs being pugs", v: "WTQJp9wllow", d: "Snorts, sighs, and strong opinions.", w: "Pug", q: "funny pug compilation" },
