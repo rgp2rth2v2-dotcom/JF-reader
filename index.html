@@ -358,6 +358,7 @@ body.covermode #deck{top:0;bottom:0}
 .bin .who{color:var(--mute);margin:0 0 16px}.bin .bnote{font:700 18px/1.35 var(--sans);padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--g) 18%,var(--bg))}
 .bin h4{font:800 17px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gd);margin:26px 0 10px}.bin li{margin:0 0 10px;font-size:18px}
 .pv{margin:0 0 10px;color:var(--mute);font-size:17px;line-height:1.4}
+#settings [data-rehearse]{display:block;width:100%;margin:12px 0 8px;padding:14px;border:0;border-radius:12px;background:#8fbf1f;color:#111;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
 #vid{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.92);padding:16px}
 #vid.on{display:flex}
 #vid .vbox{width:min(1100px,100%);aspect-ratio:16/9;max-height:80vh;background:#000;border-radius:10px;overflow:hidden}
@@ -407,11 +408,25 @@ const SECTIONS = {
 const LAUNCH = "2026-12-25";
 const isoOf = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const PREVIEW = isoOf(new Date()) < LAUNCH;
+// Christmas rehearsal (preview only): Dean's testing state is set aside in a backup, the app starts empty
+// and pretends it's Christmas Day with no preview labels, exactly as Joey will first see it.
+let REHEARSAL = false;
+try {
+  if (!PREVIEW) Object.keys(localStorage).filter(k => k.indexOf("jfr-") === 0).forEach(k => localStorage.removeItem(k));
+  else if (localStorage.getItem("jfr-on")) {
+    REHEARSAL = true;
+    if (!localStorage.getItem("jfr-backup")) {
+      const b = {}; Object.keys(localStorage).filter(k => k.indexOf("jf3-") === 0).forEach(k => { b[k] = localStorage.getItem(k); localStorage.removeItem(k); });
+      localStorage.setItem("jfr-backup", JSON.stringify(b));
+    }
+  }
+} catch(e){}
+const PREVIEW_UI = PREVIEW && !REHEARSAL;
 // The first time the app opens on or after Christmas Day, everything from Dean's testing (reading history,
 // Read Later, ratings, notes, settings) is wiped once, so Joey starts fresh.
 if (!PREVIEW) { try { if (!localStorage.getItem("jf3-launched")) { Object.keys(localStorage).filter(k => k.indexOf("jf3-") === 0).forEach(k => localStorage.removeItem(k)); localStorage.setItem("jf3-launched", "1"); } } catch(e){} }
 // Preview only: pretend it's another day, to see other jokes, phrases and dog themes.
-let DAY_SHIFT = 0; if (PREVIEW) { try { DAY_SHIFT = parseInt(localStorage.getItem("jf3-shift") || "0", 10) || 0; } catch(e){} }
+let DAY_SHIFT = 0; if (REHEARSAL) DAY_SHIFT = Math.round((new Date(LAUNCH + "T12:00:00") - new Date(isoOf(new Date()) + "T12:00:00")) / 864e5); else if (PREVIEW) { try { DAY_SHIFT = parseInt(localStorage.getItem("jf3-shift") || "0", 10) || 0; } catch(e){} }
 const TODAY_ISO = isoOf(new Date(Date.now() + DAY_SHIFT * 864e5));
 const norm = s => { s.p = s.p || []; s.w = s.w || s.wi || ""; return s; };
 let STORIES = (window.STORIES || []).map(norm);
@@ -734,7 +749,7 @@ async function loadTIH(){
 const tihYear = t => t.year < 0 ? (-t.year) + " BC" : (t.year < 1000 ? "AD " + t.year : String(t.year));
 const tihAgo = t => { const y = now.getFullYear() - t.year - (t.year < 0 ? 1 : 0); return y.toLocaleString() + " years ago"; };
 const lizLine = () => tileLine("liz");
-const bookDays = () => { if (!BOOK || !BOOK.date) return null; const d = Math.round((new Date(BOOK.date + "T12:00:00") - new Date(TODAY_ISO + "T12:00:00")) / 864e5); return d >= 0 && (d <= 10 || PREVIEW) ? d : null; };
+const bookDays = () => { if (!BOOK || !BOOK.date) return null; const d = Math.round((new Date(BOOK.date + "T12:00:00") - new Date(TODAY_ISO + "T12:00:00")) / 864e5); return d >= 0 && (d <= 10 || PREVIEW_UI) ? d : null; };
 
 // ---------- home (magazine grid) ----------
 function homeTiles(){
@@ -922,7 +937,7 @@ function renderTop(){
 }
 function renderBot(){
   let mid;
-  if (route.name === "home") mid = '<span>' + (PREVIEW ? (DAY_SHIFT ? "Preview · " + now.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + " · " : "Preview · ") : "") + 'Page ' + (page + 1) + ' of ' + PAGES.length + '</span>';
+  if (route.name === "home") mid = '<span>' + (PREVIEW_UI ? (DAY_SHIFT ? "Preview · " + now.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + " · " : "Preview · ") : "") + 'Page ' + (page + 1) + ' of ' + PAGES.length + '</span>';
   else {
     const n = PAGES.length, maxDots = 12;
     const dots = Array.from({ length: Math.min(n, maxDots) }, (_, i) => '<i class="' + (Math.round(page * (Math.min(n, maxDots) - 1) / Math.max(1, n - 1)) === i ? "on" : "") + '"></i>').join("");
@@ -1168,13 +1183,22 @@ function renderSettings(){
   const seg = (key, opts) => '<div class="seg">' + opts.map(([v, l]) => '<button data-pref="' + key + ':' + v + '" aria-pressed="' + (prefs[key] === v) + '">' + l + '</button>').join("") + '</div>';
   $("#settings").innerHTML = '<h3>Settings</h3><label>Text size</label>' + seg("size", [["s", "Small"], ["m", "Medium"], ["l", "Large"]]) +
     '<label>Page flip</label>' + seg("flip", [["book", "Left to right"], ["updown", "Up and down"]]) +
-    (PREVIEW ? '<label>Preview mode (until Christmas)</label><p class="pv">Showing ' + esc(now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })) + '. On Christmas Day the app wipes your testing history once so Joey starts fresh.</p>' +
-      '<div class="seg"><button data-shift="' + (DAY_SHIFT - 1) + '">‹ Day before</button><button data-shift="0" aria-pressed="' + (DAY_SHIFT === 0) + '">Today</button><button data-shift="' + (DAY_SHIFT + 1) + '">Next day ›</button></div>' : "") +
+    (REHEARSAL ? '<label>Christmas rehearsal</label><p class="pv">This is how JoeyFlip looks to Joey on Christmas morning. Only you can see this button; it disappears on December 25.</p><button data-rehearse="off">End rehearsal and restore my testing</button>' : "") +
+    (PREVIEW_UI ? '<label>Preview mode (until Christmas)</label><p class="pv">Showing ' + esc(now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })) + '. On Christmas Day the app wipes your testing history once so Joey starts fresh.</p>' +
+      '<div class="seg"><button data-shift="' + (DAY_SHIFT - 1) + '">‹ Day before</button><button data-shift="0" aria-pressed="' + (DAY_SHIFT === 0) + '">Today</button><button data-shift="' + (DAY_SHIFT + 1) + '">Next day ›</button></div>' +
+      '<button data-rehearse="on">Rehearse Christmas morning</button><p class="pv">Shows the app exactly as Joey will first see it. Your testing history is saved and comes back when you end the rehearsal.</p>' : "") +
     '<button class="danger" data-reset="1">' + (window._confirmReset ? "Tap again to clear reading history" : "Clear reading history") + '</button>';
 }
 function toggleSettings(){ const on = !$("#settings").classList.contains("on"); window._confirmReset = false; renderSettings(); $("#settings").classList.toggle("on", on); $("#scrim").classList.toggle("on", on); }
 function closeSettings(){ $("#settings").classList.remove("on"); }
 $("#settings").addEventListener("click", e => {
+  const rh = e.target.closest("[data-rehearse]");
+  if (rh) { try {
+    if (rh.dataset.rehearse === "on") localStorage.setItem("jfr-on", "1");
+    else { const b = JSON.parse(localStorage.getItem("jfr-backup") || "{}");
+      Object.keys(localStorage).filter(k => k.indexOf("jf3-") === 0 || k.indexOf("jfr-") === 0).forEach(k => localStorage.removeItem(k));
+      Object.keys(b).forEach(k => localStorage.setItem(k, b[k])); }
+  } catch(err){} location.reload(); return; }
   const sh = e.target.closest("[data-shift]");
   if (sh) { try { localStorage.setItem("jf3-shift", sh.dataset.shift); localStorage.removeItem("jf3-pos"); } catch(err){} location.reload(); return; }
   const p = e.target.closest("[data-pref]");
