@@ -890,6 +890,10 @@ function homePages(){
   // The Repair Shop sits directly below Art with Mark.
   const rpi = rest.findIndex(t => t.html.indexOf('data-go="section:repair"') > -1);
   if (rpi > -1) { const rp = rest.splice(rpi, 1)[0]; const ai = rest.findIndex(t => t.html.indexOf('data-go="section:art"') > -1); rest.splice(ai > -1 ? Math.min(ai + cols, rest.length) : rest.length, 0, rp); }
+  // The Repair Shop always lands on page 3 and the reading History tile on page 4 (the cover counts as page 1).
+  const pin = (re, lo, hi) => { const i = rest.findIndex(t => re.test(t.html)); if (i < 0) return; const t = rest.splice(i, 1)[0]; rest.splice(Math.min(Math.max(i, lo), hi, rest.length), 0, t); };
+  pin(/data-go="section:repair"/, 0, cap - 1);
+  pin(/data-go="history"/, cap, cap);
   tiles = first.concat(rest);
   const pages = []; let cur = [], used = 0;
   tiles.forEach(t => { const w = Math.min(t.w, cols); if (used + w > cap) { pages.push(cur); cur = []; used = 0; } cur.push(t.html); used += w; });
