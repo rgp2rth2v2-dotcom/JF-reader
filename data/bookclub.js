@@ -1,5 +1,5 @@
 // Book Club Cram Session. Dean tells Claude the next book and meeting date; Claude fills this in.
-// The card appears on the home page from 10 days before the Sunday meeting until the day itself.
+// The card is always on the home page, counting down to the meeting date.
 // links = real published reviews and summaries (spoilers welcome). points = short talking points.
 window.BOOKCLUB = {
   title: "Lillian Boxfish Takes a Walk", author: "Kathleen Rooney", date: "2027-01-24", w: "Macy's Herald Square",

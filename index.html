@@ -358,6 +358,18 @@ body.covermode #deck{top:0;bottom:0}
 .bin .who{color:var(--mute);margin:0 0 16px}.bin .bnote{font:700 18px/1.35 var(--sans);padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--g) 18%,var(--bg))}
 .bin h4{font:800 17px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gd);margin:26px 0 10px}.bin li{margin:0 0 10px;font-size:18px}
 .pv{margin:0 0 10px;color:var(--mute);font-size:17px;line-height:1.4}
+#welcome{position:fixed;inset:0;z-index:999;display:none;overflow:auto;background:radial-gradient(circle at 50% 20%,#2b3a12 0,#10160a 60%,#070a04 100%);color:#fff;-webkit-overflow-scrolling:touch}
+#welcome.on{display:block}
+#welcome .wbox{max-width:640px;margin:0 auto;padding:max(48px,env(safe-area-inset-top)) 32px 56px}
+#welcome .wlogo{width:120px;height:120px;border-radius:22px;display:block;margin:0 0 28px}
+#welcome h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:46px;line-height:1.1;margin:0 0 18px}
+#welcome .wlead{font-size:25px;line-height:1.45;margin:0 0 26px}
+#welcome ul{margin:0 0 26px;padding:0 0 0 24px}
+#welcome li{font-size:22px;line-height:1.45;margin:0 0 14px}
+#welcome li::marker{color:var(--g)}
+#welcome .wsign{font-family:"Source Serif 4",Georgia,serif;font-size:30px;font-style:italic;margin:0 0 30px;color:var(--g)}
+#welcome #wgo{display:block;width:100%;padding:20px;border:0;border-radius:14px;background:var(--g);color:#111;font:inherit;font-size:24px;font-weight:800;cursor:pointer}
+#settings [data-welcome]{display:block;margin:14px 0 0;padding:8px 0;border:0;background:none;font:inherit;font-size:18px;font-weight:700;color:var(--gd);cursor:pointer}
 #settings [data-rehearse]{display:block;width:100%;margin:12px 0 8px;padding:14px;border:0;border-radius:12px;background:#8fbf1f;color:#111;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
 #vid{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(0,0,0,.92);padding:16px}
 #vid.on{display:flex}
@@ -380,6 +392,20 @@ body.covermode #deck{top:0;bottom:0}
 <div id="vid" role="dialog" aria-modal="true" aria-label="Video"><div class="vbox" id="vbox"></div><div class="vrow"><button class="vdone" id="vclose">Done</button><a class="vyt" id="vyt" target="_blank" rel="noopener">Open in YouTube</a></div></div>
 <aside id="menu" aria-label="Menu"><div class="mleft" id="mleft"></div><div class="mright" id="mright"></div></aside>
 <div id="settings" role="dialog" aria-label="Settings"></div>
+<div id="welcome" role="dialog" aria-label="Welcome"><div class="wbox">
+  <img class="wlogo" src="icon.png" alt="JoeyFlip">
+  <h2>Merry Christmas, Joey</h2>
+  <p class="wlead">I made this for you. JoeyFlip is your very own reading app. It works like Flipboard, with a few things Flipboard could never do.</p>
+  <ul>
+    <li>Swipe left to flip the pages.</li>
+    <li>Every article is real, from writers and magazines worth reading, chosen around the things you love: words, inventions, tech, classical music, sci-fi, philosophy, art and more.</li>
+    <li>It never runs out. New stories keep arriving.</li>
+    <li>Look for notes from Liz, Charles, Mark, the dogs and me tucked in along the way.</li>
+    <li>Tap + on any story to save it for later. Tap the gear if you want bigger text.</li>
+  </ul>
+  <p class="wsign">Love, Dean</p>
+  <button id="wgo">Start reading</button>
+</div></div>
 <div id="reader" role="dialog" aria-modal="true" aria-label="Story">
   <div class="rbar"><div><button class="ib" id="close" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div><div style="text-align:center"><h1 id="rtitle"></h1><div class="rvseg" id="rseg" role="group" aria-label="View"><button data-m="web">Web</button><button data-m="reader" class="on">Reader View</button></div></div><div class="r"><button class="ib" id="rsave" aria-label="Save to Read Later"></button></div></div>
   <article id="article"></article>
@@ -434,6 +460,8 @@ const FRENCH = window.FRENCH || [];
 const CLICKBAIT = window.CLICKBAIT || [];
 const clickbait = () => CLICKBAIT.length ? CLICKBAIT[((dayNum % CLICKBAIT.length) + CLICKBAIT.length) % CLICKBAIT.length] : null;
 const BOOK = window.BOOKCLUB || null;
+// Hand-picked lead story for a section on a given day (Dean's choices).
+const LEADS = { "2026-12-25": { jewish: "jew-gefilte-fish" } };
 const JOKES = window.JOKES || {}, JDOGS = window.JOKE_DOGS || [];
 const DOGS = window.DOGS || [];
 const $ = s => document.querySelector(s);
@@ -749,7 +777,7 @@ async function loadTIH(){
 const tihYear = t => t.year < 0 ? (-t.year) + " BC" : (t.year < 1000 ? "AD " + t.year : String(t.year));
 const tihAgo = t => { const y = now.getFullYear() - t.year - (t.year < 0 ? 1 : 0); return y.toLocaleString() + " years ago"; };
 const lizLine = () => tileLine("liz");
-const bookDays = () => { if (!BOOK || !BOOK.date) return null; const d = Math.round((new Date(BOOK.date + "T12:00:00") - new Date(TODAY_ISO + "T12:00:00")) / 864e5); return d >= 0 && (d <= 10 || PREVIEW_UI) ? d : null; };
+const bookDays = () => { if (!BOOK || !BOOK.date) return null; const d = Math.round((new Date(BOOK.date + "T12:00:00") - new Date(TODAY_ISO + "T12:00:00")) / 864e5); return d >= 0 ? d : null; };
 
 // ---------- home (magazine grid) ----------
 function homeTiles(){
@@ -765,7 +793,7 @@ function homeTiles(){
   const cb = clickbait();
   if (cb) tiles.push({ w: 1, html: '<button class="mt cbait" data-act="cb" aria-label="Clickbait of the Day"><img alt="" src="img/clickbait.jpg"></button>' });
   const bd = bookDays();
-  if (bd !== null) tiles.push({ w: 1, html: '<button class="mt" data-go="book">' + photo(FIXED_COVERS.book ? cover("book") : BOOK.w ? { w: BOOK.w } : cover("book"), "book") + '<div class="tt"><b>Book Club Cram Session</b><small>' + esc(BOOK.title) + ' · ' + (bd === 0 ? "Today!" : bd === 1 ? "Tomorrow" : bd + " days to go") + '</small></div></button>' });
+  if (BOOK) tiles.push({ w: 1, html: '<button class="mt" data-go="book">' + photo(FIXED_COVERS.book ? cover("book") : BOOK.w ? { w: BOOK.w } : cover("book"), "book") + '<div class="tt"><b>Book Club Cram Session</b><small>' + esc(BOOK.title) + ' · ' + (bd === null ? "Next meeting date coming soon" : bd === 0 ? "Meeting today!" : bd === 1 ? "Meeting tomorrow" : bd + " days to the meeting") + '</small></div></button>' });
   const fr = french();
   if (fr) tiles.push({ w: 1, html: '<button class="mt quote fr" data-act="quote"><img class="lizbg" alt="" src="' + lizPic() + '"><div class="qt"><small>French Phrase of the Day</small><b>' + esc(fr.p) + '</b><em>' + esc(fr.m) + '</em><i>' + esc(lizLine()) + '</i></div></button>' });
   if (DOGS.length) { const d = dog(), dp = deanPic(); tiles.push({ w: 1, html: '<button class="mt quote dean" data-go="dog">' + (dp ? '<img class="lizbg" alt="" src="' + dp + '">' : photo(d, "dogs")) + '<div class="qt"><small>Dean\'s Dog of the Day</small><b>' + esc(d.t) + '</b><em>' + esc(d.d) + '</em><i>Tap to watch with Dean</i></div></button>' }); }
@@ -777,9 +805,9 @@ function homeTiles(){
       '<div class="tt"><b>#' + esc(SECTIONS[k].n) + '</b></div>' + (u ? '<span class="cnt">' + u + ' new</span>' : "") + '</button>' });
   });
   const sv = STORIES.filter(s => saved[s.id]);
-  tiles.push({ w: 1, html: '<button class="mt' + (sv[0] ? "" : " green") + '" data-go="saved">' + (sv[0] ? photo(sv[0], sv[0].s) : "") + '<div class="tt"><b>Read Later</b><small>' + sv.length + ' saved</small></div></button>' });
+  tiles.push({ w: 1, html: '<button class="mt" data-go="saved">' + (sv[0] ? photo(sv[0], sv[0].s) : photo({ img: "img/xmas-later.jpg" })) + '<div class="tt"><b>Read Later</b><small>' + sv.length + ' saved</small></div></button>' });
   const hist = STORIES.filter(s => read[s.id]);
-  tiles.push({ w: 1, html: '<button class="mt' + (hist[0] ? "" : " green") + '" data-go="history">' + (hist[0] ? photo(hist[0], hist[0].s) : "") + '<div class="tt"><b>History</b><small>' + hist.length + ' read</small></div></button>' });
+  tiles.push({ w: 1, html: '<button class="mt" data-go="history">' + (hist[0] ? photo(hist[0], hist[0].s) : photo({ img: "img/xmas-history.jpg" })) + '<div class="tt"><b>History</b><small>' + hist.length + ' read</small></div></button>' });
   const sur = seeded(STORIES.filter(s => !old(s)), dayKey + "sur")[0] || STORIES[0];
   tiles.push({ w: 1, html: '<button class="mt" data-open="' + esc(sur.id) + '">' + photo(sur, sur.s) + '<div class="tt"><b>Surprise Me</b><small>A random story</small></div></button>' });
   return tiles;
@@ -861,7 +889,7 @@ function storyPages(list){
   }
   return out;
 }
-function dog(){ return DOGS[((dayNum + dogOffset) % DOGS.length + DOGS.length) % DOGS.length]; }
+function dog(){ if (TODAY_ISO === "2026-12-25") { const x = DOGS.find(d => d.v === "8N4lwvhwPe0"); if (x) return x; } return DOGS[((dayNum + dogOffset) % DOGS.length + DOGS.length) % DOGS.length]; }
 function dogPage(){
   const d = dog(), yt = d.v ? "https://www.youtube.com/watch?v=" + d.v : "https://www.youtube.com/results?search_query=" + encodeURIComponent(d.q);
   return '<div class="dogpg">' + photo(d, "dogs") + '<div class="ov"><span class="tag">Dean\'s Dog of the Day</span><h2>' + esc(d.t) + '</h2><p>' + esc(d.d) + '</p>' +
@@ -891,6 +919,8 @@ function routeInfo(){
     let list = r.id === "good" ? goodOrder() : STORIES.filter(s => s.s === r.id);
     if (r.id === "art") list = artOrder();
     const ordered = r.id === "art" ? list : list.filter(s => !old(s)).concat(list.filter(s => old(s)));
+    const lead = (LEADS[TODAY_ISO] || {})[r.id], li = lead ? ordered.findIndex(s => s.id === lead) : -1;
+    if (li > 0) ordered.unshift(ordered.splice(li, 1)[0]);
     return { title: "#" + SECTIONS[r.id].n, pages: storyPages(ordered).concat([endPage("You're caught up on " + SECTIONS[r.id].n)]) };
   }
   if (r.name === "dog") return { title: "Dean's Dog of the Day", pages: [dogPage()] };
@@ -1187,11 +1217,13 @@ function renderSettings(){
     (PREVIEW_UI ? '<label>Preview mode (until Christmas)</label><p class="pv">Showing ' + esc(now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })) + '. On Christmas Day the app wipes your testing history once so Joey starts fresh.</p>' +
       '<div class="seg"><button data-shift="' + (DAY_SHIFT - 1) + '">‹ Day before</button><button data-shift="0" aria-pressed="' + (DAY_SHIFT === 0) + '">Today</button><button data-shift="' + (DAY_SHIFT + 1) + '">Next day ›</button></div>' +
       '<button data-rehearse="on">Rehearse Christmas morning</button><p class="pv">Shows the app exactly as Joey will first see it. Your testing history is saved and comes back when you end the rehearsal.</p>' : "") +
+    '<button data-welcome="1">See the welcome page again</button>' +
     '<button class="danger" data-reset="1">' + (window._confirmReset ? "Tap again to clear reading history" : "Clear reading history") + '</button>';
 }
 function toggleSettings(){ const on = !$("#settings").classList.contains("on"); window._confirmReset = false; renderSettings(); $("#settings").classList.toggle("on", on); $("#scrim").classList.toggle("on", on); }
 function closeSettings(){ $("#settings").classList.remove("on"); }
 $("#settings").addEventListener("click", e => {
+  if (e.target.closest("[data-welcome]")) { closeSettings(); $("#scrim").classList.remove("on"); $("#welcome").classList.add("on"); return; }
   const rh = e.target.closest("[data-rehearse]");
   if (rh) { try {
     if (rh.dataset.rehearse === "on") localStorage.setItem("jfr-on", "1");
@@ -1365,6 +1397,9 @@ if (pos && pos.day === dayKey && pos.route && (pos.route.name !== "section" || S
 show();
 if (!store.get("hinted", 0)) { $("#hint").textContent = axis() === "y" ? "Swipe left to flip the page" : "Swipe up to flip the page"; $("#hint").style.opacity = 1; setTimeout(() => $("#hint").style.opacity = 0, 5000); }
 loadImages(); loadDaily(); loadTIH();
+// Welcome cover from Dean: shown on the very first open (and again after the Christmas reset).
+if (!store.get("welcomed", 0)) $("#welcome").classList.add("on");
+$("#wgo").addEventListener("click", () => { store.set("welcomed", 1); $("#welcome").classList.remove("on"); });
 }
 </script>
 </body>
