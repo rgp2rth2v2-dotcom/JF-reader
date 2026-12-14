@@ -471,7 +471,7 @@ let STORIES = (window.STORIES || []).map(norm);
 const FRENCH = window.FRENCH || [];
 const CLICKBAIT = window.CLICKBAIT || [];
 const SONGS = window.SONGS || [];
-const MISS_ANDY = ["img/missandy-1.jpg"]; // photos of Miss Andy go here, e.g. "img/missandy-1.jpg"
+const MISS_ANDY = ["img/missandy-1.jpg", "img/missandy-2.jpg", "img/missandy-3.jpg"]; // photos of Miss Andy go here, e.g. "img/missandy-1.jpg"
 const clickbait = () => (TODAY_ISO === "2026-12-25" && CLICKBAIT.find(c => c.v === "AK92-MW1osI")) || (CLICKBAIT.length ? CLICKBAIT[((dayNum % CLICKBAIT.length) + CLICKBAIT.length) % CLICKBAIT.length] : null);
 const BOOK = window.BOOKCLUB || null;
 // Song of the Day: each day gets the newest song this device hasn't been shown yet (Joey's list starts fresh at Christmas).
