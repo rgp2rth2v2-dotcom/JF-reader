@@ -428,6 +428,7 @@ body.covermode #deck{top:0;bottom:0}
 <script src="data/jokes.js"></script>
 <script src="data/dogs.js"></script>
 <script src="data/bookclub.js"></script>
+<script src="data/webonly.js"></script>
 <script>
 {
 const APP = "JoeyFlip", READER = "Joey";
@@ -507,6 +508,9 @@ if (prefs.flip === "auto") prefs.flip = "book";
 const now = new Date(Date.now() + DAY_SHIFT * 864e5);
 const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
 const old = s => read[s.id] && read[s.id] < todayStart; // opened before today
+// Articles that only open on the publisher's site go to the back, so Joey mostly stays inside JoeyFlip
+const webOnly = s => !!(window.WEB_ONLY && WEB_ONLY.has(s.id));
+const inAppFirst = list => list.filter(s => !webOnly(s)).concat(list.filter(webOnly));
 const dayKey = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
 const dayNum = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
 let route = { name: "home" }, page = 0, searchQ = "", dogOffset = 0;
@@ -687,13 +691,13 @@ function artOrder(){
   const m = rot(list.filter(s => s.e === "m")), c = rot(list.filter(s => s.e !== "m"));
   const [a1, a2] = dayNum % 2 ? [m, c] : [c, m]; const out = [];
   for (let i = 0; i < Math.max(a1.length, a2.length); i++) { if (a1[i]) out.push(a1[i]); if (a2[i]) out.push(a2[i]); }
-  return out.filter(s => !old(s)).concat(out.filter(s => old(s)));
+  return inAppFirst(out.filter(s => !old(s))).concat(out.filter(s => old(s)));
 }
 // The Repair Shop: rotates daily so a different story leads; unread first. Eric's notes sit on the first three.
 function repairOrder(){
   const a = STORIES.filter(s => s.s === "repair"), n = a.length ? ((dayNum % a.length) + a.length) % a.length : 0;
   const out = a.slice(n).concat(a.slice(0, n));
-  return out.filter(s => !old(s)).concat(out.filter(s => old(s)));
+  return inAppFirst(out.filter(s => !old(s))).concat(out.filter(s => old(s)));
 }
 function assignNotes(){
   NOTES = {}; const used = {}, seen = new Set();
@@ -754,6 +758,7 @@ const tileLine = k => { const x = dailyLine(k); return x ? (x.fact ? "Fun fact: 
 const charlesLine = () => tileLine("charles");
 // ---------- Today in History: the oldest event listed on Wikipedia's page for today's date ----------
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const TIH_PICK = { "December_25": 336 }; // Christmas: first documented Christmas celebration in Rome, AD 336
 let TIH = store.get("tih", null);
 if (TIH && TIH.d !== dayKey) TIH = null;
 function wikiClean(t){
@@ -797,7 +802,8 @@ async function loadTIH(){
     const evs = parseDay(j.query.pages[0].revisions[0].slots.main.content);
     if (!evs.length) return;
     evs.sort((x, y) => x.year - y.year);
-    const ev = evs[0], t = { d: dayKey, year: ev.year, text: ev.text, link: ev.link, day: title.replace("_", " ") };
+    // Dean can pin a specific year for special days (otherwise: the oldest event on the page)
+    const pin = TIH_PICK[title], ev = (pin && evs.find(e => e.year === pin)) || evs[0], t = { d: dayKey, year: ev.year, text: ev.text, link: ev.link, day: title.replace("_", " ") };
     if (ev.link) {
       try {
         const k = await (await fetch("https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=extracts|pageimages|info&exintro=1&explaintext=1&exsentences=6&piprop=thumbnail&pithumbsize=1280&inprop=url&titles=" + encodeURIComponent(ev.link))).json();
@@ -845,13 +851,13 @@ function homeTiles(){
   tiles.push({ w: 1, html: '<button class="mt" data-go="saved">' + (sv[0] ? photo(sv[0], sv[0].s) : photo({ img: "img/xmas-later.jpg" })) + '<div class="tt"><b>Read Later</b><small>' + sv.length + ' saved</small></div></button>' });
   const hist = STORIES.filter(s => read[s.id]);
   tiles.push({ w: 1, html: '<button class="mt" data-go="history">' + (hist[0] ? photo(hist[0], hist[0].s) : photo({ img: "img/xmas-history.jpg" })) + '<div class="tt"><b>History</b><small>' + hist.length + ' read</small></div></button>' });
-  const sur = seeded(STORIES.filter(s => !old(s)), dayKey + "sur")[0] || STORIES[0];
+  const sur = seeded(STORIES.filter(s => !old(s) && !webOnly(s)), dayKey + "sur")[0] || STORIES[0];
   tiles.push({ w: 1, html: '<button class="mt" data-open="' + esc(sur.id) + '">' + (TODAY_ISO < "2027-01-01" || !IMG[sur.wi || sur.w] ? photo({ img: "img/xmas-surprise.jpg" }) : photo(sur, sur.s)) + '<div class="tt"><b>Surprise Me</b><small>A random story</small></div></button>' });
   return tiles;
 }
 const coverSeed = Date.now();
 function coverPage(){
-  const pool = STORIES.filter(s => s.url && !old(s));
+  const pool = STORIES.filter(s => s.url && !old(s) && !webOnly(s));
   const withPic = pool.filter(s => IMG[s.wi || s.w]);
   const pickFrom = withPic.length ? withPic : pool.length ? pool : STORIES;
   const s = pickFrom[Math.floor((coverSeed / 1000) % pickFrom.length)];
@@ -898,7 +904,7 @@ function homePages(){
   const pages = []; let cur = [], used = 0;
   tiles.forEach(t => { const w = Math.min(t.w, cols); if (used + w > cap) { pages.push(cur); cur = []; used = 0; } cur.push(t.html); used += w; });
   // fill the last page with unread stories, the way Flipboard fills a grid
-  const extra = seeded(STORIES.filter(s => !old(s)), dayKey + "fill");
+  const extra = inAppFirst(seeded(STORIES.filter(s => !old(s)), dayKey + "fill"));
   let k = 0; while (used < cap && extra[k]) { const s = extra[k++];
     cur.push('<button class="mt story" data-open="' + esc(s.id) + '">' + photo(s, s.s) + '<div class="tt"><b>' + esc(s.t) + '</b><small>' + esc(hash(s)) + '</small></div></button>'); used++; }
   pages.push(cur);
@@ -947,8 +953,8 @@ function endPage(title, sub){
 }
 function todays(){
   const picks = [];
-  Object.keys(SECTIONS).forEach(k => { const pool = seeded(STORIES.filter(s => s.s === k), dayKey + k); const p = pool.find(s => !old(s)) || pool[0]; if (p) picks.push(p); });
-  const extra = seeded(STORIES.filter(s => !old(s) && !picks.includes(s)), dayKey + "x")[0];
+  Object.keys(SECTIONS).forEach(k => { const pool = seeded(STORIES.filter(s => s.s === k), dayKey + k); const p = pool.find(s => !old(s) && !webOnly(s)) || pool.find(s => !old(s)) || pool[0]; if (p) picks.push(p); });
+  const extra = seeded(STORIES.filter(s => !old(s) && !webOnly(s) && !picks.includes(s)), dayKey + "x")[0];
   if (extra) picks.push(extra);
   return seeded(picks, dayKey);
 }
@@ -957,14 +963,14 @@ function routeInfo(){
   if (r.name === "home") return { title: APP, pages: homePages() };
   if (r.name === "today") {
     const t = todays(), ids = new Set(t.map(s => s.id));
-    const more = seeded(STORIES.filter(s => !ids.has(s.id) && !old(s)), dayKey + "more").slice(0, 7);
+    const more = seeded(STORIES.filter(s => !ids.has(s.id) && !old(s) && !webOnly(s)), dayKey + "more").slice(0, 7);
     return { title: "Today's Edition", pages: storyPages(t.concat(more)).concat([endPage("That's today's edition")]) };
   }
   if (r.name === "section") {
     let list = r.id === "good" ? goodOrder() : STORIES.filter(s => s.s === r.id);
     if (r.id === "art") list = artOrder();
     if (r.id === "repair") list = repairOrder();
-    const ordered = r.id === "art" || r.id === "repair" ? list : list.filter(s => !old(s)).concat(list.filter(s => old(s)));
+    const ordered = r.id === "art" || r.id === "repair" ? list : inAppFirst(list.filter(s => !old(s))).concat(list.filter(s => old(s)));
     const lead = (LEADS[TODAY_ISO] || {})[r.id], li = lead ? ordered.findIndex(s => s.id === lead) : -1;
     if (li > 0) ordered.unshift(ordered.splice(li, 1)[0]);
     return { title: "#" + SECTIONS[r.id].n, pages: storyPages(ordered).concat([endPage("You're caught up on " + SECTIONS[r.id].n)]) };
@@ -1335,7 +1341,7 @@ function autoRelated(s, n){
   const mine = WORDS[s.id] || words(s);
   return STORIES.filter(x => x.id !== s.id).map(x => {
     let shared = 0; WORDS[x.id].forEach(w => { if (mine.has(w)) shared++; });
-    return { x, score: shared / Math.sqrt(WORDS[x.id].size * mine.size) + (x.s !== s.s ? .04 : 0) - (read[x.id] ? .03 : 0) };
+    return { x, score: shared / Math.sqrt(WORDS[x.id].size * mine.size) + (x.s !== s.s ? .04 : 0) - (read[x.id] ? .03 : 0) - (webOnly(x) ? .05 : 0) };
   }).sort((a, b) => b.score - a.score).slice(0, n).map(r => r.x);
 }
 
