@@ -2,6 +2,12 @@
 
 The weekly update reads this file first and follows it.
 
+## 2026-12-15
+
+- Keep Joey inside the app. Articles open in JoeyFlip's Reader View, and some publishers block it, which sends Joey out to their website. Strongly prefer publishers that work in Reader View: Smithsonian, IEEE Spectrum, Aeon essays, Psyche, Quanta, National Geographic, JSTOR Daily, My Jewish Learning, The Saturday Evening Post, OUPblog, Dictionary.com, Mental Floss, BBC Science Focus, BBC Music Magazine (classical-music.com), Scientific American, Library of Congress blogs.
+- Avoid publishers that block Reader View: Merriam-Webster, Artnet, Artsy, NPR, MoMA, Science News, The MIT Press Reader, Britannica, Chabad.org, The Met, Gizmodo. Also avoid video pages and interactive story pages (no article text).
+- data/webonly.js lists articles known to open only on the publisher's site; the app moves them to the back of every list.
+
 ## 2026-12-09
 
 - Real articles only. Every card must link to a real article by a professional journalist or writer. Never write stories (no Claude-written stories).
