@@ -9,11 +9,13 @@ import { JSDOM } from "jsdom";
 import { Readability } from "@mozilla/readability";
 import createDOMPurify from "dompurify";
 
-const DATA_FILES = ["data/links.js", "data/bookclub.js", "data/dogs.js", "data/french.js", "daily.json"];
+import { readdirSync } from "node:fs";
+// every data file counts (art.js, repair.js and any new section), plus the weekly daily.json
+function dataFiles(){ let f = []; try { f = readdirSync(join(process.cwd(), "data")).filter(n => n.endsWith(".js")).map(n => "data/" + n); } catch {} return f.concat(["daily.json"]); }
 let known = null;
 function knownText(){
   if (known != null) return known;
-  known = DATA_FILES.map(f => { try { return readFileSync(join(process.cwd(), f), "utf8"); } catch { return ""; } }).join("\n");
+  known = dataFiles().map(f => { try { return readFileSync(join(process.cwd(), f), "utf8"); } catch { return ""; } }).join("\n");
   return known;
 }
 export function allowed(url){
