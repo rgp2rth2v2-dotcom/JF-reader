@@ -2,6 +2,10 @@
 
 The weekly update reads this file first and follows it.
 
+## 2026-12-18
+
+- Etymology: Joey likes very short pieces that quickly explain why we say one word or phrase (a few hundred words), not long essays or big lists. The Saturday Evening Post's "In a Word" column and Dictionary.com's single-word origin articles are the model.
+
 ## 2026-12-15
 
 - Keep Joey inside the app. Articles open in JoeyFlip's Reader View, and some publishers block it, which sends Joey out to their website. Strongly prefer publishers that work in Reader View: Smithsonian, IEEE Spectrum, Aeon essays, Psyche, Quanta, National Geographic, JSTOR Daily, My Jewish Learning, The Saturday Evening Post, OUPblog, Dictionary.com, Mental Floss, BBC Science Focus, BBC Music Magazine (classical-music.com), Scientific American, Library of Congress blogs.

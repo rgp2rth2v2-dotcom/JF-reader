@@ -2,8 +2,8 @@
 // JoeyFlip keeps them, but moves them to the back of every list so Joey mostly stays inside the app.
 // Tested through the helper on 2026-12-15. The weekly update should re-test and keep this list current.
 window.WEB_ONLY = new Set([
-  // Merriam-Webster blocks the helper
-  "ety-wonderful", "ety-beeline", "ety-false", "ety-oclock", "ety-dogs", "ety-z", "ety-christmas", "ety-dord", "ety-apricity", "jew-yiddish-words",
+  // Merriam-Webster blocks the helper (its Etymology pieces were replaced on 2026-12-18)
+  "jew-yiddish-words",
   // Artnet, Artsy, NPR, MoMA, Science News, MIT Press Reader, Britannica, Chabad, The Met, Gizmodo block it
   "art-david", "art-pearl", "art-jo", "art-bourgeois", "art-duchamp", "art-rothko", "art-banksy", "rep-kintsugi", "rep-notre-dame",
   "sf-dune-plausible", "sf-robot-word", "sf-verne-submarine", "jew-mezuzah", "mus-cristofori", "rep-typewriter-wired",
