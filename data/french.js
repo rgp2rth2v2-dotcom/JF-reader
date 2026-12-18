@@ -3,7 +3,7 @@
 // note = how and when people use it, w = Wikipedia article whose photo goes with it.
 window.FRENCH = [
   { p: "C'est ouf !", say: "say oof", m: "It's crazy, it's amazing.", lit: "\"Ouf\" is \"fou\" (crazy) said backwards, in the slang called verlan.",
-    ex: "Le concert hier soir, c'était ouf !", en: "Last night's concert was insane!", note: "Works for good and bad surprises. Very common among people under 40.", w: "Accor Arena" },
+    ex: "Le concert hier soir, c'était ouf !", en: "Last night's concert was insane!", note: "Works for good and bad surprises. Very common among people under 40.", w: "Louvre Pyramid" },
   { p: "J'ai la flemme", say: "zhay lah flem", m: "I can't be bothered.", lit: "I have the laziness.",
     ex: "J'ai la flemme de cuisiner ce soir.", en: "I can't be bothered to cook tonight.", note: "Casual and very common. Add \"de\" plus a verb for the thing you won't do.", w: "Couch" },
   { p: "Chelou", say: "sheh-LOO", m: "Weird, sketchy.", lit: "Verlan for \"louche\" (shady), with the syllables flipped.",

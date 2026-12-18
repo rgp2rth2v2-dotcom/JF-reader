@@ -1307,7 +1307,7 @@ function renderSettings(){
 function toggleSettings(){ const on = !$("#settings").classList.contains("on"); window._confirmReset = false; renderSettings(); $("#settings").classList.toggle("on", on); $("#scrim").classList.toggle("on", on); }
 function closeSettings(){ $("#settings").classList.remove("on"); }
 $("#settings").addEventListener("click", e => {
-  if (e.target.closest("[data-welcome]")) { closeSettings(); $("#scrim").classList.remove("on"); $("#welcome").classList.add("on"); return; }
+  if (e.target.closest("[data-welcome]")) { closeSettings(); $("#scrim").classList.remove("on"); stack.length = 0; route = { name: "home" }; page = FRONT_PAGE; show(); $("#welcome").classList.add("on"); return; }
   const rh = e.target.closest("[data-rehearse]");
   if (rh) { try {
     if (rh.dataset.rehearse === "on") localStorage.setItem("jfr-on", "1");
@@ -1477,7 +1477,11 @@ function loadDaily(){
 // ---------- start ----------
 applyPrefs();
 const pos = store.get("pos", null);
-if (pos && pos.day === dayKey && pos.route && (pos.route.name !== "section" || SECTIONS[pos.route.id])) { route = pos.route; page = pos.page || 0; }
+// While the welcome cover is up, the app always waits on the front page with Liz, Dean and Charles
+// (page 2, right after the article cover), so the first page Joey sees after the welcome is that one.
+const FRONT_PAGE = 1;
+if (!store.get("welcomed", 0)) { route = { name: "home" }; page = FRONT_PAGE; }
+else if (pos && pos.day === dayKey && pos.route && (pos.route.name !== "section" || SECTIONS[pos.route.id])) { route = pos.route; page = pos.page || 0; }
 show();
 if (!store.get("hinted", 0)) { $("#hint").textContent = axis() === "y" ? "Swipe left to flip the page" : "Swipe up to flip the page"; $("#hint").style.opacity = 1; setTimeout(() => $("#hint").style.opacity = 0, 5000); }
 loadImages(); loadDaily(); loadTIH();
@@ -1485,7 +1489,14 @@ loadImages(); loadDaily(); loadTIH();
 if (!store.get("welcomed", 0)) $("#welcome").classList.add("on");
 $("#wbart").addEventListener("click", () => $("#bartpop").classList.add("on"));
 $("#bartpop").addEventListener("click", () => $("#bartpop").classList.remove("on"));
-$("#wgo").addEventListener("click", () => { store.set("welcomed", 1); $("#welcome").classList.remove("on"); });
+function closeWelcome(){ store.set("welcomed", 1); stack.length = 0; route = { name: "home" }; page = FRONT_PAGE; show(); $("#welcome").classList.remove("on"); }
+$("#wgo").addEventListener("click", closeWelcome);
+// The welcome says "swipe left to flip the pages", so a left swipe on it also flips to the front page.
+(() => { let x0 = null, y0 = 0; const w = $("#welcome");
+  w.addEventListener("touchstart", e => { if (e.touches.length !== 1 || e.target.closest("#bartpop")) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  w.addEventListener("touchend", e => { if (x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+    if (dx < -60 && Math.abs(dx) > Math.abs(dy) * 1.5) closeWelcome(); }, { passive: true });
+})();
 }
 </script>
 </body>
