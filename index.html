@@ -758,9 +758,13 @@ const tileLine = k => { const x = dailyLine(k); return x ? (x.fact ? "Fun fact: 
 const charlesLine = () => tileLine("charles");
 // ---------- Today in History: the oldest event listed on Wikipedia's page for today's date ----------
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-const TIH_PICK = { "December_25": 336 }; // Christmas: first documented Christmas celebration in Rome, AD 336
+// Dean can pin a specific event for special days: the year, optionally a better Wikipedia article for the backstory,
+// and a one-line hook that replaces Wikipedia's dry headline.
+const TIH_PICK = { "December_25": { year: 1066, link: "Coronations of William the Conqueror and Matilda",
+  hook: "William the Conqueror's coronation goes so wrong that his own guards set the houses around Westminster Abbey on fire" } };
+const TIH_V = 2; // bump when a pinned event changes, so an old saved copy isn't reused
 let TIH = store.get("tih", null);
-if (TIH && TIH.d !== dayKey) TIH = null;
+if (TIH && (TIH.d !== dayKey || TIH.v !== TIH_V)) TIH = null;
 function wikiClean(t){
   t = t.replace(/<!--[\s\S]*?-->/g, "").replace(/<ref[^>]*\/>/gi, "").replace(/<ref[^>]*>[\s\S]*?<\/ref>/gi, "");
   for (let i = 0; i < 6 && /\{\{[^{}]*\}\}/.test(t); i++) t = t.replace(/\{\{([^{}]*)\}\}/g, (m, x) => {
@@ -803,10 +807,12 @@ async function loadTIH(){
     if (!evs.length) return;
     evs.sort((x, y) => x.year - y.year);
     // Dean can pin a specific year for special days (otherwise: the oldest event on the page)
-    const pin = TIH_PICK[title], ev = (pin && evs.find(e => e.year === pin)) || evs[0], t = { d: dayKey, year: ev.year, text: ev.text, link: ev.link, day: title.replace("_", " ") };
-    if (ev.link) {
+    const pin = TIH_PICK[title], py = pin && (pin.year || pin), pe = py && evs.find(e => e.year === py), ev = pe || evs[0];
+    const t = { v: TIH_V, d: dayKey, year: ev.year, text: ev.text, link: (pe && pin.link) || ev.link, day: title.replace("_", " ") };
+    if (pe && pin.hook) { t.event = ev.text; t.text = pin.hook; }
+    if (t.link) {
       try {
-        const k = await (await fetch("https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=extracts|pageimages|info&exintro=1&explaintext=1&exsentences=6&piprop=thumbnail&pithumbsize=1280&inprop=url&titles=" + encodeURIComponent(ev.link))).json();
+        const k = await (await fetch("https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&redirects=1&prop=extracts|pageimages|info&exintro=1&explaintext=1&exsentences=6&piprop=thumbnail&pithumbsize=1280&inprop=url&titles=" + encodeURIComponent(t.link))).json();
         const pg = k.query.pages[0];
         if (pg && !pg.missing) { t.title = pg.title; t.extract = pg.extract || ""; t.img = pg.thumbnail ? pg.thumbnail.source : ""; t.url = pg.fullurl || ""; }
       } catch(e){}
@@ -1441,7 +1447,7 @@ function openTIH(){
   $("#rsave").style.visibility = "hidden";
   const paras = (t.extract || "").split(/\n+/).filter(Boolean);
   $("#article").innerHTML = (t.img ? '<div class="pbox">' + photo({ img: t.img }, "misc") + '</div>' : "") +
-    '<div class="frcard"><small>' + esc(t.day) + ', ' + esc(tihYear(t)) + '</small><h2 class="tihh">' + esc(t.text) + '</h2><p class="mean">' + esc(tihAgo(t)) + '</p></div>' +
+    '<div class="frcard"><small>' + esc(t.day) + ', ' + esc(tihYear(t)) + '</small><h2 class="tihh">' + esc(t.text) + '</h2>' + (t.event ? '<p class="mean">' + esc(t.event) + '</p>' : "") + '<p class="mean">' + esc(tihAgo(t)) + '</p></div>' +
     (paras.length ? '<div class="body"><h3 class="qh">The backstory' + (t.title ? ': ' + esc(t.title) : "") + '</h3>' + paras.map(x => '<p>' + esc(x) + '</p>').join("") + '<p class="src">From Wikipedia</p></div>' : "") +
     '<a class="deeper" href="' + esc(t.url) + '" target="_blank" rel="noopener"><b>Read the full story</b><span>On Wikipedia ›</span></a>' +
     '<div class="dnote big liz"><img alt="Charles" src="' + charlesPic() + '"><div class="dtx"><small>A footnote from Charles</small><p>' + esc(charlesLine()) + '</p></div></div>';
