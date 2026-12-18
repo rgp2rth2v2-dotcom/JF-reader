@@ -26,5 +26,5 @@ window.DOGS = [
   { t: "Ball obsession", v: "hLYMD6R6PvU", d: "Nothing else exists. Only the ball.", w: "Jack Russell Terrier", q: "dogs obsessed with tennis balls funny" },
   { t: "Fighting sleep", v: "zKOtwfbvzmg", d: "Eyelids losing the battle.", w: "Bulldog", q: "dogs trying to stay awake funny" },
   { t: "Lap dog delusions", v: "jbw0RrE1DTc", d: "Giant dogs who think they're tiny.", w: "Great Dane", q: "big dogs who think they are lap dogs" },
-  { t: "Unwrapping presents", v: "8N4lwvhwPe0", d: "Holiday chaos, one torn bow at a time.", w: "Cocker Spaniel", q: "dogs opening christmas presents" }
+  { t: "Puppy Christmas", v: "4qSlFu4cy3o", d: "A litter of puppies versus a pile of wrapped presents. The presents lose.", w: "Cocker Spaniel", q: "devinsupertramp puppy christmas" }
 ];

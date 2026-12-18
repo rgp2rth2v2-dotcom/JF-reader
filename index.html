@@ -940,11 +940,14 @@ function storyPages(list){
   }
   return out;
 }
-function dog(){ if (TODAY_ISO === "2026-12-25") { const x = DOGS.find(d => d.v === "8N4lwvhwPe0"); if (x) return x; } return DOGS[((dayNum + dogOffset) % DOGS.length + DOGS.length) % DOGS.length]; }
+// Christmas Day opens on the Puppy Christmas video; Next always moves on through the list from whatever is showing.
+const dogBase = () => { if (TODAY_ISO === "2026-12-25") { const i = DOGS.findIndex(d => d.v === "4qSlFu4cy3o"); if (i > -1) return i; } return dayNum; };
+const dogAt = k => DOGS[((dogBase() + dogOffset + k) % DOGS.length + DOGS.length) % DOGS.length];
+function dog(){ return dogAt(0); }
 function dogPage(){
   const d = dog(), yt = d.v ? "https://www.youtube.com/watch?v=" + d.v : "https://www.youtube.com/results?search_query=" + encodeURIComponent(d.q);
   return '<div class="dogpg">' + photo(d, "dogs") + '<div class="ov"><span class="tag">Dean\'s Dog of the Day</span><h2>' + esc(d.t) + '</h2><p>' + esc(d.d) + '</p>' +
-    '<div class="row">' + (d.v ? '<button class="btn" data-act="play">' + I.play + 'Watch the video</button>' : '<a class="btn" href="' + esc(yt) + '" target="_blank" rel="noopener">' + I.play + 'Watch on YouTube</a>') + '<button class="btn ghost" data-act="dog">Next: ' + esc(DOGS[((dayNum + dogOffset + 1) % DOGS.length + DOGS.length) % DOGS.length].t) + ' ›</button></div></div></div>';
+    '<div class="row">' + (d.v ? '<button class="btn" data-act="play">' + I.play + 'Watch the video</button>' : '<a class="btn" href="' + esc(yt) + '" target="_blank" rel="noopener">' + I.play + 'Watch on YouTube</a>') + '<button class="btn ghost" data-act="dog">Next: ' + esc(dogAt(1).t) + ' ›</button></div></div></div>';
 }
 function endPage(title, sub){
   const total = STORIES.length, done = STORIES.filter(s => read[s.id]).length;
