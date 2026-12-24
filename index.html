@@ -465,7 +465,8 @@ try {
 const PREVIEW_UI = PREVIEW && !REHEARSAL;
 // The first time the app opens on or after launch day, everything from Dean's testing (reading history,
 // Read Later, ratings, notes, settings) is wiped once, so Joey starts fresh.
-if (!PREVIEW) { try { if (!localStorage.getItem("jf3-launched")) { Object.keys(localStorage).filter(k => k.indexOf("jf3-") === 0).forEach(k => localStorage.removeItem(k)); localStorage.setItem("jf3-launched", "1"); } } catch(e){} }
+// (launched2: a second wipe, after Dean's last test on Joey's iPad on Dec 24. Don't rename it again or Joey loses his history.)
+if (!PREVIEW) { try { if (!localStorage.getItem("jf3-launched2")) { Object.keys(localStorage).filter(k => k.indexOf("jf3-") === 0).forEach(k => localStorage.removeItem(k)); localStorage.setItem("jf3-launched2", "1"); } } catch(e){} }
 // Preview only: pretend it's another day, to see other jokes, phrases and dog themes.
 let DAY_SHIFT = 0; if (isoOf(new Date()) === "2026-12-24") DAY_SHIFT = 1; // Christmas Eve gets the Christmas edition
 else if (REHEARSAL) DAY_SHIFT = Math.round((new Date(XMAS + "T12:00:00") - new Date(isoOf(new Date()) + "T12:00:00")) / 864e5); else if (PREVIEW) { try { DAY_SHIFT = parseInt(localStorage.getItem("jf3-shift") || "0", 10) || 0; } catch(e){} }
