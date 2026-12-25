@@ -392,6 +392,40 @@ body.covermode #deck{top:0;bottom:0}
 #vid .vrow button,#vid .vrow a{border:0;border-radius:22px;padding:11px 20px;font:700 17px "Nunito Sans",sans-serif;text-decoration:none}
 #vid .vdone{background:var(--g);color:#fff}
 #vid .vyt{background:none;color:#ccc;border:1px solid #666 !important}
+/* ---------- landscape iPad ---------- (portrait and phones never see these rules) */
+@media (orientation:landscape) and (min-width:900px) and (min-height:560px){
+ /* Liz, Dean and Charles (and Miss Andy): photo on top, words in their own band underneath, so no face is ever covered */
+ .home.front .mgrid{grid-template-rows:minmax(0,43fr) minmax(0,57fr)!important}
+ .mt.fr,.mt.dean,.mt.tih,.mt.song{display:flex;flex-direction:column}
+ .mt.fr .lizbg,.mt.dean .lizbg,.mt.tih .lizbg,.mt.song .lizbg{position:static;flex:1 1 0;min-height:0;height:auto;width:100%}
+ .mt.fr .lizbg+.qt,.mt.dean .lizbg+.qt,.mt.tih .lizbg+.qt,.mt.song .lizbg+.qt{position:static;flex:none;padding:12px 14px 14px;gap:5px;text-shadow:none}
+ .mt.fr .lizbg+.qt{background:#1f3f8c}.mt.dean .lizbg+.qt{background:#6e4806}.mt.tih .lizbg+.qt{background:#3a2212}.mt.song .lizbg+.qt{background:#2c0b4d}
+ .mt.fr .qt small,.mt.dean .qt small,.mt.tih .qt small,.mt.song .qt small{font:700 20px/1 var(--cond);letter-spacing:.03em;white-space:nowrap}
+ .mt.fr .qt b,.mt.dean .qt b,.mt.song .qt b{font-size:22px;line-height:1.2;-webkit-line-clamp:2}
+ .mt.tih .qt b{font-size:19px;line-height:1.25;-webkit-line-clamp:3}
+ .mt.dean .qt em{-webkit-line-clamp:2}
+ .mt.fr .qt i,.mt.tih .qt i,.mt.dean .qt i,.mt.song .qt i{margin-top:2px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ .mt.song .lizbg{object-position:50% 0%}
+ /* Book Club: title on one line up top, book and countdown at the bottom, face clear in between */
+ .home.front .mt[data-go="book"] .tt{bottom:0;padding:14px 14px 12px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(rgba(0,0,0,.6),transparent 26%,transparent 58%,rgba(0,0,0,.8))}
+ .home.front .mt[data-go="book"] .tt b{font:700 27px/1.05 var(--cond);white-space:nowrap}
+ /* reading pages: photo beside the words instead of above them */
+ #article{max-width:1180px;padding-left:40px;padding-right:40px}
+ #article>*{max-width:720px;margin-left:auto;margin-right:auto}
+ #article>.frnav,#article>.duo{max-width:none}
+ #article>.duo{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;align-items:center;margin-top:22px;margin-bottom:26px}
+ .duo>.pbox{aspect-ratio:3/2;margin:0}
+ .duo h2{font-size:clamp(34px,3.6vw,46px)}
+ #article>.duo.side{align-items:start;grid-template-rows:auto 1fr;margin-top:0}
+ #article>.duo.side:first-child{margin-top:22px}
+ .duo.side>.pbox{grid-column:1;grid-row:1}.duo.side>.dnote{grid-column:1;grid-row:2;align-self:start;margin:18px 0 0}
+ .duo.side>.dcol{grid-column:2;grid-row:1/3}.duo.side.nopic>.dnote{grid-row:1}
+ .duo.side .frcard{text-align:left;padding:0}.duo.side .frcard h2{margin:8px 0}.duo.side .frcard h2.tihh{margin:12px 0}
+ .duo.side .qh{margin:18px 0 6px}.duo.side .body p{margin-bottom:.5em;line-height:1.45}.duo.side .hear{margin:8px 0 12px}
+ .duo.side .dnote.big.liz img{width:150px;height:150px}
+ #article .rv img{max-height:62vh;width:auto}
+}
+@media (orientation:landscape) and (min-width:900px) and (min-height:850px){.mt.fr .qt i,.mt.tih .qt i,.mt.dean .qt em{-webkit-line-clamp:4}}
 </style>
 </head>
 <body>
@@ -925,7 +959,7 @@ function homePages(){
   let k = 0; while (used < cap && extra[k]) { const s = extra[k++];
     cur.push('<button class="mt story" data-open="' + esc(s.id) + '">' + photo(s, s.s) + '<div class="tt"><b>' + esc(s.t) + '</b><small>' + esc(hash(s)) + '</small></div></button>'); used++; }
   pages.push(cur);
-  return [coverPage()].concat(pages.map(p => '<div class="home">' +
+  return [coverPage()].concat(pages.map((p, pi) => '<div class="home' + (pi ? "" : " front") + '">' +
     '<div class="mgrid" style="--cols:' + cols + ';grid-template-rows:repeat(' + rows + ',1fr)">' + p.join("") + '</div></div>'));
 }
 
@@ -1388,15 +1422,15 @@ function openReaderView(s){
   const rel = related(s, 2);
   const relHtml = rel.length ? '<div class="keep"><small>Keep reading</small>' + rel.map(r =>
     '<button class="rel" data-next="' + esc(r.id) + '"><div class="pbox">' + photo(r, r.s) + '</div><span><em style="color:var(--' + r.s + ')">' + esc(hash(r)) + '</em><b>' + esc(r.t) + '</b></span></button>').join("") + '</div>' : "";
-  $("#article").innerHTML = '<div class="pbox">' + photo(s, s.s) + '<span class="tag on-img">' + esc(hash(s)) + '</span></div>' + head + '<div class="rvwait">Getting the article ready…</div>';
+  $("#article").innerHTML = '<div class="duo">' + '<div class="pbox">' + photo(s, s.s) + '<span class="tag on-img">' + esc(hash(s)) + '</span></div>' + '<div class="dcol">' + head + '</div></div><div class="rvwait">Getting the article ready…</div>';
   setSaveBtn(); $("#rsave").style.visibility = "";
   $("#reader").classList.add("open", "rv-on"); $("#reader").scrollTop = 0;
   rvGet(s.url).then(j => {
     if (!rvOpen || rvOpen.s !== s) return; // he already moved on
     if (j.ok) {
       const hasPic = /<img/i.test(j.content.slice(0, 1500));
-      $("#article").innerHTML = (hasPic ? "" : '<div class="pbox">' + photo(s, s.s) + '<span class="tag on-img">' + esc(hash(s)) + '</span></div>') +
-        head + '<div class="rv">' + j.content + '</div>' + rvOriginal(s) + relHtml;
+      $("#article").innerHTML = (hasPic ? head : '<div class="duo">' + '<div class="pbox">' + photo(s, s.s) + '<span class="tag on-img">' + esc(hash(s)) + '</span></div>' + '<div class="dcol">' + head + '</div></div>') +
+        '<div class="rv">' + j.content + '</div>' + rvOriginal(s) + relHtml;
       // drop the article's own headline if it just repeats the one above
       const norm = t => (t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
       const h = $("#article .rv").querySelector("h1,h2,h3");
@@ -1406,8 +1440,8 @@ function openReaderView(s){
     } else {
       // could not get a clean copy: show the teaser and one big friendly button, never an error
       // the whole top of the page (photo, headline, teaser, button) opens the article
-      $("#article").innerHTML = '<a class="rvopen" href="' + esc(s.url) + '" target="_blank" rel="noopener"><div class="pbox">' + photo(s, s.s) + '<span class="tag on-img">' + esc(hash(s)) + '</span></div>' + head +
-        '<p class="dek">' + esc(s.d) + '</p><p class="rvfrom">This one opens on the ' + esc(s.src || "publisher") + ' website.</p></a>' + rvOriginal(s) + relHtml;
+      $("#article").innerHTML = '<a class="rvopen duo" href="' + esc(s.url) + '" target="_blank" rel="noopener"><div class="pbox">' + photo(s, s.s) + '<span class="tag on-img">' + esc(hash(s)) + '</span></div><div class="dcol">' + head +
+        '<p class="dek">' + esc(s.d) + '</p><p class="rvfrom">This one opens on the ' + esc(s.src || "publisher") + ' website.</p></div></a>' + rvOriginal(s) + relHtml;
     }
   });
 }
@@ -1478,11 +1512,11 @@ function openQuote(back = 0){
   current = null; rvOpen = null; $("#reader").classList.remove("rv-on");
   $("#rtitle").textContent = "French Phrase of the Day";
   $("#rsave").style.visibility = "hidden";
-  $("#article").innerHTML = frNav() + '<div class="pbox">' + photo(f, "french") + '</div>' +
-    '<div class="frcard"><small>French Phrase of the Day</small><h2>' + esc(f.p) + '</h2><p class="say">Say it: ' + esc(f.say) + '</p>' + hearBtn("p", "Hear it") + '<p class="mean">' + esc(f.m) + '</p></div>' +
+  $("#article").innerHTML = frNav() + '<div class="duo side"><div class="pbox">' + photo(f, "french") + '</div>' +
+    '<div class="dcol"><div class="frcard"><small>French Phrase of the Day</small><h2>' + esc(f.p) + '</h2><p class="say">Say it: ' + esc(f.say) + '</p>' + hearBtn("p", "Hear it") + '<p class="mean">' + esc(f.m) + '</p></div>' +
     '<div class="body"><h3 class="qh">Word for word</h3><p>' + esc(f.lit) + '</p><h3 class="qh">Try it</h3><p class="ex"><b>' + esc(f.ex) + '</b><br>' + esc(f.en) + '</p>' + hearBtn("ex", "Hear the sentence") +
-    '<h3 class="qh">When to use it</h3><p>' + esc(f.note) + '</p></div>' +
-    '<div class="dnote big liz"><img alt="Liz" src="' + lizPic() + '"><div class="dtx"><small>Le français avec Liz</small><p>' + esc(lizLine()) + '</p></div></div>';
+    '<h3 class="qh">When to use it</h3><p>' + esc(f.note) + '</p></div></div>' +
+    '<div class="dnote big liz"><img alt="Liz" src="' + lizPic() + '"><div class="dtx"><small>Le français avec Liz</small><p>' + esc(lizLine()) + '</p></div></div></div>';
   $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
 }
 function openTIH(){
@@ -1491,11 +1525,11 @@ function openTIH(){
   $("#rtitle").textContent = "Today in History";
   $("#rsave").style.visibility = "hidden";
   const paras = (t.extract || "").split(/\n+/).filter(Boolean);
-  $("#article").innerHTML = (t.img ? '<div class="pbox">' + photo({ img: t.img }, "misc") + '</div>' : "") +
-    '<div class="frcard"><small>' + esc(t.day) + ', ' + esc(tihYear(t)) + '</small><h2 class="tihh">' + esc(t.text) + '</h2>' + (t.event ? '<p class="mean">' + esc(t.event) + '</p>' : "") + '<p class="mean">' + esc(tihAgo(t)) + '</p></div>' +
+  $("#article").innerHTML = '<div class="duo side' + (t.img ? "" : " nopic") + '">' + (t.img ? '<div class="pbox">' + photo({ img: t.img }, "misc") + '</div>' : "") +
+    '<div class="dcol"><div class="frcard"><small>' + esc(t.day) + ', ' + esc(tihYear(t)) + '</small><h2 class="tihh">' + esc(t.text) + '</h2>' + (t.event ? '<p class="mean">' + esc(t.event) + '</p>' : "") + '<p class="mean">' + esc(tihAgo(t)) + '</p></div>' +
     (paras.length ? '<div class="body"><h3 class="qh">The backstory' + (t.title ? ': ' + esc(t.title) : "") + '</h3>' + paras.map(x => '<p>' + esc(x) + '</p>').join("") + '<p class="src">From Wikipedia</p></div>' : "") +
-    '<a class="deeper" href="' + esc(t.url) + '" target="_blank" rel="noopener"><b>Read the full story</b><span>On Wikipedia ›</span></a>' +
-    '<div class="dnote big liz"><img alt="Charles" src="' + charlesPic() + '"><div class="dtx"><small>A footnote from Charles</small><p>' + esc(charlesLine()) + '</p></div></div>';
+    '<a class="deeper" href="' + esc(t.url) + '" target="_blank" rel="noopener"><b>Read the full story</b><span>On Wikipedia ›</span></a></div>' +
+    '<div class="dnote big liz"><img alt="Charles" src="' + charlesPic() + '"><div class="dtx"><small>A footnote from Charles</small><p>' + esc(charlesLine()) + '</p></div></div></div>';
   $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
 }
 function closeStory(){
