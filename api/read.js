@@ -61,8 +61,17 @@ export function extract(html, url){
   // strip page furniture Readability sometimes keeps: forms, newsletter and promo boxes, "next article" blocks
   doc.querySelectorAll("form, nav, aside, iframe, [aria-label*='newsletter' i]").forEach(el => el.remove());
   const JUNK = /(^|[\s_-])(newsletter|subscribe|subscription|signup|sign-up|promo|promotion|related|recommend|more-stories|next-article|also-in|share|social|advert|ads?|sponsor|outbrain|taboola|paywall|comments?|jpass|banner)([\s_-]|$)/i;
+  // cookie notices are never the story
+  doc.querySelectorAll("[class*='cookie' i],[id*='cookie' i],[class*='gdpr' i],[id*='gdpr' i]").forEach(el => {
+    if (el !== doc.body && el !== doc.documentElement && (el.textContent || "").length < 3000) el.remove();
+  });
+  // some sites wrap the whole story in a block with a "junk" name: never drop a block holding much of the page's text
+  const paraText = root => [...root.querySelectorAll("p")].reduce((n, p) => n + (p.textContent || "").trim().length, 0);
+  const pageText = paraText(doc);
   doc.querySelectorAll("[class],[id]").forEach(el => {
-    if (el === doc.body || el.tagName === "ARTICLE" || el.tagName === "MAIN") return;
+    if (el === doc.body || el === doc.documentElement || el.tagName === "ARTICLE" || el.tagName === "MAIN") return;
+    if (!JUNK.test((el.getAttribute("class") || "") + " " + (el.getAttribute("id") || ""))) return;
+    if (pageText > 1500 && paraText(el) > pageText * 0.35) return;
     if (JUNK.test((el.getAttribute("class") || "") + " " + (el.getAttribute("id") || ""))) el.remove();
   });
   const art = new Readability(doc, { charThreshold: 400 }).parse();
