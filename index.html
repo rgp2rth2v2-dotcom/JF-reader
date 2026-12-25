@@ -354,6 +354,10 @@ body.covermode #deck{top:0;bottom:0}
 .mt.fr{background:#2b4fa3}.mt.cbait{background:#6a1fc2;background:radial-gradient(circle at 50% 50%,#9b3df0 0%,#5a14b0 70%)}.mt.cbait img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.mt.markt{background:#7a2c1e}.mt.markt .lizbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 10%}.mt.markt .qt{justify-content:flex-end;gap:6px;padding-bottom:52px;background:linear-gradient(180deg,rgba(122,44,30,0) 0%,rgba(122,44,30,0) 34%,rgba(122,44,30,.88) 52%,rgba(122,44,30,.97) 100%);text-shadow:0 1px 3px rgba(0,0,0,.5)}.mt.markt .qt b{font:700 clamp(18px,2.1vw,23px)/1.2 var(--sans);-webkit-line-clamp:3}.mt.markt .qt i{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-top:6px;font-style:normal;font-weight:700;color:#ffd2b8}@media (max-width:600px){.mt.markt .qt i{display:none}}.mt.dean{background:#8a5c08}.mt.dean .lizbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%}.mt.dean .qt{justify-content:flex-end;gap:6px;background:linear-gradient(180deg,rgba(110,72,6,0) 0%,rgba(110,72,6,0) 34%,rgba(110,72,6,.88) 52%,rgba(110,72,6,.97) 100%);text-shadow:0 1px 3px rgba(0,0,0,.5)}.mt.dean .qt b{font:700 clamp(19px,2.2vw,24px)/1.2 var(--sans);-webkit-line-clamp:2}.mt.dean .qt em{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.mt.dean .qt i{display:block;margin-top:6px;font-style:normal;font-weight:700;color:#ffe08a}.mt.tih{background:#4a2e1c}.mt.tih .lizbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 8%}.mt.tih .lizbg+.qt{justify-content:flex-end;gap:6px;background:linear-gradient(180deg,rgba(58,34,18,0) 0%,rgba(58,34,18,0) 30%,rgba(58,34,18,.9) 50%,rgba(58,34,18,.97) 100%);text-shadow:0 1px 3px rgba(0,0,0,.5)}.mt.tih .qt b{-webkit-line-clamp:4;font-size:clamp(17px,2vw,21px)}.mt.tih .qt i{display:block;margin-top:6px;font-style:normal;font-weight:700;color:#f2c879}.frcard h2.tihh{font:700 clamp(26px,4vw,36px)/1.25 var(--serif);max-width:780px;margin:12px auto}article .body p.src{font:700 17px var(--sans);color:var(--mute)}.mt.fr .lizbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%}.mt.fr .lizbg+.qt{justify-content:flex-end;gap:6px;background:linear-gradient(180deg,rgba(23,45,105,0) 0%,rgba(23,45,105,0) 34%,rgba(23,45,105,.88) 52%,rgba(23,45,105,.97) 100%);text-shadow:0 1px 3px rgba(0,0,0,.5)}.dnote.big.liz img{width:180px;height:180px;object-position:50% 25%}.mt.fr .qt i{display:block;margin-top:10px;font-style:normal;font-weight:700;color:#d9f28c}
 @media (max-width:600px){.mt.dean .qt em{display:none}}
 @media (max-width:600px){.mt.fr .qt i,.mt.tih .qt i{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}} /* phone tiles: long fun facts show in full when the tile is opened */
+.frnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px;font:700 21px/1 var(--sans)}
+.frnav button{min-height:52px;padding:0 6px;border:0;background:none;color:var(--gd);font:inherit;cursor:pointer}.frnav button:disabled{visibility:hidden}
+.hear{display:inline-flex;align-items:center;gap:10px;min-height:54px;margin:10px 0 16px;padding:0 28px;border:0;border-radius:27px;background:var(--g);color:var(--gink);font:700 21px/1 var(--sans);cursor:pointer}
+.hear svg{width:26px;height:26px;fill:currentColor}.hear.on{opacity:.65}
 .frcard{text-align:center;padding:22px 0 8px}.frcard small{font:800 17px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gd)}
 .frcard h2{font:800 clamp(34px,6vw,56px)/1.05 var(--cond);margin:10px 0}.frcard .say{color:var(--mute);margin:0 0 6px}.frcard .mean{font-size:21px;font-weight:700;margin:0}
 .ex b{font-family:var(--serif);font-size:20px}
@@ -751,7 +755,10 @@ function fitNotes(){
     if (over()) d.style.display = "none"; // still no room (small screen sideways): skip the note on this page
   });
 }
-const french = () => FRENCH.length ? FRENCH[((dayNum % FRENCH.length) + FRENCH.length) % FRENCH.length] : null;
+const french = (back = 0) => FRENCH.length ? FRENCH[(((dayNum - back) % FRENCH.length) + FRENCH.length) % FRENCH.length] : null;
+// Looking back at earlier phrases: stops at Joey's first phrase (Dec 25, 2026, which he also got on the evening of the 24th) and never goes far enough to reach upcoming ones.
+const frMaxBack = () => Math.max(0, Math.min(FRENCH.length - 1, dayNum - Date.UTC(2026, 11, 25) / 864e5));
+let frBack = 0;
 const LIZ_PICS = 3; // img/liz-1.jpg ... liz-N.jpg, one per day in rotation
 const lizPic = () => "img/liz-" + (((dayNum % LIZ_PICS) + LIZ_PICS) % LIZ_PICS + 1) + ".jpg";
 const DEAN_PICS = 1; // img/dean-1.jpg ... dean-N.jpg; 0 = no photo yet, tile shows the dog photo
@@ -1432,14 +1439,48 @@ function openStory(id){
   setSaveBtn(); $("#rsave").style.visibility = s.wiki ? "hidden" : "";
   $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
 }
-function openQuote(){
-  const f = french(); if (!f) return;
+// Spoken French: uses the device's own voices, so it's free and needs no audio files. Voice from France first, then other French.
+const canSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+const hearBtn = (k, label) => canSpeak ? '<button class="hear" type="button" data-hear="' + k + '" aria-label="' + label + ' in French"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>' + label + '</button>' : "";
+let utter = null;
+if (canSpeak) speechSynthesis.getVoices(); // some browsers load the list on first ask
+function frVoice(){
+  const novelty = /^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
+  const score = v => {
+    const l = v.lang.replace("_", "-").toLowerCase();
+    return (l === "fr-fr" ? 30 : 10) + (/premium|enhanced|natural/i.test(v.name + v.voiceURI) ? 5 : 0) + (v.localService ? 1 : 0) - (novelty.test(v.name) ? 8 : 0);
+  };
+  return speechSynthesis.getVoices().filter(v => /^fr\b/i.test(v.lang.replace("_", "-"))).sort((a, b) => score(b) - score(a))[0] || null;
+}
+function hush(){ utter = null; if (canSpeak) speechSynthesis.cancel(); }
+// Texting shorthand a voice would trip over: MDR is said letter by letter, and mat' has a sounded t.
+const spoken = t => t.replace(/\bmdr\b/gi, "ème dé erre").replace(/\bmat'/g, "matte");
+function sayIt(btn){
+  const f = french(frBack); if (!f || !canSpeak) return;
+  hush(); document.querySelectorAll(".hear.on").forEach(b => b.classList.remove("on"));
+  const u = utter = new SpeechSynthesisUtterance(spoken(btn.dataset.hear === "ex" ? f.ex : f.p)), v = frVoice();
+  if (v) u.voice = v;
+  u.lang = v ? v.lang.replace("_", "-") : "fr-FR"; u.rate = .85;
+  btn.classList.add("on");
+  u.onend = () => btn.classList.remove("on");
+  u.onerror = e => { btn.classList.remove("on"); if (e.error !== "canceled" && e.error !== "interrupted") toast("Couldn't play the French voice on this device."); };
+  speechSynthesis.speak(u);
+}
+function frNav(){
+  const d = new Date((dayNum - frBack) * 864e5);
+  const label = frBack === 0 ? "Today" : frBack === 1 ? "Yesterday" : d.toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" });
+  const b = (n, t, off) => '<button type="button" data-frday="' + n + '"' + (off ? " disabled" : "") + '>' + t + '</button>';
+  return '<div class="frnav">' + b(frBack + 1, "‹ Previous", frBack >= frMaxBack()) + '<b>' + label + '</b>' + b(frBack - 1, "Next ›", frBack === 0) + '</div>';
+}
+function openQuote(back = 0){
+  hush(); frBack = Math.max(0, Math.min(frMaxBack(), back));
+  const f = french(frBack); if (!f) return;
   current = null; rvOpen = null; $("#reader").classList.remove("rv-on");
   $("#rtitle").textContent = "French Phrase of the Day";
   $("#rsave").style.visibility = "hidden";
-  $("#article").innerHTML = '<div class="pbox">' + photo(f, "french") + '</div>' +
-    '<div class="frcard"><small>French Phrase of the Day</small><h2>' + esc(f.p) + '</h2><p class="say">Say it: ' + esc(f.say) + '</p><p class="mean">' + esc(f.m) + '</p></div>' +
-    '<div class="body"><h3 class="qh">Word for word</h3><p>' + esc(f.lit) + '</p><h3 class="qh">Try it</h3><p class="ex"><b>' + esc(f.ex) + '</b><br>' + esc(f.en) + '</p>' +
+  $("#article").innerHTML = frNav() + '<div class="pbox">' + photo(f, "french") + '</div>' +
+    '<div class="frcard"><small>French Phrase of the Day</small><h2>' + esc(f.p) + '</h2><p class="say">Say it: ' + esc(f.say) + '</p>' + hearBtn("p", "Hear it") + '<p class="mean">' + esc(f.m) + '</p></div>' +
+    '<div class="body"><h3 class="qh">Word for word</h3><p>' + esc(f.lit) + '</p><h3 class="qh">Try it</h3><p class="ex"><b>' + esc(f.ex) + '</b><br>' + esc(f.en) + '</p>' + hearBtn("ex", "Hear the sentence") +
     '<h3 class="qh">When to use it</h3><p>' + esc(f.note) + '</p></div>' +
     '<div class="dnote big liz"><img alt="Liz" src="' + lizPic() + '"><div class="dtx"><small>Le français avec Liz</small><p>' + esc(lizLine()) + '</p></div></div>';
   $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
@@ -1458,6 +1499,7 @@ function openTIH(){
   $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
 }
 function closeStory(){
+  hush();
   const r = rvOpen; rvOpen = null;
   $("#reader").classList.remove("open", "rv-on"); current = null; show();
   // ask for a rating after a real read in Reader View (same rule as coming back from Safari)
@@ -1466,6 +1508,8 @@ function closeStory(){
 $("#close").addEventListener("click", closeStory);
 $("#rsave").addEventListener("click", () => current && toggleSave(current.id));
 $("#article").addEventListener("click", e => {
+  const fd = e.target.closest("[data-frday]"); if (fd) { openQuote(+fd.dataset.frday); return; }
+  const h = e.target.closest("[data-hear]"); if (h) { sayIt(h); return; }
   if (rvOpen && e.target.closest(".rvopen,.deeper")) { rvOpen.mode = "web"; if (!fb[rvOpen.s.id]) pendingRate = { id: rvOpen.s.id, at: Date.now() }; return; }
   const ra = e.target.closest(".rv a[href]"); if (ra) { e.preventDefault(); if (/^https?:/.test(ra.href)) window.open(ra.href, "_blank", "noopener"); return; }
   const n = e.target.closest("[data-next]"); if (n) { openStory(n.dataset.next); return; }
