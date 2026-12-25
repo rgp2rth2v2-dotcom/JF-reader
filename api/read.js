@@ -50,13 +50,21 @@ export async function allowedDeanflip(url){
 
 const MIN_CHARS = 900; // shorter than this usually means a paywall, cookie wall or teaser page
 
-export function extract(html, url){
+const YT = /(?:youtube(?:-nocookie)?\.com\/embed\/|youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/;
+export function extract(html, url, video){
   const dom = new JSDOM(html, { url });
   const doc = dom.window.document;
   // lazy-loaded images: promote data-src style attributes so pictures survive
   doc.querySelectorAll("img").forEach(img => {
     const lazy = img.getAttribute("data-src") || img.getAttribute("data-lazy-src") || img.getAttribute("data-original");
     if (lazy && (!img.getAttribute("src") || img.getAttribute("src").startsWith("data:"))) img.setAttribute("src", lazy);
+  });
+  // DeanFlip plays an article's YouTube videos in the app: leave a marker where each one was
+  if (video) doc.querySelectorAll("iframe, lite-youtube[videoid]").forEach(el => {
+    const src = ["src", "data-src", "data-lazy-src", "data-litespeed-src"].map(a => el.getAttribute(a) || "").join(" ");
+    const id = el.getAttribute("videoid") || (YT.exec(src) || [])[1];
+    if (!/^[\w-]{11}$/.test(id || "")) return;
+    const p = doc.createElement("p"); p.textContent = "[[ytvideo:" + id + "]]"; el.replaceWith(p);
   });
   // strip page furniture Readability sometimes keeps: forms, newsletter and promo boxes, "next article" blocks
   doc.querySelectorAll("form, nav, aside, iframe, [aria-label*='newsletter' i]").forEach(el => el.remove());
@@ -94,7 +102,7 @@ export function extract(html, url){
     if (t.length < 220 && PROMPT.test(t)) el.remove();
   });
   clean.querySelectorAll("#x figure").forEach(f => { if (!f.querySelector("img") && !(f.textContent || "").trim()) f.remove(); });
-  return { ok: true, title: art.title || "", byline: art.byline || "", site: art.siteName || "", content: clean.getElementById("x").innerHTML };
+  return { ok: true, title: art.title || "", byline: art.byline || "", site: art.siteName || "", content: clean.getElementById("x").innerHTML.replace(/\[\[ytvideo:([\w-]{11})\]\]/g, '<a href="https://www.youtube.com/watch?v=$1">Watch the video</a>') };
 }
 
 export default async function handler(req, res){
@@ -108,7 +116,7 @@ export default async function handler(req, res){
       "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-US,en;q=0.9" } });
     clearTimeout(timer);
     if (!r.ok) { res.status(200).json({ ok: false, reason: "http-" + r.status }); return; }
-    const out = extract(await r.text(), r.url || url);
+    const out = extract(await r.text(), r.url || url, String(req.query.video || "") === "1");
     res.setHeader("Cache-Control", out.ok ? "public, s-maxage=86400, stale-while-revalidate=604800" : "public, s-maxage=3600");
     res.status(200).json(out);
   } catch (e) {
