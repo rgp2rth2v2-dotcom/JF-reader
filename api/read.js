@@ -1,8 +1,8 @@
 // JoeyFlip Reader View helper (runs on Vercel, not on GitHub Pages).
 // GET /api/read?url=<article url>
-// Fetches one article JoeyFlip links to, keeps only the story (Mozilla Readability),
+// Fetches one article JoeyFlip or DeanFlip links to, keeps only the story (Mozilla Readability),
 // cleans the HTML (DOMPurify) and returns it as JSON. Nothing is stored.
-// It only fetches URLs that appear in JoeyFlip's own data files, so it can't be used as an open proxy.
+// It only fetches URLs that appear in JoeyFlip's own data files or DeanFlip's published ones, so it can't be used as an open proxy.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { JSDOM } from "jsdom";
@@ -22,6 +22,29 @@ export function allowed(url){
   let u; try { u = new URL(url); } catch { return false; }
   if (u.protocol !== "https:") return false;
   const t = knownText();
+  return t.includes('"' + url + '"') || t.includes("'" + url + "'");
+}
+
+// DeanFlip (repo DF-reader) lives on GitHub Pages; read its live link lists so its weekly update never needs a redeploy here.
+const DEANFLIP = ["https://rgp2rth2v2-dotcom.github.io/DF-reader/data/links.js", "https://rgp2rth2v2-dotcom.github.io/DF-reader/daily.json"];
+const DF_FRESH = 10 * 60 * 1000;
+let df = { at: 0, text: "" };
+async function deanflipText(){
+  if (Date.now() - df.at < DF_FRESH) return df.text;
+  try {
+    const parts = await Promise.all(DEANFLIP.map(async u => {
+      const r = await fetch(u, { signal: AbortSignal.timeout(5000) });
+      if (!r.ok) throw new Error("http-" + r.status);
+      return r.text();
+    }));
+    df = { at: Date.now(), text: parts.join("\n") };
+  } catch {} // keep the last good copy and try again next time
+  return df.text;
+}
+export async function allowedDeanflip(url){
+  let u; try { u = new URL(url); } catch { return false; }
+  if (u.protocol !== "https:" || /["'\s\\]/.test(url)) return false;
+  const t = await deanflipText();
   return t.includes('"' + url + '"') || t.includes("'" + url + "'");
 }
 
@@ -68,7 +91,7 @@ export function extract(html, url){
 export default async function handler(req, res){
   res.setHeader("Access-Control-Allow-Origin", "*");
   const url = String((req.query && req.query.url) || "");
-  if (!allowed(url)) { res.status(403).json({ ok: false, reason: "not-a-joeyflip-link" }); return; }
+  if (!allowed(url) && !(await allowedDeanflip(url))) { res.status(403).json({ ok: false, reason: "not-a-known-link" }); return; }
   try {
     const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 12000);
     const r = await fetch(url, { signal: ctl.signal, redirect: "follow", headers: {
