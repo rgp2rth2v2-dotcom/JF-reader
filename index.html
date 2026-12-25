@@ -409,6 +409,10 @@ body.covermode #deck{top:0;bottom:0}
  /* Book Club: title on one line up top, book and countdown at the bottom, face clear in between */
  .home.front .mt[data-go="book"] .tt{bottom:0;padding:14px 14px 12px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(rgba(0,0,0,.6),transparent 26%,transparent 58%,rgba(0,0,0,.8))}
  .home.front .mt[data-go="book"] .tt b{font:700 27px/1.05 var(--cond);white-space:nowrap}
+ /* Etymology: picture starts lower and fades into night blue, so Joey's cartoon face sits clear of the title */
+ .mt[data-go="section:etymology"] .ph{background:#0a1c3f}.mt[data-go="section:etymology"] .glyph{display:none}
+ .mt[data-go="section:etymology"] .ph img.main{top:40px;height:calc(100% - 40px);object-position:50% 0%;-webkit-mask-image:linear-gradient(transparent,#000 26px);mask-image:linear-gradient(transparent,#000 26px)}
+ .mt[data-go="section:etymology"] .tt{background:none}
  /* reading pages: photo beside the words instead of above them */
  #article{max-width:1180px;padding-left:40px;padding-right:40px}
  #article>*{max-width:720px;margin-left:auto;margin-right:auto}
