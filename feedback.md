@@ -2,6 +2,14 @@
 
 The weekly update reads this file first and follows it.
 
+## 2026-12-29
+
+- Joey: Computers & Tech (key "tech") must be current news only. Nothing historical. He already reads a lot about tech: "I don't need info from last year."
+- Rule: a tech article qualifies only if it was published in the last 30 days AND is about something happening now. No history, anniversaries, retrospectives or profiles of past pioneers, even if newly published. It is a rolling 30 days, not the calendar year, so it still works in January.
+- Every tech entry needs a verified "date" (publish date, confirmed on the article page, never guessed). The app hides tech stories with no date or a date more than 30 days old. They stay in Joey's History and Read Later, so don't delete old tech entries that he may have opened or saved.
+- Vary the topics: software and programming, AI, chips, robotics, security, interface design, space tech, new research. Favor substance over product launches, deals, rumors and clickbait.
+- "Favor evergreen pieces" does not apply to tech. Other sections are unchanged, and history of technology still belongs in Inventions.
+
 ## 2026-12-18
 
 - Etymology: Joey likes very short pieces that quickly explain why we say one word or phrase (a few hundred words), not long essays or big lists. The Saturday Evening Post's "In a Word" column and Dictionary.com's single-word origin articles are the model.
