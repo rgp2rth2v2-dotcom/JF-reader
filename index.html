@@ -31,7 +31,7 @@ COLOUR and TYPE: white ground, bright mustard-leaning pea green accent, condense
 LAYOUT: top bar, flip deck, bottom bar; menu slides in from the right; stories open full screen.
 */
 :root{color-scheme:light dark;
---g:#94c11a;--gd:#6f9410;--gink:#152006;
+--g:#94c11a;--gd:#6f9410;--gink:#152006;--no:light-dark(#b4452f,#ea7a63);
 --bg:light-dark(#ffffff,#121212);--ink:light-dark(#1b1b1b,#efefef);--mute:light-dark(#6d6d6d,#a3a3a3);
 --line:light-dark(#e3e3e3,#2c2c2c);--soft:light-dark(#f2f2f2,#1e1e1e);--panel:light-dark(#f4f4f4,#1a1a1a);
 --etymology:#6a48c9;--inventions:#d9581c;--tech:#0e8577;--music:#a3264b;--scifi:#3b36a6;--philosophy:#4b5563;--jewish:#1f5fbf;--art:#b4452f;--repair:#8a6420;--dogs:#c88a12;--french:#2b4fa3;--book:#8a5a2b;--misc:#5b5b5b;--wiki:#3d3d3d;
@@ -310,18 +310,42 @@ article .body p{font:400 var(--rs)/1.65 var(--serif);margin:0 0 1.05em}
 #rate .sh{background:var(--bg);color:var(--ink);width:min(640px,100%);max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.2)}
 #rate h3{font:700 22px/1.2 "Barlow Semi Condensed",sans-serif;margin:0 0 4px}
 #rate .sub{color:var(--mute);font-size:17px;margin:0 0 16px}
-#rate .rb{display:flex;gap:8px;margin-bottom:14px}
-#rate .rb button,#rate .chips button{flex:1;border:1.5px solid var(--g);background:none;color:var(--ink);border-radius:10px;padding:12px 6px;font:600 17px "Nunito Sans",sans-serif}
-#rate .rb button[aria-pressed=true],#rate .chips button[aria-pressed=true]{background:var(--g);color:#fff}
 #rate .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-#rate .chips button{flex:0 0 auto;padding:7px 12px;font-size:17px;border-width:1px;border-radius:20px}
+#rate .chips button{flex:0 0 auto;border:1px solid var(--g);background:none;color:var(--ink);border-radius:20px;padding:7px 12px;font:600 17px "Nunito Sans",sans-serif}
+#rate .chips button[aria-pressed=true]{background:var(--g);color:#fff}
 #rate textarea{width:100%;box-sizing:border-box;min-height:96px;border:1px solid var(--line,#ccc);border-radius:10px;padding:12px;font:17px/1.4 "Nunito Sans",sans-serif;background:var(--bg);color:var(--ink)}
 #rate .act{display:flex;gap:10px;margin-top:14px}
 #rate .act button{flex:1;border:0;border-radius:10px;padding:14px;font:700 17px "Nunito Sans",sans-serif;background:var(--soft);color:var(--ink)}
 #rate .act button.pri{background:var(--g);color:#fff}
 #rate .note{font-size:17px;color:var(--mute);margin:10px 0 0}
-.ratebtn{border:1px solid var(--line,#ccc);background:none;color:var(--mute);border-radius:14px;padding:3px 10px;font:600 17px "Nunito Sans",sans-serif;margin-right:6px}
-.ratebtn.done{border-color:var(--g);color:var(--g)}
+/* small thumb on the cards of articles he has rated: a label, not a button */
+.rated{flex:none;display:inline-flex;align-items:center;margin-right:6px;color:var(--gd)}
+.rated.dn{color:var(--no)}
+.rated svg{height:24px;width:auto}
+.hero .rated{color:var(--g)}.hero .rated.dn{color:#ff9a85}
+article .rated{display:none} /* the big thumbs already show it there */
+/* thumbs: rate while reading. Outside #reader because its transform would trap position:fixed; above it (20), below #rate (30) and #linkbox (42) */
+#thumbs{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));z-index:25;display:none;flex-direction:column;gap:14px;transition:opacity .25s}
+body.rating #thumbs{display:flex}
+#thumbs.moving{opacity:.65}
+#thumbs button{width:68px;height:68px;display:grid;place-items:center;border-radius:20px;border:2px solid var(--line);background:var(--bg);color:var(--ink);box-shadow:0 3px 14px rgba(0,0,0,.2);touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#thumbs svg{height:34px;width:auto;pointer-events:none}
+#thumbs button.two svg{height:29px}
+#thumbs button.one{border:3px solid var(--g);color:var(--gd)}
+#thumbs button.two{border-color:var(--g);background:var(--g);color:var(--gink)}
+#thumbs .dn.one{border-color:var(--no);color:var(--no)}
+#thumbs .dn.two{border-color:#b4452f;background:#b4452f;color:#fff}
+.thumb path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.thumb.full path{fill:currentColor}
+/* keep a clear strip beside the words for the thumbs */
+@media (min-width:641px){body.rating #article{padding-left:max(5vw,92px);padding-right:calc(max(5vw,92px) + env(safe-area-inset-right))}}
+/* phones have no room beside the words, so the article stops above a slim bar that holds the thumbs */
+@media (max-width:640px){
+ #thumbs{left:0;right:0;bottom:0;flex-direction:row;justify-content:flex-end;padding:8px calc(16px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) 16px;background:var(--bg);border-top:1px solid var(--line)}
+ #thumbs.moving{opacity:1}#thumbs.moving button{opacity:.65}
+ #thumbs button{width:76px;height:56px;box-shadow:none;transition:opacity .25s}#thumbs svg{height:30px}
+ body.rating #reader{bottom:calc(73px + env(safe-area-inset-bottom))}
+}
 #toast{position:fixed;left:50%;width:max-content;max-width:92vw;box-sizing:border-box;text-align:center;bottom:70px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font:600 17px "Nunito Sans",sans-serif;z-index:40;opacity:0;transition:opacity .3s;pointer-events:none}
 #toast.on{opacity:1}
 .cover{position:absolute;inset:0;overflow:hidden;background:#111;color:#fff;cursor:pointer}
@@ -429,7 +453,7 @@ body.covermode #deck{top:0;bottom:0}
  .mt[data-go="section:etymology"] .ph img.main{top:40px;height:calc(100% - 40px);object-position:50% 0%;-webkit-mask-image:linear-gradient(transparent,#000 26px);mask-image:linear-gradient(transparent,#000 26px)}
  .mt[data-go="section:etymology"] .tt{background:none}
  /* reading pages: photo beside the words instead of above them */
- #article{max-width:1180px;padding-left:40px;padding-right:40px}
+ #article,body.rating #article{max-width:1180px;padding-left:40px;padding-right:40px}
  #article>*{max-width:720px;margin-left:auto;margin-right:auto}
  #article>.frnav,#article>.duo{max-width:none}
  #article>.duo{display:grid;grid-template-columns:1fr 1fr;column-gap:36px;align-items:center;margin-top:22px;margin-bottom:26px}
@@ -472,10 +496,11 @@ body.covermode #deck{top:0;bottom:0}
   <p class="wsign">Love, Dean</p>
   <button id="wgo">Start reading</button>
 </div><div id="bartpop" role="dialog" aria-label="Bart"><img src="img/bart-5.jpg" alt="Bart"><button>Close</button></div></div>
-<div id="reader" role="dialog" aria-modal="true" aria-label="Story">
+<div id="reader" role="dialog" aria-modal="true" aria-label="Story" aria-owns="thumbs">
   <div class="rbar"><div><button class="ib" id="close" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div><div style="text-align:center"><h1 id="rtitle"></h1><div class="rvseg" id="rseg" role="group" aria-label="View"><button data-m="web">Web</button><button data-m="reader" class="on">Reader View</button></div></div><div class="r"><button class="shr" id="rshare" aria-label="Share this article" hidden></button><button class="ib" id="rsave" aria-label="Save to Read Later"></button></div></div>
   <article id="article"></article>
 </div>
+<div id="thumbs" role="group" aria-label="Rate this article"><button type="button" class="up" data-thumb="1"></button><button type="button" class="dn" data-thumb="-1"></button></div>
 <div id="linkbox"></div>
 <script src="data/links.js"></script>
 <script src="data/art.js"></script>
@@ -536,7 +561,7 @@ let STORIES = (window.STORIES || []).map(norm); // every story ever published: H
 const TECH_DAYS = 30;
 const daysOld = d => Math.round((new Date(TODAY_ISO + "T12:00:00") - new Date(d + "T12:00:00")) / 864e5);
 const isCurrent = s => { if (s.s !== "tech") return true; const n = s.date ? daysOld(s.date) : NaN; return n >= -1 && n <= TECH_DAYS; }; // -1: published "tomorrow" in another time zone
-const suggested = () => STORIES.filter(isCurrent); // use this, not STORIES, anywhere the app picks or lists stories to read
+const suggested = () => STORIES.filter(s => isCurrent(s) && !PREF.hidden.has(s.id)); // use this, not STORIES, anywhere the app picks or lists stories to read
 const inSection = k => { const l = suggested().filter(s => s.s === k); return k === "tech" ? l.sort((a, b) => b.date.localeCompare(a.date)) : l; };
 const FRENCH = window.FRENCH || [];
 const CLICKBAIT = window.CLICKBAIT || [];
@@ -567,11 +592,13 @@ const store = {
   set(k, v){ try { localStorage.setItem("jf3-" + k, JSON.stringify(v)); } catch(e){} }
 };
 let read = store.get("read", {}), saved = store.get("saved", {}), quiz = store.get("quiz", {});
-let fb = store.get("fb", {}), fbNote = store.get("fbnote", ""), fbSent = store.get("fbsent", 0), pendingRate = null;
-const RLAB = { 3: "Loved it", 2: "Fine", 1: "Not for me" };
-const RTAGS = { 3: ["More like this", "Great writing", "Learned something", "Love this source"],
-  2: ["Too long", "Already knew this", "Just OK topic"],
-  1: ["Boring topic", "Too long", "Paywall", "Too sad", "Already knew this", "Too similar to others", "Didn't load"] };
+let fb = store.get("fb", {}), fbNote = store.get("fbnote", ""), fbSent = store.get("fbsent", 0);
+// Ratings: fb[id].v is 2 loved, 1 liked, -1 disliked, -2 hated, 0 none. Not rated always means neutral, never negative.
+const RLAB = { 2: "Loved", 1: "Liked", "-1": "Disliked", "-2": "Hated" };
+// The old pop-up saved r (3 loved it, 2 fine, 1 not for me). Convert once, keeping tags, notes and dates.
+{ let changed = false;
+  Object.values(fb).forEach(f => { if (!("r" in f)) return; if (!("v" in f)) f.v = { 3: 2, 1: -1 }[f.r] || 0; delete f.r; changed = true; });
+  if (changed) store.set("fb", fb); }
 let prefs = Object.assign({ flip: "book", size: "m" }, store.get("prefs", {}));
 if (prefs.flip === "auto") prefs.flip = "book";
 const now = new Date(Date.now() + DAY_SHIFT * 864e5);
@@ -582,6 +609,35 @@ const webOnly = s => !!(window.WEB_ONLY && WEB_ONLY.has(s.id));
 const inAppFirst = list => list.filter(s => !webOnly(s)).concat(list.filter(webOnly));
 const dayKey = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
 const dayNum = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
+// ---------- what his ratings change ----------
+// Each rating nudges its section and its source. The caps keep it gentle: the best-loved story is only twice as
+// likely as a neutral one to come up in the mixed feeds, the least-loved half as likely.
+// PREF is a snapshot, updated only when the app loads, on refresh or on a new day, so rating never reshuffles the pages under him.
+const NUDGE = { 2: .4, 1: .15, "-1": -.15, "-2": -.4 };
+const srcKey = s => (s.src || "").toLowerCase().replace(/^the /, "").replace(/ magazine$/, ""); // "Smithsonian" and "Smithsonian Magazine" are one source
+const clamp = (x, m) => Math.max(-m, Math.min(m, x));
+const isHated = s => !!fb[s.id] && fb[s.id].v === -2;
+let PREF = { day: "", sec: {}, src: {}, hated: new Set(), hidden: new Set() };
+function updatePrefs(){
+  const P = { day: isoOf(new Date()), sec: {}, src: {}, hated: new Set(), hidden: new Set() };
+  STORIES.forEach(s => { const n = NUDGE[(fb[s.id] || {}).v]; if (!n) return;
+    P.sec[s.s] = (P.sec[s.s] || 0) + n;
+    const k = srcKey(s); if (k) P.src[k] = (P.src[k] || 0) + n;
+    if (isHated(s)) { P.hated.add(s.id); P.hidden.add(s.id); } });
+  // hating everything in a section never empties it: the one he rated longest ago stays
+  Object.keys(SECTIONS).forEach(k => { const l = STORIES.filter(s => s.s === k && isCurrent(s));
+    if (l.length && l.every(s => P.hidden.has(s.id))) P.hidden.delete(l.sort((a, b) => webOnly(a) - webOnly(b) || fb[a.id].ts - fb[b.id].ts)[0].id); });
+  PREF = P;
+}
+const liking = s => clamp(clamp(PREF.sec[s.s] || 0, .7) + clamp(PREF.src[srcKey(s)] || 0, .7), 1); // -1 to 1, 0 is neutral
+// The daily shuffle, weighted by his ratings. With no ratings the order is exactly the plain shuffle.
+function mix(list, seed){
+  const ok = list.filter(s => !PREF.hated.has(s.id)), a = seeded(ok.length ? ok : list, seed);
+  return a.map((s, i) => ({ s, k: -Math.log(1 - (i + .5) / a.length) / Math.pow(2, liking(s)) })).sort((x, y) => x.k - y.k).map(x => x.s);
+}
+// Variety: after two stories from one section, the rest of that section waits at the back.
+function spread(list){ const n = {}, late = []; return list.filter(s => (n[s.s] = (n[s.s] || 0) + 1) <= 2 || (late.push(s), false)).concat(late); }
+updatePrefs();
 let route = { name: "home" }, page = 0, searchQ = "", dogOffset = 0;
 const stack = [];
 
@@ -596,6 +652,10 @@ const I = {
   plus:'<svg class="i" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg>',
   share:'<svg class="i" viewBox="0 0 24 24"><path d="M12 15V3M8 6.5L12 2.5l4 4M8 10H5.5v11h13V10H16"/></svg>',
   check:'<svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  thumb(up, two, full){ // one thumb, or two side by side
+    const d = '<path d="M7.5 10.5v9.5H3.5v-9.5zM7.5 10.5l4-7.5c1.4 0 2.3 1 2.3 2.4V9h4.9a2 2 0 0 1 2 2.3l-1.1 6.9a2.1 2.1 0 0 1-2.1 1.8h-10"/>';
+    return '<svg class="thumb' + (full ? " full" : "") + '" viewBox="' + (two ? "2 0 41 24" : "0 0 24 24") + '" aria-hidden="true"><g' + (up ? "" : ' transform="matrix(1 0 0 -1 0 23)"') + '>' + d + (two ? '<g transform="translate(20.5 0)">' + d + '</g>' : "") + '</g></svg>';
+  },
   play:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'
 };
 // Logo: a solid green square with the letters cut out in white blocks, like Flipboard's F.
@@ -641,7 +701,7 @@ function cover(key){
   const fc = FIXED_COVERS[key];
   if (fc) return { img: Array.isArray(fc) ? fc[((dayNum % fc.length) + fc.length) % fc.length] : fc };
   // a different photo every day: the section's own article photos plus a few stock covers, rotated by date
-  const own = suggested().filter(s => key === "today" || s.s === key).map(s => s.wi || s.w);
+  const own = STORIES.filter(isCurrent).filter(s => key === "today" || s.s === key).map(s => s.wi || s.w);
   const list = [...new Set(own.concat(COVERS[key] || []))].filter(x => x && IMG[x]);
   if (!list.length) return null;
   const off = [...key].reduce((a, c) => a + c.charCodeAt(0), 0); // so sections don't all step together
@@ -721,10 +781,14 @@ function photo(o, key){
   return '<div class="ph" style="--c:' + c + '"><div class="glyph" aria-hidden="true">' + esc(g) + '</div>' +
     (src ? '<img alt="" class="main" src="' + esc(src) + '" onload="jfFit(this)" onerror="this.remove()">' : "") + '</div>';
 }
+function ratedIcon(s){
+  const v = (fb[s.id] || {}).v; if (!v) return "";
+  return '<span class="rated' + (v < 0 ? " dn" : "") + '" role="img" aria-label="' + RLAB[v] + '">' + I.thumb(v > 0, Math.abs(v) === 2, true) + '</span>';
+}
 function att(s, light){
   return '<div class="att"><span class="a" style="background:var(--' + s.s + ')">' + esc(secOf(s).g.slice(0, 2)) + '</span>' +
     '<span><b>' + esc(s.src || APP) + '</b> in <span class="u">' + esc(secOf(s).n) + '</span><br><span class="m">' + [s.date ? esc(new Date(s.date + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })) : "", esc(mins(s)), read[s.id] ? '<span class="readmark">READ</span>' : ""].filter(Boolean).join(" · ") + '</span></span>' +
-    (read[s.id] && !s.wiki ? '<button class="ratebtn' + (fb[s.id] ? ' done' : '') + '" data-rate="' + esc(s.id) + '">' + (fb[s.id] ? RLAB[fb[s.id].r] : 'Rate') + '</button>' : "") +
+    ratedIcon(s) +
     (s.wiki ? "" : '<button class="plus' + (saved[s.id] ? " on" : "") + '" data-save="' + esc(s.id) + '" aria-label="Save to Read Later">' + (saved[s.id] ? I.check : I.plus) + '</button>') + '</div>';
 }
 const excerpt = s => '<p class="exc"><span class="bolt">⚡</span> <b>' + esc(secOf(s).n) + '</b> · ' + esc(s.d || s.p[0] || "") + '</p>';
@@ -756,7 +820,7 @@ function pickLine(k, n, seen){
 }
 // Art with Mark: classics and modern alternate; unread first. Mark's notes always sit on the first four.
 function artOrder(){
-  const list = STORIES.filter(s => s.s === "art");
+  const list = inSection("art");
   const rot = a => a.length ? a.slice(dayNum % a.length).concat(a.slice(0, dayNum % a.length)) : a;
   const m = rot(list.filter(s => s.e === "m")), c = rot(list.filter(s => s.e !== "m"));
   const [a1, a2] = dayNum % 2 ? [m, c] : [c, m]; const out = [];
@@ -765,7 +829,7 @@ function artOrder(){
 }
 // The Repair Shop: rotates daily so a different story leads; unread first. Eric's notes sit on the first three.
 function repairOrder(){
-  const a = STORIES.filter(s => s.s === "repair"), n = a.length ? ((dayNum % a.length) + a.length) % a.length : 0;
+  const a = inSection("repair"), n = a.length ? ((dayNum % a.length) + a.length) % a.length : 0;
   const out = a.slice(n).concat(a.slice(0, n));
   return inAppFirst(out.filter(s => !old(s))).concat(out.filter(s => old(s)));
 }
@@ -773,7 +837,7 @@ function assignNotes(){
   NOTES = {}; const used = {}, seen = new Set();
   if (JOKES.eric) repairOrder().slice(0, 3).forEach(s => { const note = pickLine("eric", used.eric || 0, seen); used.eric = (used.eric || 0) + 1; if (note) NOTES[s.id] = note; });
   if (JOKES.mark) artOrder().slice(0, 4).forEach(s => { const note = pickLine("mark", used.mark || 0, seen); used.mark = (used.mark || 0) + 1; if (note) NOTES[s.id] = note; });
-  const order = seeded(STORIES, dayKey + "notes").filter(isCurrent);
+  const order = seeded(STORIES, dayKey + "notes").filter(s => isCurrent(s) && !PREF.hidden.has(s.id));
   order.forEach(s => {
     if (NOTES[s.id]) return;
     const text = " " + (s.t + " " + (s.d || "")).toLowerCase() + " ";
@@ -930,7 +994,7 @@ function homeTiles(){
   tiles.push({ w: 1, html: '<button class="mt" data-go="saved">' + (sv[0] ? photo(sv[0], sv[0].s) : photo({ img: "img/xmas-later.jpg" })) + '<div class="tt"><b>Read Later</b><small>' + sv.length + ' saved</small></div></button>' });
   const hist = STORIES.filter(s => read[s.id]);
   tiles.push({ w: 1, html: '<button class="mt" data-go="history">' + (hist[0] ? photo(hist[0], hist[0].s) : photo({ img: "img/xmas-history.jpg" })) + '<div class="tt"><b>History</b><small>' + hist.length + ' read</small></div></button>' });
-  const sur = seeded(suggested().filter(s => !old(s) && !webOnly(s)), dayKey + "sur")[0] || suggested()[0];
+  const sur = mix(suggested().filter(s => !old(s) && !webOnly(s)), dayKey + "sur")[0] || suggested()[0];
   tiles.push({ w: 1, html: '<button class="mt" data-open="' + esc(sur.id) + '">' + (TODAY_ISO < "2027-01-01" || !IMG[sur.wi || sur.w] ? photo({ img: "img/xmas-surprise.jpg" }) : photo(sur, sur.s)) + '<div class="tt"><b>Surprise Me</b><small>A random story</small></div></button>' });
   return tiles;
 }
@@ -939,7 +1003,7 @@ function coverPage(){
   const pool = suggested().filter(s => s.url && !old(s) && !webOnly(s));
   const withPic = pool.filter(s => IMG[s.wi || s.w]);
   const pickFrom = withPic.length ? withPic : pool.length ? pool : suggested();
-  const s = pickFrom[Math.floor((coverSeed / 1000) % pickFrom.length)];
+  const s = mix(pickFrom, "cover" + coverSeed)[0];
   const host = s.url ? new URL(s.url).hostname.replace(/^www\./, "") : "";
   const plus = [...new Set(seeded(pool, dayKey + "plus").map(x => x.src).filter(x => x && x !== s.src))].slice(0, 4);
   return '<div class="cover" data-open="' + esc(s.id) + '" role="button" tabindex="0">' + photo(s, s.s) +
@@ -983,7 +1047,7 @@ function homePages(){
   const pages = []; let cur = [], used = 0;
   tiles.forEach(t => { const w = Math.min(t.w, cols); if (used + w > cap) { pages.push(cur); cur = []; used = 0; } cur.push(t.html); used += w; });
   // fill the last page with unread stories, the way Flipboard fills a grid
-  const extra = inAppFirst(seeded(suggested().filter(s => !old(s)), dayKey + "fill"));
+  const extra = inAppFirst(spread(mix(suggested().filter(s => !old(s)), dayKey + "fill")));
   let k = 0; while (used < cap && extra[k]) { const s = extra[k++];
     cur.push('<button class="mt story" data-open="' + esc(s.id) + '">' + photo(s, s.s) + '<div class="tt"><b>' + esc(s.t) + '</b><small>' + esc(hash(s)) + '</small></div></button>'); used++; }
   pages.push(cur);
@@ -1035,8 +1099,8 @@ function endPage(title, sub){
 }
 function todays(){
   const picks = [];
-  Object.keys(SECTIONS).forEach(k => { const pool = seeded(inSection(k), dayKey + k); const p = pool.find(s => !old(s) && !webOnly(s)) || pool.find(s => !old(s)) || pool[0]; if (p) picks.push(p); });
-  const extra = seeded(suggested().filter(s => !old(s) && !webOnly(s) && !picks.includes(s)), dayKey + "x")[0];
+  Object.keys(SECTIONS).forEach(k => { const pool = mix(inSection(k), dayKey + k); const p = pool.find(s => !old(s) && !webOnly(s)) || pool.find(s => !old(s)) || pool[0]; if (p) picks.push(p); });
+  const extra = mix(suggested().filter(s => !old(s) && !webOnly(s) && !picks.includes(s)), dayKey + "x")[0];
   if (extra) picks.push(extra);
   return seeded(picks, dayKey);
 }
@@ -1045,7 +1109,7 @@ function routeInfo(){
   if (r.name === "home") return { title: APP, pages: homePages() };
   if (r.name === "today") {
     const t = todays(), ids = new Set(t.map(s => s.id));
-    const more = seeded(suggested().filter(s => !ids.has(s.id) && !old(s) && !webOnly(s)), dayKey + "more").slice(0, 7);
+    const more = spread(mix(suggested().filter(s => !ids.has(s.id) && !old(s) && !webOnly(s)), dayKey + "more")).slice(0, 7);
     return { title: "Today's Edition", pages: storyPages(t.concat(more)).concat([endPage("That's today's edition")]) };
   }
   if (r.name === "section") {
@@ -1078,7 +1142,7 @@ function routeInfo(){
   if (r.name === "search") {
     const q = r.q.toLowerCase();
     const words = q.split(/\s+/).filter(Boolean);
-    const list = suggested().filter(s => { const hay = (s.t + " " + s.d + " " + (s.src || "") + " " + (s.by || "") + " " + s.p.join(" ") + " " + secOf(s).n).toLowerCase(); return words.every(w => hay.includes(w)); });
+    const list = STORIES.filter(isCurrent).filter(s => { const hay = (s.t + " " + s.d + " " + (s.src || "") + " " + (s.by || "") + " " + s.p.join(" ") + " " + secOf(s).n).toLowerCase(); return words.every(w => hay.includes(w)); });
     const wk = WIKI[q];
     if (!wk) searchWiki(q);
     const all = list.concat(wk || []);
@@ -1223,15 +1287,13 @@ function act(a){
   else if (a === "tih") openTIH();
   else if (a === "feedback") openFeedback();
   else if (a === "search") { stack.length = 0; route = { name: "home" }; page = 0; show(); setTimeout(() => $("#q") && $("#q").focus(), 50); }
-  else if (a === "refresh") { const b = document.querySelector(".spin"); if (b) { b.classList.remove("go"); void b.offsetWidth; b.classList.add("go"); } loadImages(true); loadDaily(); setTimeout(show, 650); }
+  else if (a === "refresh") { const b = document.querySelector(".spin"); if (b) { b.classList.remove("go"); void b.offsetWidth; b.classList.add("go"); } newPrefs(); loadImages(true); loadDaily(); setTimeout(show, 650); }
 }
 function handleClick(e){
   const jk = e.target.closest("[data-joke]");
   if (jk) { e.stopPropagation(); openJoke(jk.dataset.joke); return true; }
-  const rt = e.target.closest("[data-rate]");
-  if (rt) { e.stopPropagation(); openRate(rt.dataset.rate); return true; }
   const sv = e.target.closest("[data-save]");
-  if (sv) { e.stopPropagation(); const id = sv.dataset.save, was = saved[id]; toggleSave(id); if (was && read[id] && !fb[id]) openRate(id, "Done with this one?"); return true; }
+  if (sv) { e.stopPropagation(); toggleSave(sv.dataset.save); return true; }
   const a = e.target.closest("[data-act]"); if (a) { act(a.dataset.act); return true; }
   const g = e.target.closest("[data-go]");
   if (g) { const [n, id] = g.dataset.go.split(":"); navigate(id ? { name: n, id } : { name: n }); return true; }
@@ -1264,46 +1326,44 @@ function toggleSave(id){
 // ---------- ratings and feedback ----------
 function toast(msg){ const el = $("#toast"); el.textContent = msg; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2600); }
 function closeRate(){ $("#rate").classList.remove("on"); if (!flipping) show(); }
-function openRate(id, heading){
-  const s = STORIES.find(x => x.id === id); if (!s) return;
-  const f = Object.assign({ r: 0, tags: [], note: "" }, fb[id] || {});
-  const draw = () => {
-    $("#ratesh").innerHTML = '<h3>' + esc(heading || "How was it?") + '</h3><p class="sub">' + esc(s.t) + ' · ' + esc(s.src || "") + '</p>' +
-      '<div class="rb">' + [3, 2, 1].map(r => '<button data-r="' + r + '" aria-pressed="' + (f.r === r) + '">' + RLAB[r] + '</button>').join("") + '</div>' +
-      (f.r ? '<div class="chips">' + RTAGS[f.r].map(g => '<button data-tag="' + esc(g) + '" aria-pressed="' + f.tags.includes(g) + '">' + esc(g) + '</button>').join("") + '</div>' : "") +
-      '<textarea id="rnote" placeholder="Anything else? Why you liked it or didn\'t, what you\'d want more or less of...">' + esc(f.note) + '</textarea>' +
-      '<div class="act"><button data-x="skip">Skip</button><button class="pri" data-x="save">Save</button></div>';
-  };
-  draw();
-  $("#ratesh").onclick = e => {
-    const b = e.target.closest("button"); if (!b) return;
-    f.note = $("#rnote").value;
-    if (b.dataset.r) { const r = +b.dataset.r; if (r !== f.r) f.tags = []; f.r = r; draw(); }
-    else if (b.dataset.tag) { const g = b.dataset.tag; f.tags = f.tags.includes(g) ? f.tags.filter(x => x !== g) : f.tags.concat(g); draw(); }
-    else if (b.dataset.x === "skip") closeRate();
-    else if (b.dataset.x === "save") {
-      if (!f.r && !f.note.trim()) { closeRate(); return; }
-      fb[id] = { r: f.r, tags: f.tags, note: f.note.trim(), ts: Date.now() }; store.set("fb", fb); closeRate(); toast("Thanks, saved");
-    }
-  };
-  $("#rate").classList.add("on");
-}
 $("#rate").addEventListener("click", e => { if (e.target.id === "rate") closeRate(); });
-// ask for a rating when he comes back from an article (skip if he was gone under 20 seconds)
-function backFromArticle(){
-  if (sharing || !pendingRate || document.visibilityState !== "visible") return;
-  const p = pendingRate; pendingRate = null;
-  if (Date.now() - p.at > 20000 && !fb[p.id]) setTimeout(() => openRate(p.id), 350);
+// Thumbs beside the open article. Up: like, love, clear. Down: dislike, hate, clear. The other thumb switches over.
+// Nothing here ever asks him to rate, and nothing pops up when he does (feedback.md, 2026-12-30).
+const canRate = s => !!s && !s.wiki && STORIES.includes(s);
+function setThumbs(){
+  const on = canRate(current); document.body.classList.toggle("rating", on); if (!on) return;
+  const v = (fb[current.id] || {}).v || 0, now = v ? RLAB[v] : "Not rated";
+  $("#thumbs").querySelectorAll("button").forEach(b => {
+    const d = +b.dataset.thumb, n = v * d > 0 ? Math.abs(v) : 0; // 0, 1 or 2 thumbs on this button
+    b.classList.toggle("one", n === 1); b.classList.toggle("two", n === 2);
+    b.innerHTML = I.thumb(d > 0, n === 2, n > 0);
+    b.setAttribute("aria-pressed", n > 0);
+    b.setAttribute("aria-label", (d > 0 ? "Thumbs up. " : "Thumbs down. ") + now + ". Tap to " + (n === 2 ? "clear" : n ? (d > 0 ? "love" : "hate") : (d > 0 ? "like" : "dislike")) + ".");
+  });
 }
-document.addEventListener("visibilitychange", backFromArticle);
-addEventListener("focus", backFromArticle);
+$("#thumbs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || !canRate(current)) return;
+  const id = current.id, d = +b.dataset.thumb, f = Object.assign({ v: 0, tags: [], note: "" }, fb[id]);
+  f.v = f.v === d ? 2 * d : f.v === 2 * d ? 0 : d; f.ts = Date.now();
+  if (f.v || f.note || (f.tags || []).length) fb[id] = f; else delete fb[id];
+  store.set("fb", fb); setThumbs();
+});
+$("#reader").addEventListener("scroll", () => { const t = $("#thumbs"); t.classList.add("moving"); clearTimeout(setThumbs.t); setThumbs.t = setTimeout(() => t.classList.remove("moving"), 350); }, { passive: true });
+function newPrefs(){ // Mark's and Eric's notes sit on the first stories in their sections, so place them again if one of those is now hidden
+  const was = [...PREF.hidden].join(); updatePrefs(); if ([...PREF.hidden].join() !== was) assignNotes();
+}
+// JoeyFlip left open overnight: take in his ratings the next day, but never while an article is open
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible" || PREF.day === isoOf(new Date()) || flipping || $("#reader").classList.contains("open")) return;
+  newPrefs(); show();
+});
 function feedbackText(all){
-  const items = Object.entries(fb).filter(([, f]) => all || f.ts > fbSent).sort((a, b) => a[1].ts - b[1].ts);
+  const items = Object.entries(fb).filter(([, f]) => (f.v || f.note || (f.tags || []).length) && (all || f.ts > fbSent)).sort((a, b) => a[1].ts - b[1].ts);
   const lines = ["JoeyFlip feedback (" + new Date().toLocaleString() + ")", ""];
   if (fbNote.trim()) lines.push("General notes:", fbNote.trim(), "");
   items.forEach(([id, f]) => { const s = STORIES.find(x => x.id === id) || { t: id, s: "?" };
-    lines.push("[" + (RLAB[f.r] || "No rating") + "] " + s.t + " (" + (s.src || "") + ", " + ((SECTIONS[s.s] || {}).n || s.s) + ", id " + id + ")" +
-      (f.tags.length ? "\n  Tags: " + f.tags.join(", ") : "") + (f.note ? "\n  Note: " + f.note : "")); });
+    lines.push("[" + (RLAB[f.v] || "No rating") + "] " + s.t + " (" + (s.src || "") + ", " + ((SECTIONS[s.s] || {}).n || s.s) + ", id " + id + ")" +
+      ((f.tags || []).length ? "\n  Tags: " + f.tags.join(", ") : "") + (f.note ? "\n  Note: " + f.note : "")); });
   return { text: lines.join("\n"), n: items.length };
 }
 const TELL_TAGS = ["Love this", "Something's broken", "More of...", "Less of...", "Idea for Dean"];
@@ -1415,16 +1475,16 @@ const words = s => new Set((s.t + " " + s.d + " " + s.p.join(" ")).toLowerCase()
 let WORDS = null;
 const RELATED = {};
 function related(s, n){
-  const picked = (s.r || RELATED[s.id] || []).map(id => STORIES.find(x => x.id === id)).filter(x => x && isCurrent(x)).slice(0, n);
+  const picked = (s.r || RELATED[s.id] || []).map(id => STORIES.find(x => x.id === id)).filter(x => x && isCurrent(x) && !isHated(x)).slice(0, n);
   if (picked.length < n) autoRelated(s, n + 2).forEach(x => { if (picked.length < n && !picked.includes(x)) picked.push(x); });
   return picked;
 }
 function autoRelated(s, n){
   WORDS = WORDS || {}; STORIES.forEach(x => { if (!WORDS[x.id]) WORDS[x.id] = words(x); }); // daily.json stories arrive later
   const mine = WORDS[s.id] || words(s);
-  return suggested().filter(x => x.id !== s.id).map(x => {
+  return STORIES.filter(x => x.id !== s.id && isCurrent(x) && !isHated(x)).map(x => {
     let shared = 0; WORDS[x.id].forEach(w => { if (mine.has(w)) shared++; });
-    return { x, score: shared / Math.sqrt(WORDS[x.id].size * mine.size) + (x.s !== s.s ? .04 : 0) - (read[x.id] ? .03 : 0) - (webOnly(x) ? .05 : 0) };
+    return { x, score: shared / Math.sqrt(WORDS[x.id].size * mine.size) + (x.s !== s.s ? .04 : 0) - (read[x.id] ? .03 : 0) - (webOnly(x) ? .05 : 0) + .04 * (webOnly(x) ? Math.min(0, liking(x)) : liking(x)) };
   }).sort((a, b) => b.score - a.score).slice(0, n).map(r => r.x);
 }
 
@@ -1444,7 +1504,7 @@ function rvOriginal(s){ return '<a class="deeper" href="' + esc(s.url) + '" targ
 function openReaderView(s){
   current = s; read[s.id] = Date.now(); store.set("read", read);
   if (!saved[s.id]) { saved[s.id] = Date.now(); store.set("saved", saved); }
-  rvOpen = { s, mode: "reader", at: Date.now() };
+  rvOpen = { s };
   $("#rtitle").textContent = hash(s);
   $("#rseg").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.m === "reader"));
   const head = '<h2>' + esc(s.t) + '</h2><p class="rvfrom">' + esc(s.src || "") + (s.by ? " · " + esc(s.by) : "") + '</p>';
@@ -1452,7 +1512,7 @@ function openReaderView(s){
   const relHtml = rel.length ? '<div class="keep"><small>Keep reading</small>' + rel.map(r =>
     '<button class="rel" data-next="' + esc(r.id) + '"><div class="pbox">' + photo(r, r.s) + '</div><span><em style="color:var(--' + r.s + ')">' + esc(hash(r)) + '</em><b>' + esc(r.t) + '</b></span></button>').join("") + '</div>' : "";
   $("#article").innerHTML = '<div class="duo">' + '<div class="pbox">' + photo(s, s.s) + '<span class="tag on-img">' + esc(hash(s)) + '</span></div>' + '<div class="dcol">' + head + '</div></div><div class="rvwait">Getting the article ready…</div>';
-  setSaveBtn(); setShareBtn(s); $("#rsave").style.visibility = "";
+  setSaveBtn(); setShareBtn(s); setThumbs(); $("#rsave").style.visibility = "";
   $("#reader").classList.add("open", "rv-on"); $("#reader").scrollTop = 0;
   rvGet(s.url).then(j => {
     if (!rvOpen || rvOpen.s !== s) return; // he already moved on
@@ -1476,21 +1536,18 @@ function openReaderView(s){
 }
 $("#rseg").addEventListener("click", e => {
   const b = e.target.closest("button[data-m]"); if (!b || !rvOpen) return;
-  if (b.dataset.m === "web") { pendingRate = fb[rvOpen.s.id] ? null : { id: rvOpen.s.id, at: Date.now() }; rvOpen.mode = "web"; window.open(rvOpen.s.url, "_blank", "noopener"); }
+  if (b.dataset.m === "web") window.open(rvOpen.s.url, "_blank", "noopener");
 });
 
 // ---------- reader ----------
 let current = null;
 // Share sits beside Read Later whenever the open article has a publisher link
 function setShareBtn(s){ const b = $("#rshare"); b.hidden = !(s && s.url && !s.wiki); if (!b.innerHTML) b.innerHTML = I.share + '<span>Share</span>'; }
-let sharing = false; // while the share menu is up, coming back to the app must not count as coming back from an article
 function shareArticle(){
   const s = current; if (!s || !s.url || s.wiki) return;
   if (!navigator.share) { copyLink(s.url); return; }
-  sharing = true;
-  const done = () => setTimeout(() => { sharing = false; }, 1000);
   let p; try { p = navigator.share({ title: s.t, url: s.url }); } catch(e) { p = Promise.reject(e); } // nothing may be awaited before this call, or the iPad blocks it
-  Promise.resolve(p).then(done, e => { done(); if (!e || (e.name !== "AbortError" && e.name !== "InvalidStateError")) copyLink(s.url); }); // cancelled, or already open: do nothing
+  Promise.resolve(p).catch(e => { if (!e || (e.name !== "AbortError" && e.name !== "InvalidStateError")) copyLink(s.url); }); // cancelled, or already open: do nothing
 }
 function copyLink(url){
   let p; try { p = navigator.clipboard.writeText(url); } catch(e) { p = Promise.reject(e); }
@@ -1506,7 +1563,7 @@ function openStory(id){
   const s = STORIES.find(x => x.id === id) || Object.values(WIKI).flat().find(x => x.id === id); if (!s) return;
   if (s.url && !s.wiki && !s.p.length && READER_API) { openReaderView(s); return; }
   rvOpen = null; $("#reader").classList.remove("rv-on");
-  if (s.url && !s.wiki && !s.p.length) { read[id] = Date.now(); store.set("read", read); if (!saved[id]) { saved[id] = Date.now(); store.set("saved", saved); } pendingRate = { id, at: Date.now() }; window.open(s.url, "_blank", "noopener"); setTimeout(show, 400); return; }
+  if (s.url && !s.wiki && !s.p.length) { read[id] = Date.now(); store.set("read", read); if (!saved[id]) { saved[id] = Date.now(); store.set("saved", saved); } window.open(s.url, "_blank", "noopener"); setTimeout(show, 400); return; }
   current = s; read[id] = read[id] || Date.now(); store.set("read", read);
   const wiki = "https://en.wikipedia.org/wiki/" + encodeURIComponent(s.w.replace(/ /g, "_"));
   if (s.wiki) delete read[id], store.set("read", read);
@@ -1519,7 +1576,7 @@ function openStory(id){
     relHtml +
     (s.url ? '<a class="deeper" href="' + esc(s.url) + '" target="_blank" rel="noopener"><small>Read the original</small><b>' + esc(s.src || "Source") + '</b><span>The full news story ›</span></a>' : "") +
     '<a class="deeper" href="' + esc(wiki) + '" target="_blank" rel="noopener"><small>Go deeper</small><b>' + esc(s.w) + '</b><span>The full story on Wikipedia ›</span></a>';
-  setSaveBtn(); setShareBtn(s); $("#rsave").style.visibility = s.wiki ? "hidden" : "";
+  setSaveBtn(); setShareBtn(s); setThumbs(); $("#rsave").style.visibility = s.wiki ? "hidden" : "";
   $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
 }
 // Spoken French: uses the device's own voices, so it's free and needs no audio files. Voice from France first, then other French.
@@ -1560,7 +1617,7 @@ function openQuote(back = 0){
   const f = french(frBack); if (!f) return;
   current = null; rvOpen = null; $("#reader").classList.remove("rv-on");
   $("#rtitle").textContent = "French Phrase of the Day";
-  $("#rsave").style.visibility = "hidden"; setShareBtn(null);
+  $("#rsave").style.visibility = "hidden"; setShareBtn(null); setThumbs();
   $("#article").innerHTML = frNav() + '<div class="duo side"><div class="pbox">' + photo(f, "french") + '</div>' +
     '<div class="dcol"><div class="frcard"><small>French Phrase of the Day</small><h2>' + esc(f.p) + '</h2><p class="say">Say it: ' + esc(f.say) + '</p>' + hearBtn("p", "Hear it") + '<p class="mean">' + esc(f.m) + '</p></div>' +
     '<div class="body"><h3 class="qh">Word for word</h3><p>' + esc(f.lit) + '</p><h3 class="qh">Try it</h3><p class="ex"><b>' + esc(f.ex) + '</b><br>' + esc(f.en) + '</p>' + hearBtn("ex", "Hear the sentence") +
@@ -1572,7 +1629,7 @@ function openTIH(){
   const t = TIH; if (!t) return;
   current = null; rvOpen = null; $("#reader").classList.remove("rv-on");
   $("#rtitle").textContent = "Today in History";
-  $("#rsave").style.visibility = "hidden"; setShareBtn(null);
+  $("#rsave").style.visibility = "hidden"; setShareBtn(null); setThumbs();
   const paras = (t.extract || "").split(/\n+/).filter(Boolean);
   $("#article").innerHTML = '<div class="duo side' + (t.img ? "" : " nopic") + '">' + (t.img ? '<div class="pbox">' + photo({ img: t.img }, "misc") + '</div>' : "") +
     '<div class="dcol"><div class="frcard"><small>' + esc(t.day) + ', ' + esc(tihYear(t)) + '</small><h2 class="tihh">' + esc(t.text) + '</h2>' + (t.event ? '<p class="mean">' + esc(t.event) + '</p>' : "") + '<p class="mean">' + esc(tihAgo(t)) + '</p></div>' +
@@ -1582,18 +1639,14 @@ function openTIH(){
   $("#reader").classList.add("open"); $("#reader").scrollTop = 0;
 }
 function closeStory(){
-  hush(); sharing = false; $("#linkbox").classList.remove("on");
-  const r = rvOpen; rvOpen = null;
-  $("#reader").classList.remove("open", "rv-on"); current = null; show();
-  // ask for a rating after a real read in Reader View (same rule as coming back from Safari)
-  if (r && r.mode === "reader" && Date.now() - r.at > 20000 && !fb[r.s.id]) setTimeout(() => openRate(r.s.id), 350);
+  hush(); $("#linkbox").classList.remove("on");
+  rvOpen = null; $("#reader").classList.remove("open", "rv-on"); current = null; setThumbs(); show();
 }
 $("#close").addEventListener("click", closeStory);
 $("#rsave").addEventListener("click", () => current && toggleSave(current.id));
 $("#article").addEventListener("click", e => {
   const fd = e.target.closest("[data-frday]"); if (fd) { openQuote(+fd.dataset.frday); return; }
   const h = e.target.closest("[data-hear]"); if (h) { sayIt(h); return; }
-  if (rvOpen && e.target.closest(".rvopen,.deeper")) { rvOpen.mode = "web"; if (!fb[rvOpen.s.id]) pendingRate = { id: rvOpen.s.id, at: Date.now() }; return; }
   const ra = e.target.closest(".rv a[href]"); if (ra) { e.preventDefault(); if (/^https?:/.test(ra.href)) window.open(ra.href, "_blank", "noopener"); return; }
   const n = e.target.closest("[data-next]"); if (n) { openStory(n.dataset.next); return; }
   const o = e.target.closest(".opt"); if (!o || !current || quiz[current.id] != null) return;
@@ -1610,7 +1663,7 @@ function loadDaily(){
     if (!Array.isArray(extra) || !extra.length) return;
     const have = new Set(STORIES.map(s => s.id)); let added = 0;
     extra.forEach(s => { if (s && s.id && SECTIONS[s.s] && typeof s.url === "string" && /^https:\/\//.test(s.url) && s.t && !have.has(s.id)) { STORIES.push(norm(s)); added++; } });
-    if (added) { show(); loadImages(); }
+    if (added) { newPrefs(); show(); loadImages(); }
   }).catch(() => {});
 }
 

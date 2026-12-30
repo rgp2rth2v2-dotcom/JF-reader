@@ -2,6 +2,14 @@
 
 The weekly update reads this file first and follows it.
 
+## 2026-12-30
+
+- Joey: no rating pop-ups, ever. They interrupt his flow to the next article. Never ask him to rate, not on closing an article, not on coming back from a publisher's site, not on removing something from Read Later.
+- He rates with two thumbs beside the article while he reads, if he feels like it: one thumb up is Liked, two up is Loved, one down is Disliked, two down is Hated.
+- Not rated is not negative. It means nothing, even if he opened the article. Never count it against a topic or source.
+- The app uses his ratings gently by itself (section and source, capped). Hated articles leave the suggestions but stay in History and Read Later, so don't delete them.
+- When Dean pastes in ratings: favor the topics and sources he loved, then the ones he liked. Use fewer like the ones he disliked or hated. Don't drop a section, topic or source over one hated article, and keep the variety.
+
 ## 2026-12-29
 
 - Joey: Computers & Tech (key "tech") must be current news only. Nothing historical. He already reads a lot about tech: "I don't need info from last year."
