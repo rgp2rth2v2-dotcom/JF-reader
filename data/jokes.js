@@ -108,24 +108,13 @@ window.JOKES = {
       "Graceful? No. Lovable? Completely. Buddy approved.",
       "Buddy's approach to physics: enthusiasm first, coordination later."
     ] },
-  bart: { who: "Bart", img: ["img/bart-1.jpg", "img/bart-2.jpg", "img/bart-3.jpg", "img/bart-4.jpg"], kw: ["sleep", "sleeping", "asleep", "insomnia", "bedtime", "dream", "nap", "mattress", "bulldozer", "demolition", "wrecking", "unstoppable", "pit bull", "pitbull"],
-    lines: [
-      "Warning: reading this in bed may summon Bart.",
-      "Bart has claimed this story. Also your side of the bed.",
-      "The science of a good night's sleep, a subject Bart has personally made impossible.",
-      "If you're reading this at night, check for a pit bull on your chest.",
-      "Bart's review: great read, even better while lying on top of you.",
-      "Bart's approach to obstacles: through.",
-      "Unstoppable force, meet immovable object. Bart has already knocked over the object.",
-      "Engineered to withstand anything. Except Bart."
-    ] },
   kaya: { who: "Kaya", img: ["img/kaya-1.jpg", "img/kaya-2.jpg", "img/kaya-3.jpg"], kw: ["blanket", "sofa", "couch", "cozy", "cosy", "comfort", "agility", "athlete", "acrobat", "dancer", "ballet", "ballerina", "gymnast", "graceful", "leap"],
     lines: [
       "Best read from the red blanket on the sofa. Kaya insists.",
       "Cozy level: Kaya on the red blanket.",
       "Kaya would have taken this one lying on the red blanket, thank you very much.",
       "Kaya would have cleared this in one leap, then landed on the red blanket.",
-      "Grace under pressure: Kaya. Grace under anything: also Kaya. Buddy and Bart: no comment.",
+      "Grace under pressure: Kaya. Grace under anything: also Kaya. Buddy: no comment.",
       "Kaya, the only dancer in the house who never tripped over a dog.",
       "Agile, elegant, and back on the red blanket before you noticed she'd left."
     ] },
@@ -169,4 +158,4 @@ window.JOKES = {
     ] }
 };
 // Dog stories with no more specific match get one of these dogs, in rotation.
-window.JOKE_DOGS = ["buddy", "bart", "kaya", "moose", "ash", "oa"];
+window.JOKE_DOGS = ["buddy", "kaya", "moose", "ash", "oa"];

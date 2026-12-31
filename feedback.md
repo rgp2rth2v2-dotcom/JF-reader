@@ -2,6 +2,10 @@
 
 The weekly update reads this file first and follows it.
 
+## 2026-12-31
+
+- Never mention or show Bart anywhere in JoeyFlip. Don't re-add him from the Joke Pools doc or older versions.
+
 ## 2026-12-30
 
 - Joey: no rating pop-ups, ever. They interrupt his flow to the next article. Never ask him to rate, not on closing an article, not on coming back from a publisher's site, not on removing something from Read Later.

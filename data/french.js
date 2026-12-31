@@ -31,7 +31,7 @@ window.FRENCH = [
   { p: "Je suis crevé", say: "zhuh swee kruh-VAY", m: "I'm exhausted.", lit: "I'm punctured, like a flat tire.",
     ex: "Après le marathon, j'étais crevé.", en: "After the marathon I was wiped out.", note: "Everyday French. \"Crevée\" when a woman says it.", w: "Tour de France" },
   { p: "MDR", say: "em-day-air", m: "LOL.", lit: "Short for \"mort de rire,\" dead from laughing.",
-    ex: "Ta photo de Bart, mdr.", en: "Your photo of Bart, LOL.", note: "Texting only. Saying it out loud is a joke in itself.", w: "Smartphone" },
+    ex: "Ta photo de Moose, mdr.", en: "Your photo of Moose, LOL.", note: "Texting only. Saying it out loud is a joke in itself.", w: "Smartphone" },
   { p: "Mes darons", say: "may dah-ROHN", m: "My parents.", lit: "Old slang that has made a big comeback with younger people.",
     ex: "Je dîne chez mes darons dimanche.", en: "I'm having dinner at my folks' place Sunday.", note: "Affectionate and informal. \"Ma daronne\" is my mom.", w: "Place des Vosges" },
   { p: "Ça me saoule", say: "sah muh sool", m: "It's getting on my nerves.", lit: "It's making me drunk.",
@@ -43,7 +43,7 @@ window.FRENCH = [
   { p: "Coûter un bras", say: "koo-TAY uhn brah", m: "To cost a fortune.", lit: "To cost an arm. French only needs one.",
     ex: "Ce manteau coûte un bras.", en: "That coat costs an arm and a leg.", note: "Also \"coûter les yeux de la tête,\" to cost the eyes from your head.", w: "Galeries Lafayette" },
   { p: "Faire la grasse matinée", say: "fair lah grahss mah-tee-NAY", m: "To sleep in.", lit: "To do the fat morning.",
-    ex: "Dimanche, je fais la grasse mat'.", en: "On Sunday I'm sleeping in.", note: "Often shortened to \"la grasse mat'.\" Bart would make it impossible.", w: "Bed" },
+    ex: "Dimanche, je fais la grasse mat'.", en: "On Sunday I'm sleeping in.", note: "Often shortened to \"la grasse mat'.\"", w: "Bed" },
   { p: "On se capte", say: "ohn suh kapt", m: "Let's catch up, talk soon.", lit: "We'll pick each other up, like a radio signal.",
     ex: "On se capte ce week-end ?", en: "Shall we catch up this weekend?", note: "Young, casual slang for making plans.", w: "Pont Neuf" }
 ];
